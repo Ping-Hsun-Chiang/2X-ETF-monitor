@@ -3,7 +3,7 @@
   "strategy": "I",
   "monthly_deposit": 20000.0,
   "start_date": "2016-10-05",
-  "end_date": "2026-11-30",
+  "end_date": "2026-12-01",
   "segments": [
     {
       "key": "2016",
@@ -2082,20 +2082,20 @@
       "key": "2026",
       "label": "2026",
       "start_date": "2026-01-02",
-      "end_date": "2026-11-30",
+      "end_date": "2026-12-01",
       "monthly_deposit": 20000.0,
-      "months_deposited": 11,
-      "total_deposits": 220000.0,
-      "end_close": 231.75,
-      "end_capital_pool": 20000.0,
+      "months_deposited": 12,
+      "total_deposits": 240000.0,
+      "end_close": 238.0,
+      "end_capital_pool": 40000.0,
       "end_shares": 811.1685,
       "end_avg_cost": 339.9845,
-      "end_market_value": 187988.3,
-      "end_total_assets": 207988.3,
+      "end_market_value": 193058.1,
+      "end_total_assets": 233058.1,
       "realized_pnl": 75784.74,
-      "unrealized_pnl": -87796.44,
-      "year_gain": -12011.7,
-      "return_pct": -5.46,
+      "unrealized_pnl": -82726.63,
+      "year_gain": -6941.9,
+      "return_pct": -2.89,
       "trades": [
         {
           "date": "2026-01-09",
@@ -2518,5 +2518,5 @@
       ]
     }
   ],
-  "updated_at": "2026-11-30T17:30:46Z"
+  "updated_at": "2026-12-02T00:31:13Z"
 }

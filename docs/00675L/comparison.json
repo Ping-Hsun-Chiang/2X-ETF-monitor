@@ -616,23 +616,23 @@
     {
       "year": 2026,
       "start_date": "2026-01-02",
-      "end_date": "2026-11-30",
+      "end_date": "2026-12-01",
       "baseline_adjusted": 149.0,
       "trigger_first_pct": 5.0,
       "trigger_second_pct": 10.0,
       "strategy_a": {
-        "months_deposited": 11,
-        "total_deposits": 220000.0,
-        "end_close": 231.75,
-        "end_capital_pool": 20000.0,
+        "months_deposited": 12,
+        "total_deposits": 240000.0,
+        "end_close": 238.0,
+        "end_capital_pool": 40000.0,
         "end_shares": 811.1685,
         "end_avg_cost": 339.9845,
-        "end_market_value": 187988.3,
-        "end_total_assets": 207988.3,
-        "year_gain": -12011.7,
-        "return_pct": -5.46,
+        "end_market_value": 193058.1,
+        "end_total_assets": 233058.1,
+        "year_gain": -6941.9,
+        "return_pct": -2.89,
         "realized_pnl": 75784.74,
-        "unrealized_pnl": -87796.44,
+        "unrealized_pnl": -82726.63,
         "num_trades": 29,
         "num_completed_rounds": 9,
         "trades": [
@@ -1010,14 +1010,14 @@
         ]
       },
       "strategy_b": {
-        "months_deposited": 11,
-        "total_deposits": 220000.0,
-        "end_close": 231.75,
-        "end_capital_pool": 220000.0,
+        "months_deposited": 12,
+        "total_deposits": 240000.0,
+        "end_close": 238.0,
+        "end_capital_pool": 240000.0,
         "end_shares": 0.0,
         "end_avg_cost": 0.0,
         "end_market_value": 0.0,
-        "end_total_assets": 220000.0,
+        "end_total_assets": 240000.0,
         "year_gain": 0.0,
         "return_pct": 0.0,
         "realized_pnl": 0,
@@ -1030,5 +1030,5 @@
     }
   ],
   "note": "兩策略內部皆用 adjusted (還原後) 價位計算。策略 B 的 baseline = 該年第一個交易日 adjusted close。",
-  "updated_at": "2026-11-30T17:30:46Z"
+  "updated_at": "2026-12-02T00:31:14Z"
 }
