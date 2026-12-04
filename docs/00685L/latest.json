@@ -1,10 +1,10 @@
 {
   "stock_id": "00685L",
-  "date": "2026-12-02",
-  "close": 8.98,
-  "ma5": 8.694,
-  "ma20": 8.823,
-  "ma60": 11.1643,
+  "date": "2026-12-03",
+  "close": 9.35,
+  "ma5": 8.914,
+  "ma20": 8.8155,
+  "ma60": 11.1253,
   "position": "FULL",
   "position_zh": "滿倉",
   "signal": "NONE",
@@ -13,10 +13,10 @@
   "shares": 6350.3153,
   "avg_cost": 12.8637,
   "capital_pool": 40000.0,
-  "total_assets": 97025.83,
-  "current_pnl": -24662.91,
-  "current_pnl_pct": -30.19,
+  "total_assets": 99375.45,
+  "current_pnl": -22313.29,
+  "current_pnl_pct": -27.32,
   "ma60_alerted_this_round": true,
   "next_actions": [],
-  "updated_at": "2026-12-03T05:42:11Z"
+  "updated_at": "2026-12-04T06:25:13Z"
 }
