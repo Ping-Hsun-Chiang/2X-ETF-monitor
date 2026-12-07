@@ -1,10 +1,10 @@
 {
   "stock_id": "00675L",
-  "date": "2026-12-03",
-  "close": 243.7,
-  "ma5": 232.17,
-  "ma20": 231.4675,
-  "ma60": 293.8042,
+  "date": "2026-12-07",
+  "close": 207.6,
+  "ma5": 230.57,
+  "ma20": 229.6475,
+  "ma60": 290.1767,
   "position": "FULL",
   "position_zh": "滿倉",
   "signal": "NONE",
@@ -13,10 +13,10 @@
   "shares": 240.3957,
   "avg_cost": 339.9845,
   "capital_pool": 40000.0,
-  "total_assets": 98584.44,
-  "current_pnl": -23146.39,
-  "current_pnl_pct": -28.32,
+  "total_assets": 89906.15,
+  "current_pnl": -31824.67,
+  "current_pnl_pct": -38.94,
   "ma60_alerted_this_round": true,
   "next_actions": [],
-  "updated_at": "2026-12-04T06:25:19Z"
+  "updated_at": "2026-12-07T17:38:55Z"
 }
