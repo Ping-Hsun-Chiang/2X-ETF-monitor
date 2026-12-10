@@ -616,23 +616,23 @@
     {
       "year": 2026,
       "start_date": "2026-01-02",
-      "end_date": "2026-12-09",
+      "end_date": "2026-12-10",
       "baseline_adjusted": 149.0,
       "trigger_first_pct": 5.0,
       "trigger_second_pct": 10.0,
       "strategy_a": {
         "months_deposited": 12,
         "total_deposits": 240000.0,
-        "end_close": 203.7,
+        "end_close": 208.6,
         "end_capital_pool": 40000.0,
         "end_shares": 811.1685,
         "end_avg_cost": 339.9845,
-        "end_market_value": 165235.02,
-        "end_total_assets": 205235.02,
-        "year_gain": -34764.98,
-        "return_pct": -14.49,
+        "end_market_value": 169209.75,
+        "end_total_assets": 209209.75,
+        "year_gain": -30790.25,
+        "return_pct": -12.83,
         "realized_pnl": 75784.74,
-        "unrealized_pnl": -110549.71,
+        "unrealized_pnl": -106574.99,
         "num_trades": 29,
         "num_completed_rounds": 9,
         "trades": [
@@ -1012,7 +1012,7 @@
       "strategy_b": {
         "months_deposited": 12,
         "total_deposits": 240000.0,
-        "end_close": 203.7,
+        "end_close": 208.6,
         "end_capital_pool": 240000.0,
         "end_shares": 0.0,
         "end_avg_cost": 0.0,
@@ -1030,5 +1030,5 @@
     }
   ],
   "note": "兩策略內部皆用 adjusted (還原後) 價位計算。策略 B 的 baseline = 該年第一個交易日 adjusted close。",
-  "updated_at": "2026-12-09T19:30:11Z"
+  "updated_at": "2026-12-10T21:28:01Z"
 }
