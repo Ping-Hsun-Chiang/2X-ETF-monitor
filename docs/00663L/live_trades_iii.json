@@ -1,15 +1,15 @@
 {
   "stock_id": "00663L",
   "live_start_date": "2026-07-13",
-  "as_of_date": "2026-12-15",
+  "as_of_date": "2026-12-16",
   "summary": {
     "num_completed_rounds": 8,
     "total_realized_pnl": 12973.71,
     "total_deposits": 120000.0,
     "capital_pool": 40000.0,
-    "market_value": 47396.97,
-    "total_assets": 87396.97,
-    "current_open_pnl": -45576.76
+    "market_value": 49283.21,
+    "total_assets": 89283.21,
+    "current_open_pnl": -43690.51
   },
   "trades": [
     {
@@ -394,11 +394,11 @@
     "shares": 802.6582,
     "avg_cost": 115.8323,
     "total_invested": 92973.73,
-    "market_value": 47396.97,
-    "current_pnl": -45576.76,
-    "current_pnl_pct": -49.02,
+    "market_value": 49283.21,
+    "current_pnl": -43690.51,
+    "current_pnl_pct": -46.99,
     "position_taken": "FULL",
     "ma60_alerted": false
   },
-  "updated_at": "2026-12-16T01:39:03Z"
+  "updated_at": "2026-12-16T16:21:36Z"
 }

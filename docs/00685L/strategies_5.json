@@ -120,11 +120,11 @@
       "V": 23.43
     },
     "2026": {
-      "I": -26.4,
-      "II": -32.29,
-      "III": -29.56,
-      "IV": -31.55,
-      "V": -28.77
+      "I": -24.06,
+      "II": -30.2,
+      "III": -27.36,
+      "IV": -29.43,
+      "V": -26.53
     }
   },
   "results": {
@@ -32236,16 +32236,20 @@
           {
             "date": "2026-12-15",
             "total_assets": 176645.71
+          },
+          {
+            "date": "2026-12-16",
+            "total_assets": 182247.59
           }
         ],
         "total_deposits": 240000.0,
-        "end_close": 6.83,
+        "end_close": 7.11,
         "end_capital_pool": 40000.0,
         "end_shares": 20006.6927,
         "end_avg_cost": 12.8637,
-        "end_market_value": 136645.71,
-        "end_total_assets": 176645.71,
-        "return_pct": -26.4,
+        "end_market_value": 142247.59,
+        "end_total_assets": 182247.59,
+        "return_pct": -24.06,
         "num_trades": 23,
         "num_buys": 15,
         "num_sells": 8,
@@ -33492,16 +33496,20 @@
           {
             "date": "2026-12-15",
             "total_assets": 162508.01
+          },
+          {
+            "date": "2026-12-16",
+            "total_assets": 167530.3
           }
         ],
         "total_deposits": 240000.0,
-        "end_close": 6.83,
+        "end_close": 7.11,
         "end_capital_pool": 40000.0,
         "end_shares": 17936.7515,
         "end_avg_cost": 13.2701,
-        "end_market_value": 122508.01,
-        "end_total_assets": 162508.01,
-        "return_pct": -32.29,
+        "end_market_value": 127530.3,
+        "end_total_assets": 167530.3,
+        "return_pct": -30.2,
         "num_trades": 30,
         "num_buys": 19,
         "num_sells": 11,
@@ -34748,16 +34756,20 @@
           {
             "date": "2026-12-15",
             "total_assets": 169045.03
+          },
+          {
+            "date": "2026-12-16",
+            "total_assets": 174335.31
           }
         ],
         "total_deposits": 240000.0,
-        "end_close": 6.83,
+        "end_close": 7.11,
         "end_capital_pool": 40000.0,
         "end_shares": 18893.8548,
         "end_avg_cost": 13.2701,
-        "end_market_value": 129045.03,
-        "end_total_assets": 169045.03,
-        "return_pct": -29.56,
+        "end_market_value": 134335.31,
+        "end_total_assets": 174335.31,
+        "return_pct": -27.36,
         "num_trades": 30,
         "num_buys": 19,
         "num_sells": 11,
@@ -35997,16 +36009,20 @@
           {
             "date": "2026-12-15",
             "total_assets": 164275.6
+          },
+          {
+            "date": "2026-12-16",
+            "total_assets": 169370.36
           }
         ],
         "total_deposits": 240000.0,
-        "end_close": 6.83,
+        "end_close": 7.11,
         "end_capital_pool": 40000.0,
         "end_shares": 18195.5495,
         "end_avg_cost": 13.2701,
-        "end_market_value": 124275.6,
-        "end_total_assets": 164275.6,
-        "return_pct": -31.55,
+        "end_market_value": 129370.36,
+        "end_total_assets": 169370.36,
+        "return_pct": -29.43,
         "num_trades": 29,
         "num_buys": 18,
         "num_sells": 11,
@@ -37246,16 +37262,20 @@
           {
             "date": "2026-12-15",
             "total_assets": 170949.15
+          },
+          {
+            "date": "2026-12-16",
+            "total_assets": 176317.49
           }
         ],
         "total_deposits": 240000.0,
-        "end_close": 6.83,
+        "end_close": 7.11,
         "end_capital_pool": 40000.0,
         "end_shares": 19172.6432,
         "end_avg_cost": 13.2701,
-        "end_market_value": 130949.15,
-        "end_total_assets": 170949.15,
-        "return_pct": -28.77,
+        "end_market_value": 136317.49,
+        "end_total_assets": 176317.49,
+        "return_pct": -26.53,
         "num_trades": 29,
         "num_buys": 18,
         "num_sells": 11,
@@ -37264,5 +37284,5 @@
       }
     }
   },
-  "updated_at": "2026-12-16T01:39:02Z"
+  "updated_at": "2026-12-16T16:21:35Z"
 }
