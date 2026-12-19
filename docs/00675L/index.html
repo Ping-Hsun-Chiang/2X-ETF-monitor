@@ -21,10 +21,10 @@
     <a href="./dca.html" class="menu-item">持續投入 · 大盤比較</a>
   </nav>
 
-  <main class="container">
+  <main class="container container-xwide">
     <header>
       <h1 data-template="{id} 波段訊號">00675L 波段訊號</h1>
-      <p class="subtitle" data-template="{name} · 主策略 I &amp; III 雙軌監控">00675L</p>
+      <p class="subtitle" data-template="{name} · 策略 I · III · VII 監控">00675L</p>
     </header>
 
     <!-- 共用：股價 + MA 圖表 -->
@@ -60,8 +60,8 @@
       </div>
     </section>
 
-    <!-- 左右兩欄：策略 I / 策略 III -->
-    <div class="two-col-panel">
+    <!-- 三欄：策略 I / 策略 III / 策略 VII -->
+    <div class="two-col-panel three-col-panel">
 
       <!-- ===== 左：策略 I ===== -->
       <div class="col col-i">
@@ -166,6 +166,60 @@
         <section id="live-rounds-section-iii" class="card" hidden>
           <div class="label">完成輪次</div>
           <ol id="live-rounds-list-iii" class="round-list"></ol>
+        </section>
+      </div>
+      <!-- ===== 策略 VII ===== -->
+      <div class="col col-vii">
+        <div class="col-header">
+          <h2>策略 VII</h2>
+          <p class="col-subtitle">MA5 / MA20 · 月底投入 · 移動停利 +7.5% / 回落 5%</p>
+        </div>
+
+        <section class="card">
+          <div class="label">明日委託（依今日收盤判定）</div>
+          <div id="signal-text-vii" class="signal-text">載入中…</div>
+          <div id="pending-note-vii" class="next-action-note"></div>
+        </section>
+
+        <section class="card">
+          <div class="label">目前部位</div>
+          <div id="position-text-vii" class="position-text">-</div>
+          <div id="trail-status-vii" class="next-action-note"></div>
+        </section>
+
+        <section class="card">
+          <div class="label">下一步提示</div>
+          <div id="next-actions-body-vii" class="next-actions-body">載入中…</div>
+        </section>
+
+        <section class="section-header col-section-header">
+          <h3>實盤模擬區</h3>
+          <p class="subtitle" id="live-header-line-vii">-</p>
+        </section>
+
+        <section id="live-empty-vii" class="card empty-card" hidden>
+          <p>實盤將於 <strong id="live-start-date-inline-vii">-</strong> 起自動累積訊號與部位。</p>
+          <p>目前尚未啟動，屆時每個交易日收盤後將自動更新此區。</p>
+        </section>
+
+        <section id="live-summary-section-vii" class="card" hidden>
+          <div class="label">實盤摘要</div>
+          <div id="live-summary-vii" class="live-summary"></div>
+        </section>
+
+        <section id="live-current-round-vii" class="card" hidden>
+          <div class="label">目前部位狀態</div>
+          <div id="live-current-round-body-vii" class="live-round-body"></div>
+        </section>
+
+        <section id="live-trades-section-vii" class="card" hidden>
+          <div class="label">交易時間軸</div>
+          <ol id="live-trades-list-vii" class="trade-list"></ol>
+        </section>
+
+        <section id="live-rounds-section-vii" class="card" hidden>
+          <div class="label">完成輪次</div>
+          <ol id="live-rounds-list-vii" class="round-list"></ol>
         </section>
       </div>
     </div>

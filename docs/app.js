@@ -51,6 +51,12 @@ function render(data, suffix = '', updateShared = true) {
     if (posClass && posClass !== 'cash') posEl.classList.add(posClass);
   }
 
+  // 策略 VII 額外欄位：明日委託說明 / 移動停利狀態
+  const pendingNoteEl = document.getElementById('pending-note' + suffix);
+  if (pendingNoteEl) pendingNoteEl.textContent = data.pending_note || '';
+  const trailEl = document.getElementById('trail-status' + suffix);
+  if (trailEl) trailEl.textContent = data.trail_status_zh || '';
+
   const naEl = document.getElementById('next-actions-body' + suffix);
   if (naEl) naEl.innerHTML = renderNextActionsBody(data.next_actions);
 
@@ -395,11 +401,14 @@ function boot() {
   loadStatus('./latest.json', '', true);
   // 策略 III (只更新 signal / position)
   loadStatus('./latest_iii.json', '-iii', false);
+  // 策略 VII (隔日成交：訊號欄顯示明日委託)
+  loadStatus('./latest_vii.json', '-vii', false);
 
   loadHistory();
 
   loadLiveTrades('./live_trades.json', '');
   loadLiveTrades('./live_trades_iii.json', '-iii');
+  loadLiveTrades('./live_trades_vii.json', '-vii');
 }
 
 if (document.readyState === 'loading') {
