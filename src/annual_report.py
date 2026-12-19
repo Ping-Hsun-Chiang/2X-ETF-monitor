@@ -22,6 +22,7 @@ def compute_annual_reports(
     raw_df: pd.DataFrame,
     split_date: Optional[pd.Timestamp] = None,
     backtest_fn=None,
+    action_zh: Optional[dict] = None,
 ) -> list[dict[str, Any]]:
     """Per-year independent backtest, each segment starts with 20K, uses raw prices.
 
@@ -46,6 +47,7 @@ def compute_annual_reports(
                 key=str(year),
                 label=str(year),
                 backtest_fn=backtest_fn,
+                action_zh=action_zh,
             ))
         return reports
 
@@ -65,6 +67,7 @@ def compute_annual_reports(
                     key=f"{year}_pre_split",
                     label=f"{year} 分割前",
                     backtest_fn=backtest_fn,
+                    action_zh=action_zh,
                 ))
             post_year = post_group[post_group["date"].dt.year == year]
             if len(post_year) > 0:
@@ -75,6 +78,7 @@ def compute_annual_reports(
                     key=f"{year}_post_split",
                     label=f"{year} 分割後",
                     backtest_fn=backtest_fn,
+                    action_zh=action_zh,
                 ))
         else:
             year_df = pre_group[pre_group["date"].dt.year == year]
@@ -87,6 +91,7 @@ def compute_annual_reports(
                 key=str(year),
                 label=str(year),
                 backtest_fn=backtest_fn,
+                action_zh=action_zh,
             ))
     return reports
 
@@ -98,6 +103,7 @@ def _run_year_segment(
     key: str,
     label: str,
     backtest_fn=None,
+    action_zh: Optional[dict] = None,
 ) -> dict[str, Any]:
     """One segment run.
 
@@ -106,6 +112,8 @@ def _run_year_segment(
     """
     if backtest_fn is None:
         backtest_fn = _default_backtest_fn
+    if action_zh is None:
+        action_zh = ACTION_SHORT_ZH
     df_up_to_end = group_df[group_df["date"] <= end_date].reset_index(drop=True)
     result = backtest_fn(
         df_up_to_end,
@@ -150,7 +158,7 @@ def _run_year_segment(
             {
                 "date": t.date.strftime("%Y-%m-%d"),
                 "action": t.action.value,
-                "action_zh": ACTION_SHORT_ZH[t.action],
+                "action_zh": action_zh[t.action],
                 "price": round(t.price, 4),
                 "invested_amount": round(t.invested_amount, 2),
                 "capital_after": round(t.capital_after, 2),

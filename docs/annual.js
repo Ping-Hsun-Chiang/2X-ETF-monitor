@@ -138,6 +138,7 @@ function renderYearCard(s) {
 function boot() {
   loadAnnualBacktest('./annual_backtest.json', '');
   loadAnnualBacktest('./annual_backtest_iii.json', '-iii');
+  loadAnnualBacktest('./annual_backtest_vii.json', '-vii');
 }
 
 if (document.readyState === 'loading') {

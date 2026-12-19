@@ -125,8 +125,12 @@ body {
 .container.container-wide {
   max-width: 1080px;
 }
+.container.container-xwide {
+  max-width: 1440px;
+}
 @media (max-width: 900px) {
-  .container.container-wide { max-width: 640px; }
+  .container.container-wide,
+  .container.container-xwide { max-width: 640px; }
 }
 
 header {
@@ -889,6 +893,14 @@ h1 {
 .col.col-i .col-header h2 { color: #2563eb; }
 .col.col-iii .col-header { border-top-color: #ea580c; }
 .col.col-iii .col-header h2 { color: #ea580c; }
+.col.col-vii .col-header { border-top-color: #059669; }
+.col.col-vii .col-header h2 { color: #059669; }
+
+/* 三欄 (策略 I / III / VII) */
+.two-col-panel.three-col-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .two-col-panel.three-col-panel { grid-template-columns: 1fr; }
+}
 
 .col-section-header {
   margin: 1.4rem 0 0.6rem;
