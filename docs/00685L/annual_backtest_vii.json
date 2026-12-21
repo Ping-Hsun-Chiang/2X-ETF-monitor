@@ -4,7 +4,7 @@
   "execution": "next_day_close",
   "monthly_deposit": 20000.0,
   "start_date": "2017-03-30",
-  "end_date": "2026-12-18",
+  "end_date": "2026-12-21",
   "segments": [
     {
       "key": "2017",
@@ -2137,20 +2137,20 @@
       "key": "2026_post_split",
       "label": "2026 分割後",
       "start_date": "2026-07-07",
-      "end_date": "2026-12-18",
+      "end_date": "2026-12-21",
       "monthly_deposit": 20000.0,
       "months_deposited": 6,
       "total_deposits": 120000.0,
-      "end_close": 7.66,
+      "end_close": 8.22,
       "end_capital_pool": 0.0,
       "end_shares": 10638.647,
       "end_avg_cost": 11.2796,
-      "end_market_value": 81492.04,
-      "end_total_assets": 81492.04,
+      "end_market_value": 87449.68,
+      "end_total_assets": 87449.68,
       "realized_pnl": 0,
-      "unrealized_pnl": -38507.96,
-      "year_gain": -38507.96,
-      "return_pct": -32.09,
+      "unrealized_pnl": -32550.32,
+      "year_gain": -32550.32,
+      "return_pct": -27.13,
       "trades": [
         {
           "date": "2026-10-12",
@@ -2196,5 +2196,5 @@
       "rounds": []
     }
   ],
-  "updated_at": "2026-12-18T18:09:48Z"
+  "updated_at": "2026-12-21T13:38:04Z"
 }

@@ -4,7 +4,7 @@
   "execution": "next_day_close",
   "monthly_deposit": 20000.0,
   "start_date": "2016-10-05",
-  "end_date": "2026-12-18",
+  "end_date": "2026-12-21",
   "segments": [
     {
       "key": "2016",
@@ -1905,20 +1905,20 @@
       "key": "2026",
       "label": "2026",
       "start_date": "2026-01-02",
-      "end_date": "2026-12-18",
+      "end_date": "2026-12-21",
       "monthly_deposit": 20000.0,
       "months_deposited": 12,
       "total_deposits": 240000.0,
-      "end_close": 200.05,
+      "end_close": 213.65,
       "end_capital_pool": 0.0,
       "end_shares": 1141.2651,
       "end_avg_cost": 311.5412,
-      "end_market_value": 228310.08,
-      "end_total_assets": 228310.08,
+      "end_market_value": 243831.28,
+      "end_total_assets": 243831.28,
       "realized_pnl": 115551.08,
-      "unrealized_pnl": -127241.0,
-      "year_gain": -11689.92,
-      "return_pct": -4.87,
+      "unrealized_pnl": -111719.8,
+      "year_gain": 3831.28,
+      "return_pct": 1.6,
       "trades": [
         {
           "date": "2026-01-12",
@@ -2293,5 +2293,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-18T18:09:57Z"
+  "updated_at": "2026-12-21T13:38:12Z"
 }
