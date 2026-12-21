@@ -28,6 +28,7 @@ import numpy as np
 import pandas as pd
 
 from .backtest import BacktestResult, Deposit, Round, Trade, compute_stats
+from .calendar_tw import next_two_trading_days
 from .strategy import (
     Action,
     MONTHLY_DEPOSIT,
@@ -59,25 +60,27 @@ class BacktestResultVII(BacktestResult):
     signals: Optional[list] = None               # 每筆成交對應的訊號日 (list[PendingOrder])
 
 
-def _is_last_trading_day_flags(dates: pd.Series) -> np.ndarray:
+def _is_last_trading_day_flags(dates: pd.Series, calendar: Optional[pd.DatetimeIndex] = None) -> np.ndarray:
     """flag[i] = True if dates[i] is the last trading day of its month. For the final
-    row the month end is not yet observable, so fall back to the weekday calendar."""
+    row the month end is not yet observable, so use the trading calendar (or, without
+    one, the weekday calendar)."""
     ym = (dates.dt.year * 100 + dates.dt.month).to_numpy()
     flags = np.zeros(len(ym), dtype=bool)
     if len(ym) == 0:
         return flags
     flags[:-1] = ym[1:] != ym[:-1]
     last = dates.iloc[-1]
-    next_bday = last + pd.offsets.BDay(1)
-    flags[-1] = next_bday.month != last.month
+    nxt, _ = next_two_trading_days(last, calendar)
+    flags[-1] = nxt.month != last.month
     return flags
 
 
-def next_trading_day_is_month_end(last_date: pd.Timestamp) -> bool:
-    """Weekday-calendar estimate of whether the next trading day is the last one of
-    its month (Taiwan market holidays are not modelled)."""
-    nxt = last_date + pd.offsets.BDay(1)
-    return (nxt + pd.offsets.BDay(1)).month != nxt.month
+def next_trading_day_is_month_end(last_date: pd.Timestamp,
+                                  calendar: Optional[pd.DatetimeIndex] = None) -> bool:
+    """Whether the next trading day is the last one of its month. Uses the Taiwan
+    trading calendar when given; otherwise a Mon-Fri estimate (holidays not modelled)."""
+    nxt, after = next_two_trading_days(last_date, calendar)
+    return after.month != nxt.month
 
 
 def run_backtest_vii(
@@ -90,6 +93,7 @@ def run_backtest_vii(
     month_end_deploy: bool = True,
     with_fees: bool = False,
     lag: int = 1,
+    calendar: Optional[pd.DatetimeIndex] = None,
 ) -> BacktestResultVII:
     """Strategy VII backtest. `lag=1` (default) = signal on today's close, fill at the
     next trading day's close. `lag=0` is only for research comparisons (look-ahead)."""
@@ -104,7 +108,7 @@ def run_backtest_vii(
     ma5 = work["ma5"].to_numpy(dtype=float)
     ma20 = work["ma20"].to_numpy(dtype=float)
     ma60 = work["ma60"].to_numpy(dtype=float)
-    month_end = _is_last_trading_day_flags(dates)
+    month_end = _is_last_trading_day_flags(dates, calendar)
     buy_mult = 1 - BUY_FEE_RATE if with_fees else 1.0
     sell_mult = 1 - SELL_FEE_RATE if with_fees else 1.0
 
@@ -248,7 +252,7 @@ def run_backtest_vii(
     # 資料最後一天：月底投入規則要用行事曆推估「下一交易日是否為月底」
     if (lag == 1 and pending is None and month_end_deploy and len(closes)
             and shares > 0 and not trailing and capital_pool > 1e-9
-            and next_trading_day_is_month_end(dates.iloc[-1])):
+            and next_trading_day_is_month_end(dates.iloc[-1], calendar)):
         pending = PendingOrder(Action.BUY_TRANCHE_2, "MONTH_END", dates.iloc[-1])
 
     return BacktestResultVII(

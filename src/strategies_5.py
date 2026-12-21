@@ -12,6 +12,7 @@ from typing import Any
 import pandas as pd
 
 from .backtest import run_backtest
+from .strategy_vii import run_backtest_vii
 from .strategy import MONTHLY_DEPOSIT, add_moving_averages
 
 STRATEGIES_META = [
@@ -23,6 +24,17 @@ STRATEGIES_META = [
             "空手時，若收盤跌破 MA5 → 第一批進場（投資本池 × 0.5）",
             "半倉時，若收盤跌破 MA20 → 第二批加碼（投剩餘資本池）",
             "有部位時，若 close/avg_cost - 1 ≥ +7.5% → 全數出場",
+        ],
+    },
+    {
+        "key": "VII", "name": "策略 VII", "subtitle": "MA5 / MA20 · 月底投入 · 移動停利 · 隔天成交",
+        "kind": "VII",
+        "params": {"trail_activate_pct": 7.5, "trail_drop_pct": 5.0},
+        "description": [
+            "空手時，收盤跌破 MA5 → 隔天第一批進場（投資本池 × 0.5）",
+            "有部位時，收盤跌破 MA20 或下一個交易日為月底 → 隔天投入全部資本池",
+            "損益 ≥ +7.5% 後啟動移動停利；收盤自最高點回落 5% → 隔天全數出場（移動停利期間不加碼）",
+            "訊號收盤判定、隔天收盤價成交（其餘策略為當天收盤成交）",
         ],
     },
     {
@@ -67,15 +79,17 @@ STRATEGIES_META = [
     },
 ]
 
+STRATEGIES_META.sort(key=lambda m: ["I", "II", "III", "IV", "V", "VII"].index(m["key"]))
+
 YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
 
 
 def _run_strategy_i(df_ma_full: pd.DataFrame, year_df: pd.DataFrame,
-                    monthly_deposit: float = MONTHLY_DEPOSIT) -> dict:
+                    monthly_deposit: float = MONTHLY_DEPOSIT, backtest_fn=run_backtest) -> dict:
     year_start = year_df["date"].iloc[0]
     year_end = year_df["date"].iloc[-1]
     df_for = df_ma_full[df_ma_full["date"] <= year_end].reset_index(drop=True)
-    result = run_backtest(
+    result = backtest_fn(
         df_for, start_date=year_start,
         initial_capital=0.0, monthly_deposit=monthly_deposit,
     )
@@ -340,6 +354,8 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
         for meta in STRATEGIES_META:
             if meta["kind"] == "MA":
                 r = _run_strategy_i(df_ma, year_df)
+            elif meta["kind"] == "VII":
+                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_vii)
             else:
                 p = meta["params"]
                 r = _run_daily_drop(year_df, p["drop1"], p["drop2"], p["exit_pct"])

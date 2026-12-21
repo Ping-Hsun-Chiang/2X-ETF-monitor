@@ -1,10 +1,14 @@
 """DCA (dollar-cost averaging) comparison from 2021 to present.
 
-Four scenarios, all with monthly 20K deposit:
+Five scenarios, all with monthly 20K deposit:
   A. Each month's first traded day → all-in 0050 (broad market ETF, shared benchmark)
   B. Each month's first traded day → all-in the target (2x leveraged ETF)
   C. Strategy I applied to the target continuously (MA-based)
   D. Strategy III applied to the target continuously (daily-drop)
+  E. Strategy VII applied to the target continuously (MA + month-end deploy + trailing stop)
+
+C / D / E all use NEXT-DAY execution (signal on day t's close, fill at day t+1's close),
+since the signal is only known after the close. No trading costs are deducted.
 """
 from __future__ import annotations
 
@@ -13,9 +17,11 @@ from typing import Any, Callable, Optional
 import pandas as pd
 
 from .backtest import run_backtest
+from .calendar_tw import load_calendar
 from .fetch_data import request_finmind
 from .strategy import MONTHLY_DEPOSIT
 from .strategy_iii import run_backtest_iii
+from .strategy_vii import run_backtest_vii
 from .targets import Target
 
 DCA_START_DATE = pd.Timestamp("2021-01-01")
@@ -317,9 +323,9 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                            df_benchmark: pd.DataFrame,
                            target: Target,
                            dividend_events_benchmark: Optional[list[dict]] = None) -> dict[str, Any]:
-    """Compute all four scenarios.
+    """Compute all five scenarios.
     A: 0050 buy-and-hold WITH cash dividends re-invested next month.
-    B/C/D: target variants (dividend-neutral: leveraged ETFs pay negligible dividends).
+    B~E: target variants (dividend-neutral: leveraged ETFs pay negligible dividends).
     """
     if dividend_events_benchmark is None:
         dividend_events_benchmark = []
@@ -329,8 +335,9 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
 
     a = _buy_and_hold_0050(df_benchmark, dividend_events_benchmark, split_hits_benchmark)
     b = _buy_and_hold(df_target_adjusted)
-    c = _strategy_run(df_target_adjusted, run_backtest)
-    d = _strategy_run(df_target_adjusted, run_backtest_iii)
+    c = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest(df, lag=1, **kw))
+    d = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, **kw))
+    e = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_vii(df, calendar=load_calendar(), **kw))
 
     scenarios = [
         {
@@ -364,6 +371,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 f"從 2021 起、按策略 I (MA5/MA20/MA60、+7.5% 出) 持續操作 {target.id}",
                 "每月月初入金 20,000 到資本池",
                 "不因年底而間斷、跨年連續累積複利",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（未計手續費與證交稅）",
             ],
             **c,
         },
@@ -375,8 +383,20 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 f"從 2021 起、按策略 III (單日跌 1%/3%、+3% 出) 持續操作 {target.id}",
                 "每月月初入金 20,000 到資本池",
                 "不因年底而間斷、跨年連續累積複利",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（未計手續費與證交稅）",
             ],
             **d,
+        },
+        {
+            "key": "E", "name": "策略 VII 持續操作",
+            "target": target.id, "target_name": f"策略 VII 於 {target.id} 持續操作",
+            "kind": "strategy_vii",
+            "description": [
+                f"從 2021 起、按策略 VII (MA5/MA20 進場加碼、月底資金全投入、+7.5% 後移動停利回落 5% 出) 持續操作 {target.id}",
+                "每月月初入金 20,000 到資本池；有持股時資金不閒置",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（未計手續費與證交稅）",
+            ],
+            **e,
         },
     ]
 

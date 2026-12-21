@@ -15,6 +15,7 @@ from typing import Optional
 import pandas as pd
 
 from .annual_report import compute_annual_reports
+from .calendar_tw import load_calendar
 from .comparison_report import compute_comparison
 from .dca_report import compute_dca_comparison, fetch_0050_dividends
 from .strategies_5 import compute_5_strategies
@@ -404,7 +405,7 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     write_json(payload_iii, docs_dir / "latest_iii.json")
 
     # 策略 VII：今日收盤判定訊號 → 明日下單（隔日成交）
-    result_vii = run_backtest_vii(adjusted, start_date=LIVE_START_DATE)
+    result_vii = run_backtest_vii(adjusted, start_date=LIVE_START_DATE, calendar=load_calendar())
     payload_vii = build_status_payload_vii(result_vii, target.id)
     write_json(payload_vii, docs_dir / "latest_vii.json")
 

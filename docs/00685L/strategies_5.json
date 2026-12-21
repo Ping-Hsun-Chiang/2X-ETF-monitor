@@ -81,6 +81,21 @@
         "半倉時，若今日跌幅 > 3.5% → 第二批（投剩餘全部）",
         "有部位時，若 close/avg_cost - 1 ≥ +3% → 全數出場"
       ]
+    },
+    {
+      "key": "VII",
+      "name": "策略 VII",
+      "subtitle": "MA5 / MA20 · 月底投入 · 移動停利 · 隔天成交",
+      "params": {
+        "trail_activate_pct": 7.5,
+        "trail_drop_pct": 5.0
+      },
+      "description": [
+        "空手時，收盤跌破 MA5 → 隔天第一批進場（投資本池 × 0.5）",
+        "有部位時，收盤跌破 MA20 或下一個交易日為月底 → 隔天投入全部資本池",
+        "損益 ≥ +7.5% 後啟動移動停利；收盤自最高點回落 5% → 隔天全數出場（移動停利期間不加碼）",
+        "訊號收盤判定、隔天收盤價成交（其餘策略為當天收盤成交）"
+      ]
     }
   ],
   "pivot": {
@@ -89,42 +104,48 @@
       "II": 25.6,
       "III": 30.09,
       "IV": 22.51,
-      "V": 29.03
+      "V": 29.03,
+      "VII": 16.16
     },
     "2022": {
       "I": -2.82,
       "II": -4.99,
       "III": -2.73,
       "IV": -4.78,
-      "V": -5.11
+      "V": -5.11,
+      "VII": -12.53
     },
     "2023": {
       "I": 13.76,
       "II": 12.39,
       "III": 13.79,
       "IV": 8.69,
-      "V": 12.97
+      "V": 12.97,
+      "VII": 21.64
     },
     "2024": {
       "I": 4.78,
       "II": 1.4,
       "III": 1.62,
       "IV": -2.75,
-      "V": -1.53
+      "V": -1.53,
+      "VII": 12.96
     },
     "2025": {
       "I": 20.5,
       "II": 24.99,
       "III": 22.03,
       "IV": 18.21,
-      "V": 23.43
+      "V": 23.43,
+      "VII": 50.33
     },
     "2026": {
       "I": -14.81,
       "II": -21.9,
       "III": -18.62,
       "IV": -21.01,
-      "V": -17.67
+      "V": -17.67,
+      "VII": 3.93
     }
   },
   "results": {
@@ -7276,6 +7297,1148 @@
         "num_sells": 17,
         "num_alerts": 0,
         "num_completed_rounds": 17
+      },
+      "VII": {
+        "trades": [
+          {
+            "date": "2021-01-19",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.4779,
+            "invested": 10000.0,
+            "capital_after": 10000.0
+          },
+          {
+            "date": "2021-01-29",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.3417,
+            "invested": 10000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-02-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.4612,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-03-02",
+            "action": "SELL_ALL",
+            "price": 1.4925,
+            "invested": -41650.61,
+            "capital_after": 61650.61
+          },
+          {
+            "date": "2021-03-03",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.5433,
+            "invested": 30825.31,
+            "capital_after": 30825.31
+          },
+          {
+            "date": "2021-03-08",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.4721,
+            "invested": 30825.31,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-05-05",
+            "action": "SELL_ALL",
+            "price": 1.6896,
+            "invested": -69126.13,
+            "capital_after": 109126.13
+          },
+          {
+            "date": "2021-05-06",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.7062,
+            "invested": 54563.06,
+            "capital_after": 54563.06
+          },
+          {
+            "date": "2021-05-07",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.7792,
+            "invested": 54563.06,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-06-30",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.8925,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-07-21",
+            "action": "SELL_ALL",
+            "price": 1.8304,
+            "invested": -134012.4,
+            "capital_after": 154012.4
+          },
+          {
+            "date": "2021-07-22",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.8762,
+            "invested": 77006.2,
+            "capital_after": 77006.2
+          },
+          {
+            "date": "2021-07-23",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.8708,
+            "invested": 77006.2,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-08-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.8996,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-09-23",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.8196,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-10-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.6688,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2021-11-29",
+            "action": "SELL_ALL",
+            "price": 1.8758,
+            "invested": -217051.22,
+            "capital_after": 237051.22
+          },
+          {
+            "date": "2021-11-30",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.8892,
+            "invested": 118525.61,
+            "capital_after": 118525.61
+          },
+          {
+            "date": "2021-12-01",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.9408,
+            "invested": 138525.61,
+            "capital_after": 0.0
+          }
+        ],
+        "rounds": [
+          {
+            "entry_date": "2021-01-19",
+            "exit_date": "2021-03-02",
+            "days_held": 42,
+            "entry_avg_cost": 1.4334,
+            "exit_price": 1.4925,
+            "pnl": 1650.61,
+            "pnl_pct": 4.13,
+            "total_invested": 40000.0,
+            "total_proceeds": 41650.61
+          },
+          {
+            "entry_date": "2021-03-03",
+            "exit_date": "2021-05-05",
+            "days_held": 63,
+            "entry_avg_cost": 1.5069,
+            "exit_price": 1.6896,
+            "pnl": 7475.51,
+            "pnl_pct": 12.13,
+            "total_invested": 61650.61,
+            "total_proceeds": 69126.13
+          },
+          {
+            "entry_date": "2021-05-06",
+            "exit_date": "2021-07-21",
+            "days_held": 76,
+            "entry_avg_cost": 1.7637,
+            "exit_price": 1.8304,
+            "pnl": 4886.27,
+            "pnl_pct": 3.78,
+            "total_invested": 129126.13,
+            "total_proceeds": 134012.4
+          },
+          {
+            "entry_date": "2021-07-22",
+            "exit_date": "2021-11-29",
+            "days_held": 130,
+            "entry_avg_cost": 1.8496,
+            "exit_price": 1.8758,
+            "pnl": 3038.82,
+            "pnl_pct": 1.42,
+            "total_invested": 214012.4,
+            "total_proceeds": 217051.22
+          }
+        ],
+        "daily": [
+          {
+            "date": "2021-01-04",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-05",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-06",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-07",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-08",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-11",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-12",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-13",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-14",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-15",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-18",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-19",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2021-01-20",
+            "total_assets": 19782.92
+          },
+          {
+            "date": "2021-01-21",
+            "total_assets": 20293.21
+          },
+          {
+            "date": "2021-01-22",
+            "total_assets": 20152.24
+          },
+          {
+            "date": "2021-01-25",
+            "total_assets": 20050.75
+          },
+          {
+            "date": "2021-01-26",
+            "total_assets": 19718.07
+          },
+          {
+            "date": "2021-01-27",
+            "total_assets": 19734.99
+          },
+          {
+            "date": "2021-01-28",
+            "total_assets": 19438.96
+          },
+          {
+            "date": "2021-01-29",
+            "total_assets": 19078.09
+          },
+          {
+            "date": "2021-02-01",
+            "total_assets": 39712.06
+          },
+          {
+            "date": "2021-02-02",
+            "total_assets": 40778.53
+          },
+          {
+            "date": "2021-02-03",
+            "total_assets": 40766.91
+          },
+          {
+            "date": "2021-02-04",
+            "total_assets": 39999.47
+          },
+          {
+            "date": "2021-02-05",
+            "total_assets": 40859.93
+          },
+          {
+            "date": "2021-02-17",
+            "total_assets": 43766.87
+          },
+          {
+            "date": "2021-02-18",
+            "total_assets": 44301.74
+          },
+          {
+            "date": "2021-02-19",
+            "total_assets": 43429.66
+          },
+          {
+            "date": "2021-02-22",
+            "total_assets": 44301.74
+          },
+          {
+            "date": "2021-02-23",
+            "total_assets": 44534.3
+          },
+          {
+            "date": "2021-02-24",
+            "total_assets": 43220.36
+          },
+          {
+            "date": "2021-02-25",
+            "total_assets": 44034.3
+          },
+          {
+            "date": "2021-02-26",
+            "total_assets": 41673.87
+          },
+          {
+            "date": "2021-03-02",
+            "total_assets": 61650.61
+          },
+          {
+            "date": "2021-03-03",
+            "total_assets": 61650.61
+          },
+          {
+            "date": "2021-03-04",
+            "total_assets": 60843.36
+          },
+          {
+            "date": "2021-03-05",
+            "total_assets": 60310.75
+          },
+          {
+            "date": "2021-03-08",
+            "total_assets": 60227.52
+          },
+          {
+            "date": "2021-03-09",
+            "total_assets": 59971.82
+          },
+          {
+            "date": "2021-03-10",
+            "total_assets": 60619.61
+          },
+          {
+            "date": "2021-03-11",
+            "total_assets": 63091.44
+          },
+          {
+            "date": "2021-03-12",
+            "total_assets": 63534.67
+          },
+          {
+            "date": "2021-03-15",
+            "total_assets": 63330.1
+          },
+          {
+            "date": "2021-03-16",
+            "total_assets": 63926.75
+          },
+          {
+            "date": "2021-03-17",
+            "total_assets": 63244.87
+          },
+          {
+            "date": "2021-03-18",
+            "total_assets": 64267.69
+          },
+          {
+            "date": "2021-03-19",
+            "total_assets": 62290.23
+          },
+          {
+            "date": "2021-03-22",
+            "total_assets": 63159.63
+          },
+          {
+            "date": "2021-03-23",
+            "total_assets": 63381.24
+          },
+          {
+            "date": "2021-03-24",
+            "total_assets": 61983.38
+          },
+          {
+            "date": "2021-03-25",
+            "total_assets": 62392.51
+          },
+          {
+            "date": "2021-03-26",
+            "total_assets": 64472.26
+          },
+          {
+            "date": "2021-03-29",
+            "total_assets": 65580.32
+          },
+          {
+            "date": "2021-03-30",
+            "total_assets": 66176.97
+          },
+          {
+            "date": "2021-03-31",
+            "total_assets": 65443.95
+          },
+          {
+            "date": "2021-04-01",
+            "total_assets": 86398.59
+          },
+          {
+            "date": "2021-04-06",
+            "total_assets": 88256.72
+          },
+          {
+            "date": "2021-04-07",
+            "total_assets": 88290.82
+          },
+          {
+            "date": "2021-04-08",
+            "total_assets": 89279.55
+          },
+          {
+            "date": "2021-04-09",
+            "total_assets": 88836.33
+          },
+          {
+            "date": "2021-04-12",
+            "total_assets": 88699.95
+          },
+          {
+            "date": "2021-04-13",
+            "total_assets": 88529.48
+          },
+          {
+            "date": "2021-04-14",
+            "total_assets": 87250.94
+          },
+          {
+            "date": "2021-04-15",
+            "total_assets": 90643.32
+          },
+          {
+            "date": "2021-04-16",
+            "total_assets": 91291.11
+          },
+          {
+            "date": "2021-04-19",
+            "total_assets": 92416.22
+          },
+          {
+            "date": "2021-04-20",
+            "total_assets": 92671.93
+          },
+          {
+            "date": "2021-04-21",
+            "total_assets": 91802.53
+          },
+          {
+            "date": "2021-04-22",
+            "total_assets": 91512.73
+          },
+          {
+            "date": "2021-04-26",
+            "total_assets": 94530.07
+          },
+          {
+            "date": "2021-04-27",
+            "total_assets": 94751.68
+          },
+          {
+            "date": "2021-04-28",
+            "total_assets": 95160.81
+          },
+          {
+            "date": "2021-04-29",
+            "total_assets": 94939.2
+          },
+          {
+            "date": "2021-05-03",
+            "total_assets": 112791.26
+          },
+          {
+            "date": "2021-05-04",
+            "total_assets": 109876.2
+          },
+          {
+            "date": "2021-05-05",
+            "total_assets": 109126.13
+          },
+          {
+            "date": "2021-05-06",
+            "total_assets": 109126.13
+          },
+          {
+            "date": "2021-05-07",
+            "total_assets": 111457.88
+          },
+          {
+            "date": "2021-05-10",
+            "total_assets": 111379.58
+          },
+          {
+            "date": "2021-05-11",
+            "total_assets": 101173.48
+          },
+          {
+            "date": "2021-05-12",
+            "total_assets": 92716.25
+          },
+          {
+            "date": "2021-05-13",
+            "total_assets": 90340.92
+          },
+          {
+            "date": "2021-05-14",
+            "total_assets": 91880.97
+          },
+          {
+            "date": "2021-05-17",
+            "total_assets": 87260.82
+          },
+          {
+            "date": "2021-05-18",
+            "total_assets": 96266.2
+          },
+          {
+            "date": "2021-05-19",
+            "total_assets": 96135.69
+          },
+          {
+            "date": "2021-05-20",
+            "total_assets": 94673.94
+          },
+          {
+            "date": "2021-05-21",
+            "total_assets": 97597.43
+          },
+          {
+            "date": "2021-05-24",
+            "total_assets": 98954.76
+          },
+          {
+            "date": "2021-05-25",
+            "total_assets": 102661.32
+          },
+          {
+            "date": "2021-05-26",
+            "total_assets": 102661.32
+          },
+          {
+            "date": "2021-05-27",
+            "total_assets": 101617.22
+          },
+          {
+            "date": "2021-05-28",
+            "total_assets": 105715.32
+          },
+          {
+            "date": "2021-05-31",
+            "total_assets": 107542.5
+          },
+          {
+            "date": "2021-06-01",
+            "total_assets": 128299.47
+          },
+          {
+            "date": "2021-06-02",
+            "total_assets": 128978.14
+          },
+          {
+            "date": "2021-06-03",
+            "total_assets": 130831.42
+          },
+          {
+            "date": "2021-06-04",
+            "total_assets": 128821.53
+          },
+          {
+            "date": "2021-06-09",
+            "total_assets": 126237.37
+          },
+          {
+            "date": "2021-06-10",
+            "total_assets": 129343.58
+          },
+          {
+            "date": "2021-06-11",
+            "total_assets": 130309.37
+          },
+          {
+            "date": "2021-06-15",
+            "total_assets": 132763.01
+          },
+          {
+            "date": "2021-06-16",
+            "total_assets": 131510.09
+          },
+          {
+            "date": "2021-06-17",
+            "total_assets": 132763.01
+          },
+          {
+            "date": "2021-06-18",
+            "total_assets": 132371.47
+          },
+          {
+            "date": "2021-06-22",
+            "total_assets": 130048.35
+          },
+          {
+            "date": "2021-06-23",
+            "total_assets": 131797.22
+          },
+          {
+            "date": "2021-06-24",
+            "total_assets": 134015.93
+          },
+          {
+            "date": "2021-06-25",
+            "total_assets": 134799.01
+          },
+          {
+            "date": "2021-06-28",
+            "total_assets": 135555.98
+          },
+          {
+            "date": "2021-06-29",
+            "total_assets": 136678.39
+          },
+          {
+            "date": "2021-06-30",
+            "total_assets": 138557.78
+          },
+          {
+            "date": "2021-07-01",
+            "total_assets": 156818.94
+          },
+          {
+            "date": "2021-07-02",
+            "total_assets": 156056.29
+          },
+          {
+            "date": "2021-07-05",
+            "total_assets": 161303.31
+          },
+          {
+            "date": "2021-07-07",
+            "total_assets": 158954.35
+          },
+          {
+            "date": "2021-07-08",
+            "total_assets": 159411.94
+          },
+          {
+            "date": "2021-07-09",
+            "total_assets": 156117.3
+          },
+          {
+            "date": "2021-07-12",
+            "total_assets": 160052.56
+          },
+          {
+            "date": "2021-07-13",
+            "total_assets": 157856.14
+          },
+          {
+            "date": "2021-07-14",
+            "total_assets": 159259.41
+          },
+          {
+            "date": "2021-07-15",
+            "total_assets": 163255.68
+          },
+          {
+            "date": "2021-07-16",
+            "total_assets": 160235.6
+          },
+          {
+            "date": "2021-07-19",
+            "total_assets": 158344.23
+          },
+          {
+            "date": "2021-07-20",
+            "total_assets": 154866.56
+          },
+          {
+            "date": "2021-07-21",
+            "total_assets": 154012.4
+          },
+          {
+            "date": "2021-07-22",
+            "total_assets": 154012.4
+          },
+          {
+            "date": "2021-07-23",
+            "total_assets": 153790.08
+          },
+          {
+            "date": "2021-07-26",
+            "total_assets": 151460.97
+          },
+          {
+            "date": "2021-07-27",
+            "total_assets": 149508.62
+          },
+          {
+            "date": "2021-07-28",
+            "total_assets": 145021.65
+          },
+          {
+            "date": "2021-07-29",
+            "total_assets": 149919.64
+          },
+          {
+            "date": "2021-07-30",
+            "total_assets": 150399.17
+          },
+          {
+            "date": "2021-08-02",
+            "total_assets": 173242.06
+          },
+          {
+            "date": "2021-08-04",
+            "total_assets": 176153.45
+          },
+          {
+            "date": "2021-08-05",
+            "total_assets": 175264.76
+          },
+          {
+            "date": "2021-08-06",
+            "total_assets": 172714.61
+          },
+          {
+            "date": "2021-08-09",
+            "total_assets": 170009.91
+          },
+          {
+            "date": "2021-08-10",
+            "total_assets": 170125.83
+          },
+          {
+            "date": "2021-08-11",
+            "total_assets": 169816.72
+          },
+          {
+            "date": "2021-08-12",
+            "total_assets": 168425.73
+          },
+          {
+            "date": "2021-08-13",
+            "total_assets": 163750.45
+          },
+          {
+            "date": "2021-08-16",
+            "total_assets": 161663.97
+          },
+          {
+            "date": "2021-08-17",
+            "total_assets": 157645.55
+          },
+          {
+            "date": "2021-08-18",
+            "total_assets": 160852.56
+          },
+          {
+            "date": "2021-08-19",
+            "total_assets": 152931.64
+          },
+          {
+            "date": "2021-08-20",
+            "total_assets": 153318.03
+          },
+          {
+            "date": "2021-08-23",
+            "total_assets": 160736.64
+          },
+          {
+            "date": "2021-08-24",
+            "total_assets": 162745.85
+          },
+          {
+            "date": "2021-08-25",
+            "total_assets": 165102.81
+          },
+          {
+            "date": "2021-08-26",
+            "total_assets": 166455.16
+          },
+          {
+            "date": "2021-08-27",
+            "total_assets": 170666.77
+          },
+          {
+            "date": "2021-08-30",
+            "total_assets": 173564.66
+          },
+          {
+            "date": "2021-08-31",
+            "total_assets": 175651.15
+          },
+          {
+            "date": "2021-09-01",
+            "total_assets": 196153.45
+          },
+          {
+            "date": "2021-09-02",
+            "total_assets": 192173.67
+          },
+          {
+            "date": "2021-09-03",
+            "total_assets": 196153.45
+          },
+          {
+            "date": "2021-09-06",
+            "total_assets": 197969.46
+          },
+          {
+            "date": "2021-09-07",
+            "total_assets": 195535.23
+          },
+          {
+            "date": "2021-09-08",
+            "total_assets": 190589.49
+          },
+          {
+            "date": "2021-09-09",
+            "total_assets": 191439.54
+          },
+          {
+            "date": "2021-09-10",
+            "total_assets": 195844.34
+          },
+          {
+            "date": "2021-09-13",
+            "total_assets": 195226.12
+          },
+          {
+            "date": "2021-09-14",
+            "total_assets": 195960.26
+          },
+          {
+            "date": "2021-09-15",
+            "total_assets": 193796.49
+          },
+          {
+            "date": "2021-09-16",
+            "total_assets": 192675.97
+          },
+          {
+            "date": "2021-09-17",
+            "total_assets": 195148.85
+          },
+          {
+            "date": "2021-09-22",
+            "total_assets": 185373.28
+          },
+          {
+            "date": "2021-09-23",
+            "total_assets": 188734.84
+          },
+          {
+            "date": "2021-09-24",
+            "total_assets": 192494.84
+          },
+          {
+            "date": "2021-09-27",
+            "total_assets": 194137.14
+          },
+          {
+            "date": "2021-09-28",
+            "total_assets": 189728.86
+          },
+          {
+            "date": "2021-09-29",
+            "total_assets": 182770.69
+          },
+          {
+            "date": "2021-09-30",
+            "total_assets": 186401.04
+          },
+          {
+            "date": "2021-10-01",
+            "total_assets": 196158.28
+          },
+          {
+            "date": "2021-10-04",
+            "total_assets": 193089.77
+          },
+          {
+            "date": "2021-10-05",
+            "total_assets": 193668.31
+          },
+          {
+            "date": "2021-10-06",
+            "total_assets": 193041.56
+          },
+          {
+            "date": "2021-10-07",
+            "total_assets": 202009.02
+          },
+          {
+            "date": "2021-10-08",
+            "total_assets": 199453.78
+          },
+          {
+            "date": "2021-10-12",
+            "total_assets": 195114.68
+          },
+          {
+            "date": "2021-10-13",
+            "total_assets": 195548.59
+          },
+          {
+            "date": "2021-10-14",
+            "total_assets": 194728.98
+          },
+          {
+            "date": "2021-10-15",
+            "total_assets": 202587.57
+          },
+          {
+            "date": "2021-10-18",
+            "total_assets": 202491.14
+          },
+          {
+            "date": "2021-10-19",
+            "total_assets": 206830.24
+          },
+          {
+            "date": "2021-10-20",
+            "total_assets": 206348.12
+          },
+          {
+            "date": "2021-10-21",
+            "total_assets": 206299.9
+          },
+          {
+            "date": "2021-10-22",
+            "total_assets": 206637.39
+          },
+          {
+            "date": "2021-10-25",
+            "total_assets": 207312.36
+          },
+          {
+            "date": "2021-10-26",
+            "total_assets": 209530.12
+          },
+          {
+            "date": "2021-10-27",
+            "total_assets": 210928.27
+          },
+          {
+            "date": "2021-10-28",
+            "total_assets": 209626.54
+          },
+          {
+            "date": "2021-10-29",
+            "total_assets": 207890.91
+          },
+          {
+            "date": "2021-11-01",
+            "total_assets": 231603.24
+          },
+          {
+            "date": "2021-11-02",
+            "total_assets": 231265.76
+          },
+          {
+            "date": "2021-11-03",
+            "total_assets": 231940.73
+          },
+          {
+            "date": "2021-11-04",
+            "total_assets": 233531.73
+          },
+          {
+            "date": "2021-11-05",
+            "total_assets": 235990.55
+          },
+          {
+            "date": "2021-11-08",
+            "total_assets": 238352.95
+          },
+          {
+            "date": "2021-11-09",
+            "total_assets": 242595.62
+          },
+          {
+            "date": "2021-11-10",
+            "total_assets": 243222.38
+          },
+          {
+            "date": "2021-11-11",
+            "total_assets": 239751.1
+          },
+          {
+            "date": "2021-11-12",
+            "total_assets": 242836.68
+          },
+          {
+            "date": "2021-11-15",
+            "total_assets": 246500.81
+          },
+          {
+            "date": "2021-11-16",
+            "total_assets": 246693.66
+          },
+          {
+            "date": "2021-11-17",
+            "total_assets": 247416.84
+          },
+          {
+            "date": "2021-11-18",
+            "total_assets": 250743.48
+          },
+          {
+            "date": "2021-11-19",
+            "total_assets": 252286.27
+          },
+          {
+            "date": "2021-11-22",
+            "total_assets": 251032.75
+          },
+          {
+            "date": "2021-11-23",
+            "total_assets": 246790.08
+          },
+          {
+            "date": "2021-11-24",
+            "total_assets": 246211.53
+          },
+          {
+            "date": "2021-11-25",
+            "total_assets": 246741.87
+          },
+          {
+            "date": "2021-11-26",
+            "total_assets": 237581.55
+          },
+          {
+            "date": "2021-11-29",
+            "total_assets": 237051.22
+          },
+          {
+            "date": "2021-11-30",
+            "total_assets": 237051.22
+          },
+          {
+            "date": "2021-12-01",
+            "total_assets": 260292.77
+          },
+          {
+            "date": "2021-12-02",
+            "total_assets": 261130.98
+          },
+          {
+            "date": "2021-12-03",
+            "total_assets": 264092.66
+          },
+          {
+            "date": "2021-12-07",
+            "total_assets": 264539.71
+          },
+          {
+            "date": "2021-12-08",
+            "total_assets": 268060.2
+          },
+          {
+            "date": "2021-12-09",
+            "total_assets": 267501.39
+          },
+          {
+            "date": "2021-12-10",
+            "total_assets": 267613.15
+          },
+          {
+            "date": "2021-12-13",
+            "total_assets": 265936.73
+          },
+          {
+            "date": "2021-12-14",
+            "total_assets": 259119.27
+          },
+          {
+            "date": "2021-12-15",
+            "total_assets": 260572.17
+          },
+          {
+            "date": "2021-12-16",
+            "total_assets": 266439.66
+          },
+          {
+            "date": "2021-12-20",
+            "total_assets": 265657.32
+          },
+          {
+            "date": "2021-12-21",
+            "total_assets": 268227.84
+          },
+          {
+            "date": "2021-12-22",
+            "total_assets": 266774.94
+          },
+          {
+            "date": "2021-12-23",
+            "total_assets": 271748.33
+          },
+          {
+            "date": "2021-12-24",
+            "total_assets": 273480.64
+          },
+          {
+            "date": "2021-12-27",
+            "total_assets": 276051.15
+          },
+          {
+            "date": "2021-12-28",
+            "total_assets": 279124.6
+          },
+          {
+            "date": "2021-12-29",
+            "total_assets": 280521.62
+          },
+          {
+            "date": "2021-12-30",
+            "total_assets": 278789.31
+          }
+        ],
+        "total_deposits": 240000.0,
+        "end_close": 2.0787,
+        "end_capital_pool": 0.0,
+        "end_shares": 134113.9204,
+        "end_avg_cost": 1.9167,
+        "end_market_value": 278789.31,
+        "end_total_assets": 278789.31,
+        "return_pct": 16.16,
+        "num_trades": 19,
+        "num_buys": 15,
+        "num_sells": 4,
+        "num_alerts": 0,
+        "num_completed_rounds": 4
       }
     },
     "2022": {
@@ -11971,6 +13134,989 @@
         "return_pct": -5.11,
         "num_trades": 2,
         "num_buys": 2,
+        "num_sells": 0,
+        "num_alerts": 0,
+        "num_completed_rounds": 0
+      },
+      "VII": {
+        "trades": [
+          {
+            "date": "2022-01-07",
+            "action": "BUY_TRANCHE_1",
+            "price": 2.0675,
+            "invested": 10000.0,
+            "capital_after": 10000.0
+          },
+          {
+            "date": "2022-01-21",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.01,
+            "invested": 10000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-02-08",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.0367,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-03-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.9883,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-04-08",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.885,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-05-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.7258,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-06-14",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.6325,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-07-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.3304,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-08-30",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.5383,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-09-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.465,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-10-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.2667,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-11-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.1717,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2022-12-09",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.4833,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          }
+        ],
+        "rounds": [],
+        "daily": [
+          {
+            "date": "2022-01-03",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2022-01-04",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2022-01-05",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2022-01-06",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2022-01-07",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2022-01-10",
+            "total_assets": 20050.38
+          },
+          {
+            "date": "2022-01-11",
+            "total_assets": 20076.58
+          },
+          {
+            "date": "2022-01-12",
+            "total_assets": 20227.73
+          },
+          {
+            "date": "2022-01-13",
+            "total_assets": 20237.81
+          },
+          {
+            "date": "2022-01-14",
+            "total_assets": 20157.19
+          },
+          {
+            "date": "2022-01-17",
+            "total_assets": 20368.8
+          },
+          {
+            "date": "2022-01-18",
+            "total_assets": 20268.04
+          },
+          {
+            "date": "2022-01-19",
+            "total_assets": 20126.96
+          },
+          {
+            "date": "2022-01-20",
+            "total_assets": 20036.28
+          },
+          {
+            "date": "2022-01-21",
+            "total_assets": 19721.89
+          },
+          {
+            "date": "2022-01-24",
+            "total_assets": 19836.36
+          },
+          {
+            "date": "2022-01-25",
+            "total_assets": 19321.23
+          },
+          {
+            "date": "2022-01-26",
+            "total_assets": 19333.5
+          },
+          {
+            "date": "2022-02-07",
+            "total_assets": 39713.71
+          },
+          {
+            "date": "2022-02-08",
+            "total_assets": 39983.54
+          },
+          {
+            "date": "2022-02-10",
+            "total_assets": 41145.09
+          },
+          {
+            "date": "2022-02-11",
+            "total_assets": 41226.89
+          },
+          {
+            "date": "2022-02-14",
+            "total_assets": 40147.14
+          },
+          {
+            "date": "2022-02-15",
+            "total_assets": 40302.55
+          },
+          {
+            "date": "2022-02-16",
+            "total_assets": 41104.19
+          },
+          {
+            "date": "2022-02-17",
+            "total_assets": 41431.39
+          },
+          {
+            "date": "2022-02-18",
+            "total_assets": 41308.69
+          },
+          {
+            "date": "2022-02-21",
+            "total_assets": 41104.19
+          },
+          {
+            "date": "2022-02-22",
+            "total_assets": 39762.68
+          },
+          {
+            "date": "2022-02-23",
+            "total_assets": 40466.15
+          },
+          {
+            "date": "2022-02-24",
+            "total_assets": 38380.27
+          },
+          {
+            "date": "2022-02-25",
+            "total_assets": 38314.83
+          },
+          {
+            "date": "2022-03-01",
+            "total_assets": 59819.94
+          },
+          {
+            "date": "2022-03-04",
+            "total_assets": 59034.66
+          },
+          {
+            "date": "2022-03-07",
+            "total_assets": 54803.76
+          },
+          {
+            "date": "2022-03-08",
+            "total_assets": 52849.14
+          },
+          {
+            "date": "2022-03-10",
+            "total_assets": 56795.5
+          },
+          {
+            "date": "2022-03-11",
+            "total_assets": 55546.03
+          },
+          {
+            "date": "2022-03-15",
+            "total_assets": 53616.14
+          },
+          {
+            "date": "2022-03-16",
+            "total_assets": 53727.48
+          },
+          {
+            "date": "2022-03-17",
+            "total_assets": 57055.3
+          },
+          {
+            "date": "2022-03-18",
+            "total_assets": 56795.5
+          },
+          {
+            "date": "2022-03-25",
+            "total_assets": 58713.02
+          },
+          {
+            "date": "2022-03-28",
+            "total_assets": 57463.54
+          },
+          {
+            "date": "2022-03-29",
+            "total_assets": 57884.16
+          },
+          {
+            "date": "2022-03-30",
+            "total_assets": 59084.15
+          },
+          {
+            "date": "2022-04-01",
+            "total_assets": 77834.67
+          },
+          {
+            "date": "2022-04-06",
+            "total_assets": 76869.73
+          },
+          {
+            "date": "2022-04-08",
+            "total_assets": 75966.64
+          },
+          {
+            "date": "2022-04-11",
+            "total_assets": 74052.36
+          },
+          {
+            "date": "2022-04-12",
+            "total_assets": 73632.57
+          },
+          {
+            "date": "2022-04-13",
+            "total_assets": 76503.98
+          },
+          {
+            "date": "2022-04-15",
+            "total_assets": 73850.86
+          },
+          {
+            "date": "2022-04-18",
+            "total_assets": 72658.63
+          },
+          {
+            "date": "2022-04-19",
+            "total_assets": 74018.78
+          },
+          {
+            "date": "2022-04-20",
+            "total_assets": 74656.87
+          },
+          {
+            "date": "2022-04-21",
+            "total_assets": 75177.42
+          },
+          {
+            "date": "2022-04-22",
+            "total_assets": 73145.6
+          },
+          {
+            "date": "2022-04-25",
+            "total_assets": 70223.81
+          },
+          {
+            "date": "2022-04-27",
+            "total_assets": 68175.19
+          },
+          {
+            "date": "2022-04-29",
+            "total_assets": 70391.73
+          },
+          {
+            "date": "2022-05-03",
+            "total_assets": 89703.26
+          },
+          {
+            "date": "2022-05-04",
+            "total_assets": 89552.13
+          },
+          {
+            "date": "2022-05-06",
+            "total_assets": 88146.8
+          },
+          {
+            "date": "2022-05-09",
+            "total_assets": 84860.48
+          },
+          {
+            "date": "2022-05-10",
+            "total_assets": 83347.04
+          },
+          {
+            "date": "2022-05-12",
+            "total_assets": 81293.1
+          },
+          {
+            "date": "2022-05-16",
+            "total_assets": 83692.97
+          },
+          {
+            "date": "2022-05-17",
+            "total_assets": 84990.2
+          },
+          {
+            "date": "2022-05-18",
+            "total_assets": 87217.12
+          },
+          {
+            "date": "2022-05-23",
+            "total_assets": 86309.05
+          },
+          {
+            "date": "2022-05-27",
+            "total_assets": 86417.16
+          },
+          {
+            "date": "2022-05-30",
+            "total_assets": 89314.3
+          },
+          {
+            "date": "2022-06-08",
+            "total_assets": 111692.56
+          },
+          {
+            "date": "2022-06-10",
+            "total_assets": 108881.89
+          },
+          {
+            "date": "2022-06-13",
+            "total_assets": 104492.93
+          },
+          {
+            "date": "2022-06-14",
+            "total_assets": 104709.14
+          },
+          {
+            "date": "2022-06-15",
+            "total_assets": 105136.74
+          },
+          {
+            "date": "2022-06-16",
+            "total_assets": 103800.48
+          },
+          {
+            "date": "2022-06-17",
+            "total_assets": 100459.84
+          },
+          {
+            "date": "2022-06-20",
+            "total_assets": 96771.77
+          },
+          {
+            "date": "2022-06-21",
+            "total_assets": 101234.87
+          },
+          {
+            "date": "2022-06-22",
+            "total_assets": 97039.02
+          },
+          {
+            "date": "2022-06-23",
+            "total_assets": 94767.38
+          },
+          {
+            "date": "2022-06-24",
+            "total_assets": 96745.04
+          },
+          {
+            "date": "2022-06-27",
+            "total_assets": 101021.07
+          },
+          {
+            "date": "2022-06-28",
+            "total_assets": 98829.6
+          },
+          {
+            "date": "2022-06-29",
+            "total_assets": 97172.64
+          },
+          {
+            "date": "2022-06-30",
+            "total_assets": 92281.94
+          },
+          {
+            "date": "2022-07-01",
+            "total_assets": 106429.13
+          },
+          {
+            "date": "2022-07-04",
+            "total_assets": 105333.4
+          },
+          {
+            "date": "2022-07-05",
+            "total_assets": 106850.89
+          },
+          {
+            "date": "2022-07-06",
+            "total_assets": 102265.44
+          },
+          {
+            "date": "2022-07-07",
+            "total_assets": 107708.6
+          },
+          {
+            "date": "2022-07-08",
+            "total_assets": 109259.08
+          },
+          {
+            "date": "2022-07-11",
+            "total_assets": 107939.52
+          },
+          {
+            "date": "2022-07-12",
+            "total_assets": 102331.42
+          },
+          {
+            "date": "2022-07-13",
+            "total_assets": 107774.58
+          },
+          {
+            "date": "2022-07-14",
+            "total_assets": 109028.15
+          },
+          {
+            "date": "2022-07-15",
+            "total_assets": 111238.41
+          },
+          {
+            "date": "2022-07-18",
+            "total_assets": 112854.86
+          },
+          {
+            "date": "2022-07-19",
+            "total_assets": 113745.56
+          },
+          {
+            "date": "2022-07-20",
+            "total_assets": 114702.24
+          },
+          {
+            "date": "2022-07-21",
+            "total_assets": 117308.36
+          },
+          {
+            "date": "2022-07-22",
+            "total_assets": 117440.31
+          },
+          {
+            "date": "2022-07-25",
+            "total_assets": 118957.8
+          },
+          {
+            "date": "2022-07-26",
+            "total_assets": 115955.81
+          },
+          {
+            "date": "2022-07-27",
+            "total_assets": 115757.88
+          },
+          {
+            "date": "2022-07-28",
+            "total_assets": 118298.02
+          },
+          {
+            "date": "2022-07-29",
+            "total_assets": 119584.59
+          },
+          {
+            "date": "2022-08-01",
+            "total_assets": 140178.39
+          },
+          {
+            "date": "2022-08-02",
+            "total_assets": 135625.92
+          },
+          {
+            "date": "2022-08-03",
+            "total_assets": 135790.87
+          },
+          {
+            "date": "2022-08-04",
+            "total_assets": 136285.7
+          },
+          {
+            "date": "2022-08-05",
+            "total_assets": 141662.88
+          },
+          {
+            "date": "2022-08-08",
+            "total_assets": 141069.09
+          },
+          {
+            "date": "2022-08-09",
+            "total_assets": 142256.68
+          },
+          {
+            "date": "2022-08-10",
+            "total_assets": 139848.5
+          },
+          {
+            "date": "2022-08-11",
+            "total_assets": 143939.12
+          },
+          {
+            "date": "2022-08-12",
+            "total_assets": 145885.46
+          },
+          {
+            "date": "2022-08-15",
+            "total_assets": 147897.78
+          },
+          {
+            "date": "2022-08-16",
+            "total_assets": 148392.61
+          },
+          {
+            "date": "2022-08-17",
+            "total_assets": 148524.57
+          },
+          {
+            "date": "2022-08-18",
+            "total_assets": 147172.02
+          },
+          {
+            "date": "2022-08-19",
+            "total_assets": 148326.63
+          },
+          {
+            "date": "2022-08-22",
+            "total_assets": 145192.69
+          },
+          {
+            "date": "2022-08-23",
+            "total_assets": 142949.45
+          },
+          {
+            "date": "2022-08-24",
+            "total_assets": 142784.51
+          },
+          {
+            "date": "2022-08-25",
+            "total_assets": 144367.97
+          },
+          {
+            "date": "2022-08-26",
+            "total_assets": 146380.29
+          },
+          {
+            "date": "2022-08-29",
+            "total_assets": 140013.44
+          },
+          {
+            "date": "2022-08-30",
+            "total_assets": 141794.84
+          },
+          {
+            "date": "2022-08-31",
+            "total_assets": 142716.58
+          },
+          {
+            "date": "2022-09-01",
+            "total_assets": 156341.19
+          },
+          {
+            "date": "2022-09-02",
+            "total_assets": 155035.39
+          },
+          {
+            "date": "2022-09-05",
+            "total_assets": 155696.8
+          },
+          {
+            "date": "2022-09-06",
+            "total_assets": 155167.67
+          },
+          {
+            "date": "2022-09-07",
+            "total_assets": 149082.67
+          },
+          {
+            "date": "2022-09-08",
+            "total_assets": 151860.6
+          },
+          {
+            "date": "2022-09-12",
+            "total_assets": 158298.36
+          },
+          {
+            "date": "2022-09-13",
+            "total_assets": 159709.38
+          },
+          {
+            "date": "2022-09-14",
+            "total_assets": 154506.26
+          },
+          {
+            "date": "2022-09-15",
+            "total_assets": 155432.24
+          },
+          {
+            "date": "2022-09-16",
+            "total_assets": 152081.07
+          },
+          {
+            "date": "2022-09-19",
+            "total_assets": 150758.25
+          },
+          {
+            "date": "2022-09-20",
+            "total_assets": 153051.15
+          },
+          {
+            "date": "2022-09-21",
+            "total_assets": 150537.78
+          },
+          {
+            "date": "2022-09-22",
+            "total_assets": 147186.61
+          },
+          {
+            "date": "2022-09-23",
+            "total_assets": 145158.28
+          },
+          {
+            "date": "2022-09-26",
+            "total_assets": 137265.41
+          },
+          {
+            "date": "2022-09-27",
+            "total_assets": 138323.67
+          },
+          {
+            "date": "2022-09-28",
+            "total_assets": 132459.13
+          },
+          {
+            "date": "2022-09-29",
+            "total_assets": 133120.55
+          },
+          {
+            "date": "2022-09-30",
+            "total_assets": 130386.7
+          },
+          {
+            "date": "2022-10-03",
+            "total_assets": 147961.52
+          },
+          {
+            "date": "2022-10-04",
+            "total_assets": 154046.53
+          },
+          {
+            "date": "2022-10-05",
+            "total_assets": 158303.07
+          },
+          {
+            "date": "2022-10-06",
+            "total_assets": 160583.37
+          },
+          {
+            "date": "2022-10-07",
+            "total_assets": 156174.8
+          },
+          {
+            "date": "2022-10-11",
+            "total_assets": 142695.73
+          },
+          {
+            "date": "2022-10-12",
+            "total_assets": 142543.71
+          },
+          {
+            "date": "2022-10-13",
+            "total_assets": 136361.58
+          },
+          {
+            "date": "2022-10-14",
+            "total_assets": 144317.27
+          },
+          {
+            "date": "2022-10-17",
+            "total_assets": 139959.38
+          },
+          {
+            "date": "2022-10-18",
+            "total_assets": 142797.08
+          },
+          {
+            "date": "2022-10-19",
+            "total_assets": 140668.8
+          },
+          {
+            "date": "2022-10-20",
+            "total_assets": 137831.1
+          },
+          {
+            "date": "2022-10-21",
+            "total_assets": 136513.6
+          },
+          {
+            "date": "2022-10-24",
+            "total_assets": 138489.85
+          },
+          {
+            "date": "2022-10-25",
+            "total_assets": 133625.23
+          },
+          {
+            "date": "2022-10-26",
+            "total_assets": 134790.71
+          },
+          {
+            "date": "2022-10-27",
+            "total_assets": 139503.32
+          },
+          {
+            "date": "2022-10-28",
+            "total_assets": 135652.15
+          },
+          {
+            "date": "2022-10-31",
+            "total_assets": 139300.62
+          },
+          {
+            "date": "2022-11-01",
+            "total_assets": 160972.84
+          },
+          {
+            "date": "2022-11-02",
+            "total_assets": 162493.04
+          },
+          {
+            "date": "2022-11-03",
+            "total_assets": 159661.54
+          },
+          {
+            "date": "2022-11-04",
+            "total_assets": 160932.83
+          },
+          {
+            "date": "2022-11-07",
+            "total_assets": 166191.31
+          },
+          {
+            "date": "2022-11-08",
+            "total_assets": 168965.02
+          },
+          {
+            "date": "2022-11-09",
+            "total_assets": 175379.22
+          },
+          {
+            "date": "2022-11-10",
+            "total_assets": 172836.65
+          },
+          {
+            "date": "2022-11-11",
+            "total_assets": 186069.55
+          },
+          {
+            "date": "2022-11-14",
+            "total_assets": 189421.11
+          },
+          {
+            "date": "2022-11-15",
+            "total_assets": 200053.66
+          },
+          {
+            "date": "2022-11-16",
+            "total_assets": 199186.88
+          },
+          {
+            "date": "2022-11-17",
+            "total_assets": 200400.37
+          },
+          {
+            "date": "2022-11-18",
+            "total_assets": 198897.95
+          },
+          {
+            "date": "2022-11-21",
+            "total_assets": 198377.88
+          },
+          {
+            "date": "2022-11-22",
+            "total_assets": 200804.87
+          },
+          {
+            "date": "2022-11-23",
+            "total_assets": 203809.72
+          },
+          {
+            "date": "2022-11-24",
+            "total_assets": 208317.0
+          },
+          {
+            "date": "2022-11-25",
+            "total_assets": 207045.71
+          },
+          {
+            "date": "2022-11-28",
+            "total_assets": 201093.8
+          },
+          {
+            "date": "2022-11-29",
+            "total_assets": 204849.86
+          },
+          {
+            "date": "2022-11-30",
+            "total_assets": 208952.64
+          },
+          {
+            "date": "2022-12-01",
+            "total_assets": 234442.27
+          },
+          {
+            "date": "2022-12-02",
+            "total_assets": 232535.34
+          },
+          {
+            "date": "2022-12-05",
+            "total_assets": 233055.41
+          },
+          {
+            "date": "2022-12-06",
+            "total_assets": 226005.57
+          },
+          {
+            "date": "2022-12-07",
+            "total_assets": 224098.65
+          },
+          {
+            "date": "2022-12-08",
+            "total_assets": 220515.94
+          },
+          {
+            "date": "2022-12-09",
+            "total_assets": 225716.65
+          },
+          {
+            "date": "2022-12-12",
+            "total_assets": 222039.24
+          },
+          {
+            "date": "2022-12-13",
+            "total_assets": 220834.57
+          },
+          {
+            "date": "2022-12-14",
+            "total_assets": 226350.68
+          },
+          {
+            "date": "2022-12-15",
+            "total_assets": 226287.28
+          },
+          {
+            "date": "2022-12-16",
+            "total_assets": 218995.87
+          },
+          {
+            "date": "2022-12-19",
+            "total_assets": 216903.55
+          },
+          {
+            "date": "2022-12-20",
+            "total_assets": 209041.51
+          },
+          {
+            "date": "2022-12-21",
+            "total_assets": 210182.78
+          },
+          {
+            "date": "2022-12-22",
+            "total_assets": 216903.55
+          },
+          {
+            "date": "2022-12-23",
+            "total_assets": 211831.27
+          },
+          {
+            "date": "2022-12-26",
+            "total_assets": 212592.11
+          },
+          {
+            "date": "2022-12-27",
+            "total_assets": 214747.83
+          },
+          {
+            "date": "2022-12-28",
+            "total_assets": 209231.72
+          },
+          {
+            "date": "2022-12-29",
+            "total_assets": 206885.79
+          },
+          {
+            "date": "2022-12-30",
+            "total_assets": 209929.16
+          }
+        ],
+        "total_deposits": 240000.0,
+        "end_close": 1.3796,
+        "end_capital_pool": 0.0,
+        "end_shares": 152168.5253,
+        "end_avg_cost": 1.5772,
+        "end_market_value": 209929.16,
+        "end_total_assets": 209929.16,
+        "return_pct": -12.53,
+        "num_trades": 13,
+        "num_buys": 13,
         "num_sells": 0,
         "num_alerts": 0,
         "num_completed_rounds": 0
@@ -18387,6 +20533,1078 @@
         "num_sells": 12,
         "num_alerts": 0,
         "num_completed_rounds": 12
+      },
+      "VII": {
+        "trades": [
+          {
+            "date": "2023-02-07",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.6358,
+            "invested": 20000.0,
+            "capital_after": 20000.0
+          },
+          {
+            "date": "2023-02-23",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.6796,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-03-13",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.6583,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-04-21",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.6967,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-05-03",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.6833,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-07-07",
+            "action": "SELL_ALL",
+            "price": 1.9671,
+            "invested": -117755.92,
+            "capital_after": 157755.92
+          },
+          {
+            "date": "2023-07-10",
+            "action": "BUY_TRANCHE_1",
+            "price": 1.9654,
+            "invested": 78877.96,
+            "capital_after": 78877.96
+          },
+          {
+            "date": "2023-07-11",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.0262,
+            "invested": 78877.96,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-08-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.0262,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-09-12",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.9683,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-10-03",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.935,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2023-11-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 1.9175,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          }
+        ],
+        "rounds": [
+          {
+            "entry_date": "2023-02-07",
+            "exit_date": "2023-07-07",
+            "days_held": 150,
+            "entry_avg_cost": 1.6705,
+            "exit_price": 1.9671,
+            "pnl": 17755.92,
+            "pnl_pct": 17.76,
+            "total_invested": 100000.0,
+            "total_proceeds": 117755.92
+          }
+        ],
+        "daily": [
+          {
+            "date": "2023-01-03",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-04",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-05",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-06",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-09",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-10",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-11",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-12",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-13",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-16",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-17",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-30",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-01-31",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2023-02-01",
+            "total_assets": 40000.0
+          },
+          {
+            "date": "2023-02-02",
+            "total_assets": 40000.0
+          },
+          {
+            "date": "2023-02-03",
+            "total_assets": 40000.0
+          },
+          {
+            "date": "2023-02-06",
+            "total_assets": 40000.0
+          },
+          {
+            "date": "2023-02-07",
+            "total_assets": 40000.0
+          },
+          {
+            "date": "2023-02-08",
+            "total_assets": 40453.39
+          },
+          {
+            "date": "2023-02-09",
+            "total_assets": 40468.67
+          },
+          {
+            "date": "2023-02-10",
+            "total_assets": 40371.88
+          },
+          {
+            "date": "2023-02-13",
+            "total_assets": 40269.99
+          },
+          {
+            "date": "2023-02-14",
+            "total_assets": 40606.21
+          },
+          {
+            "date": "2023-02-15",
+            "total_assets": 39933.77
+          },
+          {
+            "date": "2023-02-16",
+            "total_assets": 40402.45
+          },
+          {
+            "date": "2023-02-17",
+            "total_assets": 40112.07
+          },
+          {
+            "date": "2023-02-20",
+            "total_assets": 40254.71
+          },
+          {
+            "date": "2023-02-21",
+            "total_assets": 40305.65
+          },
+          {
+            "date": "2023-02-22",
+            "total_assets": 39938.87
+          },
+          {
+            "date": "2023-02-23",
+            "total_assets": 40534.9
+          },
+          {
+            "date": "2023-02-24",
+            "total_assets": 40112.55
+          },
+          {
+            "date": "2023-03-01",
+            "total_assets": 60092.44
+          },
+          {
+            "date": "2023-03-02",
+            "total_assets": 60203.05
+          },
+          {
+            "date": "2023-03-03",
+            "total_assets": 60534.9
+          },
+          {
+            "date": "2023-03-06",
+            "total_assets": 61319.25
+          },
+          {
+            "date": "2023-03-07",
+            "total_assets": 61892.43
+          },
+          {
+            "date": "2023-03-08",
+            "total_assets": 61389.64
+          },
+          {
+            "date": "2023-03-09",
+            "total_assets": 61279.02
+          },
+          {
+            "date": "2023-03-10",
+            "total_assets": 59830.99
+          },
+          {
+            "date": "2023-03-13",
+            "total_assets": 60022.05
+          },
+          {
+            "date": "2023-03-14",
+            "total_assets": 58740.17
+          },
+          {
+            "date": "2023-03-15",
+            "total_assets": 59087.03
+          },
+          {
+            "date": "2023-03-16",
+            "total_assets": 58091.69
+          },
+          {
+            "date": "2023-03-17",
+            "total_assets": 59569.62
+          },
+          {
+            "date": "2023-03-20",
+            "total_assets": 59403.73
+          },
+          {
+            "date": "2023-03-21",
+            "total_assets": 59916.48
+          },
+          {
+            "date": "2023-03-22",
+            "total_assets": 61952.41
+          },
+          {
+            "date": "2023-03-23",
+            "total_assets": 62842.18
+          },
+          {
+            "date": "2023-03-24",
+            "total_assets": 63505.74
+          },
+          {
+            "date": "2023-03-27",
+            "total_assets": 62947.75
+          },
+          {
+            "date": "2023-03-28",
+            "total_assets": 61696.03
+          },
+          {
+            "date": "2023-03-29",
+            "total_assets": 61907.16
+          },
+          {
+            "date": "2023-03-30",
+            "total_assets": 62766.78
+          },
+          {
+            "date": "2023-03-31",
+            "total_assets": 63264.45
+          },
+          {
+            "date": "2023-04-06",
+            "total_assets": 82450.08
+          },
+          {
+            "date": "2023-04-07",
+            "total_assets": 82812.02
+          },
+          {
+            "date": "2023-04-10",
+            "total_assets": 83264.45
+          },
+          {
+            "date": "2023-04-11",
+            "total_assets": 83566.07
+          },
+          {
+            "date": "2023-04-12",
+            "total_assets": 83762.12
+          },
+          {
+            "date": "2023-04-13",
+            "total_assets": 82827.1
+          },
+          {
+            "date": "2023-04-14",
+            "total_assets": 83988.33
+          },
+          {
+            "date": "2023-04-17",
+            "total_assets": 83671.63
+          },
+          {
+            "date": "2023-04-18",
+            "total_assets": 83415.26
+          },
+          {
+            "date": "2023-04-19",
+            "total_assets": 82766.78
+          },
+          {
+            "date": "2023-04-20",
+            "total_assets": 82208.78
+          },
+          {
+            "date": "2023-04-21",
+            "total_assets": 81409.49
+          },
+          {
+            "date": "2023-04-24",
+            "total_assets": 81329.52
+          },
+          {
+            "date": "2023-04-25",
+            "total_assets": 78950.42
+          },
+          {
+            "date": "2023-04-26",
+            "total_assets": 78870.45
+          },
+          {
+            "date": "2023-04-27",
+            "total_assets": 79110.36
+          },
+          {
+            "date": "2023-04-28",
+            "total_assets": 80669.77
+          },
+          {
+            "date": "2023-05-02",
+            "total_assets": 101389.5
+          },
+          {
+            "date": "2023-05-03",
+            "total_assets": 100769.73
+          },
+          {
+            "date": "2023-05-04",
+            "total_assets": 101218.71
+          },
+          {
+            "date": "2023-05-05",
+            "total_assets": 101842.28
+          },
+          {
+            "date": "2023-05-08",
+            "total_assets": 102615.52
+          },
+          {
+            "date": "2023-05-09",
+            "total_assets": 102840.0
+          },
+          {
+            "date": "2023-05-10",
+            "total_assets": 101368.37
+          },
+          {
+            "date": "2023-05-11",
+            "total_assets": 100220.99
+          },
+          {
+            "date": "2023-05-12",
+            "total_assets": 100146.16
+          },
+          {
+            "date": "2023-05-15",
+            "total_assets": 99921.67
+          },
+          {
+            "date": "2023-05-16",
+            "total_assets": 102341.14
+          },
+          {
+            "date": "2023-05-17",
+            "total_assets": 105434.08
+          },
+          {
+            "date": "2023-05-18",
+            "total_assets": 108053.09
+          },
+          {
+            "date": "2023-05-19",
+            "total_assets": 108776.44
+          },
+          {
+            "date": "2023-05-22",
+            "total_assets": 108701.61
+          },
+          {
+            "date": "2023-05-23",
+            "total_assets": 108901.15
+          },
+          {
+            "date": "2023-05-24",
+            "total_assets": 108127.92
+          },
+          {
+            "date": "2023-05-25",
+            "total_assets": 109774.16
+          },
+          {
+            "date": "2023-05-26",
+            "total_assets": 112991.81
+          },
+          {
+            "date": "2023-05-29",
+            "total_assets": 114862.53
+          },
+          {
+            "date": "2023-05-30",
+            "total_assets": 115012.19
+          },
+          {
+            "date": "2023-05-31",
+            "total_assets": 114263.9
+          },
+          {
+            "date": "2023-06-01",
+            "total_assets": 133615.38
+          },
+          {
+            "date": "2023-06-02",
+            "total_assets": 136658.43
+          },
+          {
+            "date": "2023-06-05",
+            "total_assets": 136433.94
+          },
+          {
+            "date": "2023-06-06",
+            "total_assets": 137082.46
+          },
+          {
+            "date": "2023-06-07",
+            "total_assets": 139352.27
+          },
+          {
+            "date": "2023-06-08",
+            "total_assets": 136259.34
+          },
+          {
+            "date": "2023-06-09",
+            "total_assets": 138828.47
+          },
+          {
+            "date": "2023-06-12",
+            "total_assets": 139851.13
+          },
+          {
+            "date": "2023-06-13",
+            "total_assets": 143916.84
+          },
+          {
+            "date": "2023-06-14",
+            "total_assets": 143941.78
+          },
+          {
+            "date": "2023-06-15",
+            "total_assets": 145588.02
+          },
+          {
+            "date": "2023-06-16",
+            "total_assets": 144615.25
+          },
+          {
+            "date": "2023-06-19",
+            "total_assets": 144415.7
+          },
+          {
+            "date": "2023-06-20",
+            "total_assets": 143268.32
+          },
+          {
+            "date": "2023-06-21",
+            "total_assets": 143268.32
+          },
+          {
+            "date": "2023-06-26",
+            "total_assets": 141447.48
+          },
+          {
+            "date": "2023-06-27",
+            "total_assets": 139626.64
+          },
+          {
+            "date": "2023-06-28",
+            "total_assets": 139776.3
+          },
+          {
+            "date": "2023-06-29",
+            "total_assets": 139975.85
+          },
+          {
+            "date": "2023-06-30",
+            "total_assets": 140275.16
+          },
+          {
+            "date": "2023-07-03",
+            "total_assets": 163742.24
+          },
+          {
+            "date": "2023-07-04",
+            "total_assets": 164839.73
+          },
+          {
+            "date": "2023-07-05",
+            "total_assets": 163442.92
+          },
+          {
+            "date": "2023-07-06",
+            "total_assets": 159152.73
+          },
+          {
+            "date": "2023-07-07",
+            "total_assets": 157755.92
+          },
+          {
+            "date": "2023-07-10",
+            "total_assets": 157755.92
+          },
+          {
+            "date": "2023-07-11",
+            "total_assets": 160197.34
+          },
+          {
+            "date": "2023-07-12",
+            "total_assets": 161086.78
+          },
+          {
+            "date": "2023-07-13",
+            "total_assets": 164512.75
+          },
+          {
+            "date": "2023-07-14",
+            "total_assets": 167839.9
+          },
+          {
+            "date": "2023-07-17",
+            "total_assets": 167839.9
+          },
+          {
+            "date": "2023-07-18",
+            "total_assets": 167345.77
+          },
+          {
+            "date": "2023-07-19",
+            "total_assets": 165369.25
+          },
+          {
+            "date": "2023-07-20",
+            "total_assets": 165863.38
+          },
+          {
+            "date": "2023-07-21",
+            "total_assets": 162832.71
+          },
+          {
+            "date": "2023-07-24",
+            "total_assets": 163392.72
+          },
+          {
+            "date": "2023-07-25",
+            "total_assets": 167181.06
+          },
+          {
+            "date": "2023-07-26",
+            "total_assets": 165698.67
+          },
+          {
+            "date": "2023-07-27",
+            "total_assets": 168498.75
+          },
+          {
+            "date": "2023-07-28",
+            "total_assets": 168663.46
+          },
+          {
+            "date": "2023-07-31",
+            "total_assets": 165533.96
+          },
+          {
+            "date": "2023-08-01",
+            "total_assets": 187345.77
+          },
+          {
+            "date": "2023-08-02",
+            "total_assets": 180493.82
+          },
+          {
+            "date": "2023-08-04",
+            "total_assets": 180197.34
+          },
+          {
+            "date": "2023-08-07",
+            "total_assets": 184532.75
+          },
+          {
+            "date": "2023-08-08",
+            "total_assets": 181049.6
+          },
+          {
+            "date": "2023-08-09",
+            "total_assets": 180827.27
+          },
+          {
+            "date": "2023-08-10",
+            "total_assets": 176158.37
+          },
+          {
+            "date": "2023-08-11",
+            "total_assets": 176158.37
+          },
+          {
+            "date": "2023-08-14",
+            "total_assets": 170414.88
+          },
+          {
+            "date": "2023-08-15",
+            "total_assets": 172527.0
+          },
+          {
+            "date": "2023-08-16",
+            "total_assets": 170970.7
+          },
+          {
+            "date": "2023-08-17",
+            "total_assets": 173490.43
+          },
+          {
+            "date": "2023-08-18",
+            "total_assets": 170748.37
+          },
+          {
+            "date": "2023-08-21",
+            "total_assets": 170563.1
+          },
+          {
+            "date": "2023-08-22",
+            "total_assets": 172156.46
+          },
+          {
+            "date": "2023-08-23",
+            "total_assets": 174898.51
+          },
+          {
+            "date": "2023-08-24",
+            "total_assets": 179159.81
+          },
+          {
+            "date": "2023-08-25",
+            "total_assets": 172378.78
+          },
+          {
+            "date": "2023-08-28",
+            "total_assets": 173564.54
+          },
+          {
+            "date": "2023-08-29",
+            "total_assets": 176232.48
+          },
+          {
+            "date": "2023-08-30",
+            "total_assets": 178566.93
+          },
+          {
+            "date": "2023-08-31",
+            "total_assets": 176677.14
+          },
+          {
+            "date": "2023-09-01",
+            "total_assets": 197381.18
+          },
+          {
+            "date": "2023-09-04",
+            "total_assets": 199456.25
+          },
+          {
+            "date": "2023-09-05",
+            "total_assets": 199604.46
+          },
+          {
+            "date": "2023-09-06",
+            "total_assets": 198566.93
+          },
+          {
+            "date": "2023-09-07",
+            "total_assets": 195676.66
+          },
+          {
+            "date": "2023-09-08",
+            "total_assets": 194898.51
+          },
+          {
+            "date": "2023-09-11",
+            "total_assets": 192230.57
+          },
+          {
+            "date": "2023-09-12",
+            "total_assets": 195046.73
+          },
+          {
+            "date": "2023-09-13",
+            "total_assets": 195666.05
+          },
+          {
+            "date": "2023-09-14",
+            "total_assets": 201652.88
+          },
+          {
+            "date": "2023-09-15",
+            "total_assets": 203345.71
+          },
+          {
+            "date": "2023-09-18",
+            "total_assets": 198556.25
+          },
+          {
+            "date": "2023-09-19",
+            "total_assets": 196533.11
+          },
+          {
+            "date": "2023-09-20",
+            "total_assets": 194675.13
+          },
+          {
+            "date": "2023-09-21",
+            "total_assets": 188605.73
+          },
+          {
+            "date": "2023-09-22",
+            "total_assets": 189555.36
+          },
+          {
+            "date": "2023-09-25",
+            "total_assets": 192362.98
+          },
+          {
+            "date": "2023-09-26",
+            "total_assets": 188275.42
+          },
+          {
+            "date": "2023-09-27",
+            "total_assets": 188358.0
+          },
+          {
+            "date": "2023-09-28",
+            "total_assets": 190215.98
+          },
+          {
+            "date": "2023-10-02",
+            "total_assets": 214757.71
+          },
+          {
+            "date": "2023-10-03",
+            "total_assets": 211743.65
+          },
+          {
+            "date": "2023-10-04",
+            "total_assets": 207047.35
+          },
+          {
+            "date": "2023-10-05",
+            "total_assets": 212837.93
+          },
+          {
+            "date": "2023-10-06",
+            "total_assets": 214205.79
+          },
+          {
+            "date": "2023-10-11",
+            "total_assets": 218947.68
+          },
+          {
+            "date": "2023-10-12",
+            "total_assets": 222412.9
+          },
+          {
+            "date": "2023-10-13",
+            "total_assets": 220178.74
+          },
+          {
+            "date": "2023-10-16",
+            "total_assets": 217351.85
+          },
+          {
+            "date": "2023-10-17",
+            "total_assets": 216850.3
+          },
+          {
+            "date": "2023-10-18",
+            "total_assets": 211698.06
+          },
+          {
+            "date": "2023-10-19",
+            "total_assets": 210649.37
+          },
+          {
+            "date": "2023-10-20",
+            "total_assets": 210649.37
+          },
+          {
+            "date": "2023-10-23",
+            "total_assets": 206682.59
+          },
+          {
+            "date": "2023-10-24",
+            "total_assets": 208597.59
+          },
+          {
+            "date": "2023-10-25",
+            "total_assets": 209646.28
+          },
+          {
+            "date": "2023-10-26",
+            "total_assets": 201165.59
+          },
+          {
+            "date": "2023-10-27",
+            "total_assets": 203673.32
+          },
+          {
+            "date": "2023-10-30",
+            "total_assets": 203810.1
+          },
+          {
+            "date": "2023-10-31",
+            "total_assets": 199615.35
+          },
+          {
+            "date": "2023-11-01",
+            "total_assets": 221575.94
+          },
+          {
+            "date": "2023-11-02",
+            "total_assets": 229828.66
+          },
+          {
+            "date": "2023-11-03",
+            "total_assets": 232974.94
+          },
+          {
+            "date": "2023-11-06",
+            "total_assets": 237469.63
+          },
+          {
+            "date": "2023-11-07",
+            "total_assets": 237969.05
+          },
+          {
+            "date": "2023-11-08",
+            "total_assets": 239766.92
+          },
+          {
+            "date": "2023-11-09",
+            "total_assets": 240266.33
+          },
+          {
+            "date": "2023-11-10",
+            "total_assets": 238018.99
+          },
+          {
+            "date": "2023-11-13",
+            "total_assets": 242913.21
+          },
+          {
+            "date": "2023-11-14",
+            "total_assets": 245310.38
+          },
+          {
+            "date": "2023-11-15",
+            "total_assets": 250704.01
+          },
+          {
+            "date": "2023-11-16",
+            "total_assets": 251203.42
+          },
+          {
+            "date": "2023-11-17",
+            "total_assets": 252701.65
+          },
+          {
+            "date": "2023-11-20",
+            "total_assets": 252451.95
+          },
+          {
+            "date": "2023-11-21",
+            "total_assets": 258195.17
+          },
+          {
+            "date": "2023-11-22",
+            "total_assets": 254949.0
+          },
+          {
+            "date": "2023-11-23",
+            "total_assets": 254449.59
+          },
+          {
+            "date": "2023-11-24",
+            "total_assets": 254949.0
+          },
+          {
+            "date": "2023-11-27",
+            "total_assets": 250704.01
+          },
+          {
+            "date": "2023-11-28",
+            "total_assets": 256696.93
+          },
+          {
+            "date": "2023-11-29",
+            "total_assets": 256197.52
+          },
+          {
+            "date": "2023-11-30",
+            "total_assets": 257196.34
+          },
+          {
+            "date": "2023-12-01",
+            "total_assets": 278694.58
+          },
+          {
+            "date": "2023-12-04",
+            "total_assets": 278444.87
+          },
+          {
+            "date": "2023-12-05",
+            "total_assets": 274949.0
+          },
+          {
+            "date": "2023-12-06",
+            "total_assets": 276946.64
+          },
+          {
+            "date": "2023-12-07",
+            "total_assets": 274199.88
+          },
+          {
+            "date": "2023-12-08",
+            "total_assets": 276946.64
+          },
+          {
+            "date": "2023-12-11",
+            "total_assets": 278444.87
+          },
+          {
+            "date": "2023-12-12",
+            "total_assets": 279193.99
+          },
+          {
+            "date": "2023-12-13",
+            "total_assets": 279443.69
+          },
+          {
+            "date": "2023-12-14",
+            "total_assets": 285436.62
+          },
+          {
+            "date": "2023-12-15",
+            "total_assets": 286685.14
+          },
+          {
+            "date": "2023-12-18",
+            "total_assets": 285686.32
+          },
+          {
+            "date": "2023-12-19",
+            "total_assets": 282939.56
+          },
+          {
+            "date": "2023-12-20",
+            "total_assets": 286685.14
+          },
+          {
+            "date": "2023-12-21",
+            "total_assets": 282440.15
+          },
+          {
+            "date": "2023-12-22",
+            "total_assets": 283438.97
+          },
+          {
+            "date": "2023-12-25",
+            "total_assets": 284937.21
+          },
+          {
+            "date": "2023-12-26",
+            "total_assets": 287933.67
+          },
+          {
+            "date": "2023-12-27",
+            "total_assets": 292178.66
+          },
+          {
+            "date": "2023-12-28",
+            "total_assets": 291928.95
+          },
+          {
+            "date": "2023-12-29",
+            "total_assets": 291928.95
+          }
+        ],
+        "total_deposits": 240000.0,
+        "end_close": 2.2688,
+        "end_capital_pool": 20000.0,
+        "end_shares": 119858.4907,
+        "end_avg_cost": 1.9836,
+        "end_market_value": 271928.95,
+        "end_total_assets": 291928.95,
+        "return_pct": 21.64,
+        "num_trades": 12,
+        "num_buys": 11,
+        "num_sells": 1,
+        "num_alerts": 0,
+        "num_completed_rounds": 1
       }
     },
     "2024": {
@@ -24452,6 +27670,1190 @@
         "num_sells": 6,
         "num_alerts": 0,
         "num_completed_rounds": 6
+      },
+      "VII": {
+        "trades": [
+          {
+            "date": "2024-01-03",
+            "action": "BUY_TRANCHE_1",
+            "price": 2.1917,
+            "invested": 10000.0,
+            "capital_after": 10000.0
+          },
+          {
+            "date": "2024-01-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.1875,
+            "invested": 10000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-04-17",
+            "action": "SELL_ALL",
+            "price": 2.8604,
+            "invested": -26127.52,
+            "capital_after": 86127.52
+          },
+          {
+            "date": "2024-04-18",
+            "action": "BUY_TRANCHE_1",
+            "price": 2.8938,
+            "invested": 43063.76,
+            "capital_after": 43063.76
+          },
+          {
+            "date": "2024-04-19",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.675,
+            "invested": 43063.76,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-05-03",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.9,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-05-31",
+            "action": "SELL_ALL",
+            "price": 3.1625,
+            "invested": -119785.38,
+            "capital_after": 119785.38
+          },
+          {
+            "date": "2024-06-03",
+            "action": "BUY_TRANCHE_1",
+            "price": 3.2708,
+            "invested": 69892.69,
+            "capital_after": 69892.69
+          },
+          {
+            "date": "2024-06-25",
+            "action": "SELL_ALL",
+            "price": 3.6521,
+            "invested": -78039.42,
+            "capital_after": 147932.1
+          },
+          {
+            "date": "2024-06-26",
+            "action": "BUY_TRANCHE_1",
+            "price": 3.6875,
+            "invested": 73966.05,
+            "capital_after": 73966.05
+          },
+          {
+            "date": "2024-06-28",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.725,
+            "invested": 73966.05,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-07-19",
+            "action": "SELL_ALL",
+            "price": 3.6854,
+            "invested": -147104.32,
+            "capital_after": 167104.32
+          },
+          {
+            "date": "2024-07-22",
+            "action": "BUY_TRANCHE_1",
+            "price": 3.5146,
+            "invested": 83552.16,
+            "capital_after": 83552.16
+          },
+          {
+            "date": "2024-07-23",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.6729,
+            "invested": 83552.16,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-08-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.2708,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-09-05",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.0646,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-10-30",
+            "action": "SELL_ALL",
+            "price": 3.5583,
+            "invested": -210518.09,
+            "capital_after": 230518.09
+          },
+          {
+            "date": "2024-11-01",
+            "action": "BUY_TRANCHE_1",
+            "price": 3.5146,
+            "invested": 125259.04,
+            "capital_after": 125259.04
+          },
+          {
+            "date": "2024-11-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.5917,
+            "invested": 125259.04,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2024-12-03",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.5792,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          }
+        ],
+        "rounds": [
+          {
+            "entry_date": "2024-01-03",
+            "exit_date": "2024-04-17",
+            "days_held": 105,
+            "entry_avg_cost": 2.1896,
+            "exit_price": 2.8604,
+            "pnl": 6127.52,
+            "pnl_pct": 30.64,
+            "total_invested": 20000.0,
+            "total_proceeds": 26127.52
+          },
+          {
+            "entry_date": "2024-04-18",
+            "exit_date": "2024-05-31",
+            "days_held": 43,
+            "entry_avg_cost": 2.8019,
+            "exit_price": 3.1625,
+            "pnl": 13657.86,
+            "pnl_pct": 12.87,
+            "total_invested": 106127.52,
+            "total_proceeds": 119785.38
+          },
+          {
+            "entry_date": "2024-06-03",
+            "exit_date": "2024-06-25",
+            "days_held": 22,
+            "entry_avg_cost": 3.2708,
+            "exit_price": 3.6521,
+            "pnl": 8146.73,
+            "pnl_pct": 11.66,
+            "total_invested": 69892.69,
+            "total_proceeds": 78039.42
+          },
+          {
+            "entry_date": "2024-06-26",
+            "exit_date": "2024-07-19",
+            "days_held": 23,
+            "entry_avg_cost": 3.7062,
+            "exit_price": 3.6854,
+            "pnl": -827.78,
+            "pnl_pct": -0.56,
+            "total_invested": 147932.1,
+            "total_proceeds": 147104.32
+          },
+          {
+            "entry_date": "2024-07-22",
+            "exit_date": "2024-10-30",
+            "days_held": 100,
+            "entry_avg_cost": 3.5006,
+            "exit_price": 3.5583,
+            "pnl": 3413.77,
+            "pnl_pct": 1.65,
+            "total_invested": 207104.32,
+            "total_proceeds": 210518.09
+          }
+        ],
+        "daily": [
+          {
+            "date": "2024-01-02",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2024-01-03",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2024-01-04",
+            "total_assets": 19980.99
+          },
+          {
+            "date": "2024-01-05",
+            "total_assets": 19923.9
+          },
+          {
+            "date": "2024-01-08",
+            "total_assets": 20114.2
+          },
+          {
+            "date": "2024-01-09",
+            "total_assets": 20038.08
+          },
+          {
+            "date": "2024-01-10",
+            "total_assets": 19809.72
+          },
+          {
+            "date": "2024-01-11",
+            "total_assets": 20057.11
+          },
+          {
+            "date": "2024-01-12",
+            "total_assets": 19923.9
+          },
+          {
+            "date": "2024-01-15",
+            "total_assets": 20076.14
+          },
+          {
+            "date": "2024-01-16",
+            "total_assets": 19581.37
+          },
+          {
+            "date": "2024-01-17",
+            "total_assets": 19276.9
+          },
+          {
+            "date": "2024-01-18",
+            "total_assets": 19333.99
+          },
+          {
+            "date": "2024-01-19",
+            "total_assets": 20228.37
+          },
+          {
+            "date": "2024-01-22",
+            "total_assets": 20532.84
+          },
+          {
+            "date": "2024-01-23",
+            "total_assets": 20704.11
+          },
+          {
+            "date": "2024-01-24",
+            "total_assets": 20704.11
+          },
+          {
+            "date": "2024-01-25",
+            "total_assets": 20989.55
+          },
+          {
+            "date": "2024-01-26",
+            "total_assets": 20970.52
+          },
+          {
+            "date": "2024-01-29",
+            "total_assets": 21294.02
+          },
+          {
+            "date": "2024-01-30",
+            "total_assets": 21198.88
+          },
+          {
+            "date": "2024-01-31",
+            "total_assets": 20761.2
+          },
+          {
+            "date": "2024-02-01",
+            "total_assets": 40894.41
+          },
+          {
+            "date": "2024-02-02",
+            "total_assets": 41198.88
+          },
+          {
+            "date": "2024-02-05",
+            "total_assets": 41198.88
+          },
+          {
+            "date": "2024-02-15",
+            "total_assets": 42549.97
+          },
+          {
+            "date": "2024-02-16",
+            "total_assets": 42511.91
+          },
+          {
+            "date": "2024-02-19",
+            "total_assets": 42549.97
+          },
+          {
+            "date": "2024-02-20",
+            "total_assets": 42740.27
+          },
+          {
+            "date": "2024-02-21",
+            "total_assets": 42549.97
+          },
+          {
+            "date": "2024-02-22",
+            "total_assets": 43063.77
+          },
+          {
+            "date": "2024-02-23",
+            "total_assets": 43120.86
+          },
+          {
+            "date": "2024-02-26",
+            "total_assets": 43273.09
+          },
+          {
+            "date": "2024-02-27",
+            "total_assets": 43006.68
+          },
+          {
+            "date": "2024-02-29",
+            "total_assets": 43254.06
+          },
+          {
+            "date": "2024-03-01",
+            "total_assets": 63235.04
+          },
+          {
+            "date": "2024-03-04",
+            "total_assets": 64072.33
+          },
+          {
+            "date": "2024-03-05",
+            "total_assets": 64300.69
+          },
+          {
+            "date": "2024-03-06",
+            "total_assets": 64586.13
+          },
+          {
+            "date": "2024-03-07",
+            "total_assets": 65080.9
+          },
+          {
+            "date": "2024-03-08",
+            "total_assets": 65290.22
+          },
+          {
+            "date": "2024-03-11",
+            "total_assets": 65099.93
+          },
+          {
+            "date": "2024-03-12",
+            "total_assets": 65689.84
+          },
+          {
+            "date": "2024-03-13",
+            "total_assets": 65670.81
+          },
+          {
+            "date": "2024-03-14",
+            "total_assets": 65632.75
+          },
+          {
+            "date": "2024-03-15",
+            "total_assets": 65233.13
+          },
+          {
+            "date": "2024-03-18",
+            "total_assets": 65594.69
+          },
+          {
+            "date": "2024-03-19",
+            "total_assets": 65518.58
+          },
+          {
+            "date": "2024-03-20",
+            "total_assets": 65347.31
+          },
+          {
+            "date": "2024-03-21",
+            "total_assets": 66412.96
+          },
+          {
+            "date": "2024-03-22",
+            "total_assets": 66374.9
+          },
+          {
+            "date": "2024-03-25",
+            "total_assets": 66412.96
+          },
+          {
+            "date": "2024-03-26",
+            "total_assets": 66260.73
+          },
+          {
+            "date": "2024-03-27",
+            "total_assets": 66431.99
+          },
+          {
+            "date": "2024-03-28",
+            "total_assets": 66298.79
+          },
+          {
+            "date": "2024-03-29",
+            "total_assets": 66470.05
+          },
+          {
+            "date": "2024-04-01",
+            "total_assets": 86508.11
+          },
+          {
+            "date": "2024-04-02",
+            "total_assets": 87098.03
+          },
+          {
+            "date": "2024-04-03",
+            "total_assets": 86698.41
+          },
+          {
+            "date": "2024-04-08",
+            "total_assets": 86983.85
+          },
+          {
+            "date": "2024-04-09",
+            "total_assets": 88068.53
+          },
+          {
+            "date": "2024-04-10",
+            "total_assets": 87916.3
+          },
+          {
+            "date": "2024-04-11",
+            "total_assets": 87726.0
+          },
+          {
+            "date": "2024-04-12",
+            "total_assets": 87745.03
+          },
+          {
+            "date": "2024-04-15",
+            "total_assets": 87079.0
+          },
+          {
+            "date": "2024-04-16",
+            "total_assets": 85594.69
+          },
+          {
+            "date": "2024-04-17",
+            "total_assets": 86127.52
+          },
+          {
+            "date": "2024-04-18",
+            "total_assets": 86127.52
+          },
+          {
+            "date": "2024-04-19",
+            "total_assets": 82872.16
+          },
+          {
+            "date": "2024-04-22",
+            "total_assets": 82549.45
+          },
+          {
+            "date": "2024-04-23",
+            "total_assets": 84033.92
+          },
+          {
+            "date": "2024-04-24",
+            "total_assets": 88293.7
+          },
+          {
+            "date": "2024-04-25",
+            "total_assets": 85647.48
+          },
+          {
+            "date": "2024-04-26",
+            "total_assets": 88100.08
+          },
+          {
+            "date": "2024-04-29",
+            "total_assets": 91391.73
+          },
+          {
+            "date": "2024-04-30",
+            "total_assets": 90875.39
+          },
+          {
+            "date": "2024-05-02",
+            "total_assets": 109390.92
+          },
+          {
+            "date": "2024-05-03",
+            "total_assets": 109842.72
+          },
+          {
+            "date": "2024-05-06",
+            "total_assets": 112446.75
+          },
+          {
+            "date": "2024-05-07",
+            "total_assets": 113078.03
+          },
+          {
+            "date": "2024-05-08",
+            "total_assets": 113867.13
+          },
+          {
+            "date": "2024-05-09",
+            "total_assets": 112683.48
+          },
+          {
+            "date": "2024-05-10",
+            "total_assets": 114498.41
+          },
+          {
+            "date": "2024-05-13",
+            "total_assets": 115524.24
+          },
+          {
+            "date": "2024-05-14",
+            "total_assets": 117023.53
+          },
+          {
+            "date": "2024-05-15",
+            "total_assets": 119075.19
+          },
+          {
+            "date": "2024-05-16",
+            "total_assets": 120732.3
+          },
+          {
+            "date": "2024-05-17",
+            "total_assets": 120416.66
+          },
+          {
+            "date": "2024-05-20",
+            "total_assets": 120337.75
+          },
+          {
+            "date": "2024-05-21",
+            "total_assets": 120101.02
+          },
+          {
+            "date": "2024-05-22",
+            "total_assets": 123336.33
+          },
+          {
+            "date": "2024-05-23",
+            "total_assets": 123730.88
+          },
+          {
+            "date": "2024-05-24",
+            "total_assets": 123415.24
+          },
+          {
+            "date": "2024-05-27",
+            "total_assets": 126492.73
+          },
+          {
+            "date": "2024-05-28",
+            "total_assets": 127676.38
+          },
+          {
+            "date": "2024-05-29",
+            "total_assets": 125151.26
+          },
+          {
+            "date": "2024-05-30",
+            "total_assets": 120969.03
+          },
+          {
+            "date": "2024-05-31",
+            "total_assets": 119785.38
+          },
+          {
+            "date": "2024-06-03",
+            "total_assets": 139785.38
+          },
+          {
+            "date": "2024-06-04",
+            "total_assets": 137871.12
+          },
+          {
+            "date": "2024-06-05",
+            "total_assets": 138583.4
+          },
+          {
+            "date": "2024-06-06",
+            "total_assets": 141388.01
+          },
+          {
+            "date": "2024-06-07",
+            "total_assets": 141076.39
+          },
+          {
+            "date": "2024-06-11",
+            "total_assets": 140720.25
+          },
+          {
+            "date": "2024-06-12",
+            "total_assets": 142367.4
+          },
+          {
+            "date": "2024-06-13",
+            "total_assets": 144326.18
+          },
+          {
+            "date": "2024-06-14",
+            "total_assets": 145261.05
+          },
+          {
+            "date": "2024-06-17",
+            "total_assets": 145216.53
+          },
+          {
+            "date": "2024-06-18",
+            "total_assets": 147397.89
+          },
+          {
+            "date": "2024-06-19",
+            "total_assets": 150380.57
+          },
+          {
+            "date": "2024-06-20",
+            "total_assets": 152072.24
+          },
+          {
+            "date": "2024-06-21",
+            "total_assets": 151048.34
+          },
+          {
+            "date": "2024-06-24",
+            "total_assets": 147709.52
+          },
+          {
+            "date": "2024-06-25",
+            "total_assets": 147932.1
+          },
+          {
+            "date": "2024-06-26",
+            "total_assets": 147932.1
+          },
+          {
+            "date": "2024-06-27",
+            "total_assets": 147597.79
+          },
+          {
+            "date": "2024-06-28",
+            "total_assets": 148684.3
+          },
+          {
+            "date": "2024-07-01",
+            "total_assets": 168767.46
+          },
+          {
+            "date": "2024-07-02",
+            "total_assets": 166605.38
+          },
+          {
+            "date": "2024-07-03",
+            "total_assets": 170929.53
+          },
+          {
+            "date": "2024-07-04",
+            "total_assets": 176833.66
+          },
+          {
+            "date": "2024-07-05",
+            "total_assets": 175918.94
+          },
+          {
+            "date": "2024-07-08",
+            "total_assets": 180825.19
+          },
+          {
+            "date": "2024-07-09",
+            "total_assets": 180076.78
+          },
+          {
+            "date": "2024-07-10",
+            "total_assets": 181823.07
+          },
+          {
+            "date": "2024-07-11",
+            "total_assets": 186812.48
+          },
+          {
+            "date": "2024-07-12",
+            "total_assets": 179494.68
+          },
+          {
+            "date": "2024-07-15",
+            "total_assets": 179660.99
+          },
+          {
+            "date": "2024-07-16",
+            "total_assets": 181157.82
+          },
+          {
+            "date": "2024-07-17",
+            "total_assets": 178663.11
+          },
+          {
+            "date": "2024-07-18",
+            "total_assets": 173590.55
+          },
+          {
+            "date": "2024-07-19",
+            "total_assets": 167104.32
+          },
+          {
+            "date": "2024-07-22",
+            "total_assets": 167104.32
+          },
+          {
+            "date": "2024-07-23",
+            "total_assets": 170868.38
+          },
+          {
+            "date": "2024-07-26",
+            "total_assets": 159722.68
+          },
+          {
+            "date": "2024-07-29",
+            "total_assets": 160982.63
+          },
+          {
+            "date": "2024-07-30",
+            "total_assets": 161661.06
+          },
+          {
+            "date": "2024-07-31",
+            "total_assets": 161467.23
+          },
+          {
+            "date": "2024-08-01",
+            "total_assets": 186991.62
+          },
+          {
+            "date": "2024-08-02",
+            "total_assets": 172162.99
+          },
+          {
+            "date": "2024-08-05",
+            "total_assets": 138936.63
+          },
+          {
+            "date": "2024-08-06",
+            "total_assets": 151547.3
+          },
+          {
+            "date": "2024-08-07",
+            "total_assets": 163280.7
+          },
+          {
+            "date": "2024-08-08",
+            "total_assets": 156591.56
+          },
+          {
+            "date": "2024-08-09",
+            "total_assets": 165912.49
+          },
+          {
+            "date": "2024-08-12",
+            "total_assets": 170189.15
+          },
+          {
+            "date": "2024-08-13",
+            "total_assets": 170956.76
+          },
+          {
+            "date": "2024-08-14",
+            "total_assets": 174575.47
+          },
+          {
+            "date": "2024-08-15",
+            "total_assets": 173369.23
+          },
+          {
+            "date": "2024-08-16",
+            "total_assets": 180497.0
+          },
+          {
+            "date": "2024-08-19",
+            "total_assets": 180497.0
+          },
+          {
+            "date": "2024-08-20",
+            "total_assets": 181264.6
+          },
+          {
+            "date": "2024-08-21",
+            "total_assets": 178852.13
+          },
+          {
+            "date": "2024-08-22",
+            "total_assets": 176658.97
+          },
+          {
+            "date": "2024-08-23",
+            "total_assets": 177316.92
+          },
+          {
+            "date": "2024-08-26",
+            "total_assets": 177865.21
+          },
+          {
+            "date": "2024-08-27",
+            "total_assets": 177865.21
+          },
+          {
+            "date": "2024-08-28",
+            "total_assets": 181703.24
+          },
+          {
+            "date": "2024-08-29",
+            "total_assets": 177865.21
+          },
+          {
+            "date": "2024-08-30",
+            "total_assets": 179839.05
+          },
+          {
+            "date": "2024-09-02",
+            "total_assets": 198413.5
+          },
+          {
+            "date": "2024-09-03",
+            "total_assets": 196330.0
+          },
+          {
+            "date": "2024-09-04",
+            "total_assets": 179881.3
+          },
+          {
+            "date": "2024-09-05",
+            "total_assets": 181306.85
+          },
+          {
+            "date": "2024-09-06",
+            "total_assets": 185250.99
+          },
+          {
+            "date": "2024-09-09",
+            "total_assets": 180444.08
+          },
+          {
+            "date": "2024-09-10",
+            "total_assets": 180074.31
+          },
+          {
+            "date": "2024-09-11",
+            "total_assets": 178472.01
+          },
+          {
+            "date": "2024-09-12",
+            "total_assets": 190797.42
+          },
+          {
+            "date": "2024-09-13",
+            "total_assets": 192276.47
+          },
+          {
+            "date": "2024-09-16",
+            "total_assets": 193016.0
+          },
+          {
+            "date": "2024-09-18",
+            "total_assets": 190181.15
+          },
+          {
+            "date": "2024-09-19",
+            "total_assets": 196713.62
+          },
+          {
+            "date": "2024-09-20",
+            "total_assets": 199055.45
+          },
+          {
+            "date": "2024-09-23",
+            "total_assets": 201274.03
+          },
+          {
+            "date": "2024-09-24",
+            "total_assets": 203985.62
+          },
+          {
+            "date": "2024-09-25",
+            "total_assets": 210641.34
+          },
+          {
+            "date": "2024-09-26",
+            "total_assets": 212366.9
+          },
+          {
+            "date": "2024-09-27",
+            "total_assets": 212366.9
+          },
+          {
+            "date": "2024-09-30",
+            "total_assets": 201520.54
+          },
+          {
+            "date": "2024-10-01",
+            "total_assets": 222136.81
+          },
+          {
+            "date": "2024-10-04",
+            "total_assets": 221027.52
+          },
+          {
+            "date": "2024-10-07",
+            "total_assets": 229408.8
+          },
+          {
+            "date": "2024-10-08",
+            "total_assets": 225587.92
+          },
+          {
+            "date": "2024-10-09",
+            "total_assets": 227683.24
+          },
+          {
+            "date": "2024-10-11",
+            "total_assets": 231997.14
+          },
+          {
+            "date": "2024-10-14",
+            "total_assets": 233352.93
+          },
+          {
+            "date": "2024-10-15",
+            "total_assets": 238899.37
+          },
+          {
+            "date": "2024-10-16",
+            "total_assets": 233845.95
+          },
+          {
+            "date": "2024-10-17",
+            "total_assets": 235448.25
+          },
+          {
+            "date": "2024-10-18",
+            "total_assets": 243090.01
+          },
+          {
+            "date": "2024-10-21",
+            "total_assets": 243090.01
+          },
+          {
+            "date": "2024-10-22",
+            "total_assets": 242966.76
+          },
+          {
+            "date": "2024-10-23",
+            "total_assets": 239269.13
+          },
+          {
+            "date": "2024-10-24",
+            "total_assets": 236804.05
+          },
+          {
+            "date": "2024-10-25",
+            "total_assets": 240255.17
+          },
+          {
+            "date": "2024-10-28",
+            "total_assets": 238529.61
+          },
+          {
+            "date": "2024-10-29",
+            "total_assets": 231011.11
+          },
+          {
+            "date": "2024-10-30",
+            "total_assets": 230518.09
+          },
+          {
+            "date": "2024-11-01",
+            "total_assets": 250518.09
+          },
+          {
+            "date": "2024-11-04",
+            "total_assets": 253265.32
+          },
+          {
+            "date": "2024-11-05",
+            "total_assets": 254440.57
+          },
+          {
+            "date": "2024-11-06",
+            "total_assets": 257966.3
+          },
+          {
+            "date": "2024-11-07",
+            "total_assets": 263401.81
+          },
+          {
+            "date": "2024-11-08",
+            "total_assets": 266486.83
+          },
+          {
+            "date": "2024-11-11",
+            "total_assets": 265605.4
+          },
+          {
+            "date": "2024-11-12",
+            "total_assets": 251502.46
+          },
+          {
+            "date": "2024-11-13",
+            "total_assets": 250033.4
+          },
+          {
+            "date": "2024-11-14",
+            "total_assets": 245920.04
+          },
+          {
+            "date": "2024-11-15",
+            "total_assets": 248858.15
+          },
+          {
+            "date": "2024-11-18",
+            "total_assets": 242981.93
+          },
+          {
+            "date": "2024-11-19",
+            "total_assets": 249445.78
+          },
+          {
+            "date": "2024-11-20",
+            "total_assets": 247095.29
+          },
+          {
+            "date": "2024-11-21",
+            "total_assets": 243275.74
+          },
+          {
+            "date": "2024-11-22",
+            "total_assets": 251208.64
+          },
+          {
+            "date": "2024-11-25",
+            "total_assets": 252090.08
+          },
+          {
+            "date": "2024-11-26",
+            "total_assets": 244597.89
+          },
+          {
+            "date": "2024-11-27",
+            "total_assets": 238134.04
+          },
+          {
+            "date": "2024-11-28",
+            "total_assets": 236077.36
+          },
+          {
+            "date": "2024-11-29",
+            "total_assets": 236958.8
+          },
+          {
+            "date": "2024-12-02",
+            "total_assets": 266507.66
+          },
+          {
+            "date": "2024-12-03",
+            "total_assets": 272383.89
+          },
+          {
+            "date": "2024-12-04",
+            "total_assets": 276823.21
+          },
+          {
+            "date": "2024-12-05",
+            "total_assets": 277140.3
+          },
+          {
+            "date": "2024-12-06",
+            "total_assets": 275871.93
+          },
+          {
+            "date": "2024-12-09",
+            "total_assets": 275871.93
+          },
+          {
+            "date": "2024-12-10",
+            "total_assets": 272542.44
+          },
+          {
+            "date": "2024-12-11",
+            "total_assets": 268103.12
+          },
+          {
+            "date": "2024-12-12",
+            "total_assets": 272859.53
+          },
+          {
+            "date": "2024-12-13",
+            "total_assets": 271274.06
+          },
+          {
+            "date": "2024-12-16",
+            "total_assets": 270005.68
+          },
+          {
+            "date": "2024-12-17",
+            "total_assets": 272700.98
+          },
+          {
+            "date": "2024-12-18",
+            "total_assets": 272859.53
+          },
+          {
+            "date": "2024-12-19",
+            "total_assets": 267151.84
+          },
+          {
+            "date": "2024-12-20",
+            "total_assets": 261602.69
+          },
+          {
+            "date": "2024-12-23",
+            "total_assets": 273652.27
+          },
+          {
+            "date": "2024-12-24",
+            "total_assets": 274445.0
+          },
+          {
+            "date": "2024-12-25",
+            "total_assets": 276981.75
+          },
+          {
+            "date": "2024-12-26",
+            "total_assets": 276506.11
+          },
+          {
+            "date": "2024-12-27",
+            "total_assets": 277774.49
+          },
+          {
+            "date": "2024-12-30",
+            "total_assets": 273493.72
+          },
+          {
+            "date": "2024-12-31",
+            "total_assets": 271115.51
+          }
+        ],
+        "total_deposits": 240000.0,
+        "end_close": 3.5625,
+        "end_capital_pool": 0.0,
+        "end_shares": 76102.6,
+        "end_avg_cost": 3.5546,
+        "end_market_value": 271115.51,
+        "end_total_assets": 271115.51,
+        "return_pct": 12.96,
+        "num_trades": 20,
+        "num_buys": 15,
+        "num_sells": 5,
+        "num_alerts": 0,
+        "num_completed_rounds": 5
       }
     },
     "2025": {
@@ -31054,6 +35456,1126 @@
         "num_sells": 12,
         "num_alerts": 0,
         "num_completed_rounds": 12
+      },
+      "VII": {
+        "trades": [
+          {
+            "date": "2025-01-03",
+            "action": "BUY_TRANCHE_1",
+            "price": 3.5292,
+            "invested": 10000.0,
+            "capital_after": 10000.0
+          },
+          {
+            "date": "2025-01-06",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.7167,
+            "invested": 10000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-02-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.4229,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-03-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.3667,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-04-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.975,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-05-29",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.8562,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-06-03",
+            "action": "BUY_TRANCHE_2",
+            "price": 2.7688,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-08-21",
+            "action": "SELL_ALL",
+            "price": 3.7396,
+            "invested": -143061.62,
+            "capital_after": 183061.62
+          },
+          {
+            "date": "2025-08-22",
+            "action": "BUY_TRANCHE_1",
+            "price": 3.7042,
+            "invested": 91530.81,
+            "capital_after": 91530.81
+          },
+          {
+            "date": "2025-08-25",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.8562,
+            "invested": 91530.81,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-09-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 3.7667,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-11-10",
+            "action": "SELL_ALL",
+            "price": 5.1021,
+            "invested": -274265.9,
+            "capital_after": 314265.9
+          },
+          {
+            "date": "2025-11-12",
+            "action": "BUY_TRANCHE_1",
+            "price": 5.1125,
+            "invested": 157132.95,
+            "capital_after": 157132.95
+          },
+          {
+            "date": "2025-11-14",
+            "action": "BUY_TRANCHE_2",
+            "price": 4.8792,
+            "invested": 157132.95,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2025-12-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 4.9042,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          }
+        ],
+        "rounds": [
+          {
+            "entry_date": "2025-01-03",
+            "exit_date": "2025-08-21",
+            "days_held": 230,
+            "entry_avg_cost": 3.1368,
+            "exit_price": 3.7396,
+            "pnl": 23061.62,
+            "pnl_pct": 19.22,
+            "total_invested": 120000.0,
+            "total_proceeds": 143061.62
+          },
+          {
+            "entry_date": "2025-08-22",
+            "exit_date": "2025-11-10",
+            "days_held": 80,
+            "entry_avg_cost": 3.7775,
+            "exit_price": 5.1021,
+            "pnl": 71204.28,
+            "pnl_pct": 35.07,
+            "total_invested": 203061.62,
+            "total_proceeds": 274265.9
+          }
+        ],
+        "daily": [
+          {
+            "date": "2025-01-02",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2025-01-03",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2025-01-06",
+            "total_assets": 20531.29
+          },
+          {
+            "date": "2025-01-07",
+            "total_assets": 20795.98
+          },
+          {
+            "date": "2025-01-08",
+            "total_assets": 20335.64
+          },
+          {
+            "date": "2025-01-09",
+            "total_assets": 19714.18
+          },
+          {
+            "date": "2025-01-10",
+            "total_assets": 19645.13
+          },
+          {
+            "date": "2025-01-13",
+            "total_assets": 18747.46
+          },
+          {
+            "date": "2025-01-14",
+            "total_assets": 19035.17
+          },
+          {
+            "date": "2025-01-15",
+            "total_assets": 18689.92
+          },
+          {
+            "date": "2025-01-16",
+            "total_assets": 19484.01
+          },
+          {
+            "date": "2025-01-17",
+            "total_assets": 19668.14
+          },
+          {
+            "date": "2025-01-20",
+            "total_assets": 19921.33
+          },
+          {
+            "date": "2025-01-21",
+            "total_assets": 20024.91
+          },
+          {
+            "date": "2025-01-22",
+            "total_assets": 20542.8
+          },
+          {
+            "date": "2025-02-03",
+            "total_assets": 38816.51
+          },
+          {
+            "date": "2025-02-04",
+            "total_assets": 38908.58
+          },
+          {
+            "date": "2025-02-05",
+            "total_assets": 40424.19
+          },
+          {
+            "date": "2025-02-06",
+            "total_assets": 40708.37
+          },
+          {
+            "date": "2025-02-07",
+            "total_assets": 41300.4
+          },
+          {
+            "date": "2025-02-10",
+            "total_assets": 40684.69
+          },
+          {
+            "date": "2025-02-11",
+            "total_assets": 41016.23
+          },
+          {
+            "date": "2025-02-12",
+            "total_assets": 40897.82
+          },
+          {
+            "date": "2025-02-13",
+            "total_assets": 41205.68
+          },
+          {
+            "date": "2025-02-14",
+            "total_assets": 40400.51
+          },
+          {
+            "date": "2025-02-17",
+            "total_assets": 41560.9
+          },
+          {
+            "date": "2025-02-18",
+            "total_assets": 41916.12
+          },
+          {
+            "date": "2025-02-19",
+            "total_assets": 41774.03
+          },
+          {
+            "date": "2025-02-20",
+            "total_assets": 41560.9
+          },
+          {
+            "date": "2025-02-21",
+            "total_assets": 42295.02
+          },
+          {
+            "date": "2025-02-24",
+            "total_assets": 41655.62
+          },
+          {
+            "date": "2025-02-25",
+            "total_assets": 40755.73
+          },
+          {
+            "date": "2025-02-26",
+            "total_assets": 41110.95
+          },
+          {
+            "date": "2025-02-27",
+            "total_assets": 40353.15
+          },
+          {
+            "date": "2025-03-03",
+            "total_assets": 58766.49
+          },
+          {
+            "date": "2025-03-04",
+            "total_assets": 58269.18
+          },
+          {
+            "date": "2025-03-05",
+            "total_assets": 59891.77
+          },
+          {
+            "date": "2025-03-06",
+            "total_assets": 59206.68
+          },
+          {
+            "date": "2025-03-07",
+            "total_assets": 58016.78
+          },
+          {
+            "date": "2025-03-10",
+            "total_assets": 57548.03
+          },
+          {
+            "date": "2025-03-11",
+            "total_assets": 55456.68
+          },
+          {
+            "date": "2025-03-12",
+            "total_assets": 56213.89
+          },
+          {
+            "date": "2025-03-13",
+            "total_assets": 54987.93
+          },
+          {
+            "date": "2025-03-14",
+            "total_assets": 55060.05
+          },
+          {
+            "date": "2025-03-17",
+            "total_assets": 55889.37
+          },
+          {
+            "date": "2025-03-18",
+            "total_assets": 56538.41
+          },
+          {
+            "date": "2025-03-19",
+            "total_assets": 55348.51
+          },
+          {
+            "date": "2025-03-20",
+            "total_assets": 57115.34
+          },
+          {
+            "date": "2025-03-21",
+            "total_assets": 56141.78
+          },
+          {
+            "date": "2025-03-24",
+            "total_assets": 55781.2
+          },
+          {
+            "date": "2025-03-25",
+            "total_assets": 56574.47
+          },
+          {
+            "date": "2025-03-26",
+            "total_assets": 56754.76
+          },
+          {
+            "date": "2025-03-27",
+            "total_assets": 54879.76
+          },
+          {
+            "date": "2025-03-28",
+            "total_assets": 53076.88
+          },
+          {
+            "date": "2025-03-31",
+            "total_assets": 49182.65
+          },
+          {
+            "date": "2025-04-01",
+            "total_assets": 71237.94
+          },
+          {
+            "date": "2025-04-02",
+            "total_assets": 71490.34
+          },
+          {
+            "date": "2025-04-07",
+            "total_assets": 57222.31
+          },
+          {
+            "date": "2025-04-08",
+            "total_assets": 50714.09
+          },
+          {
+            "date": "2025-04-09",
+            "total_assets": 45387.35
+          },
+          {
+            "date": "2025-04-10",
+            "total_assets": 54418.77
+          },
+          {
+            "date": "2025-04-11",
+            "total_assets": 57472.63
+          },
+          {
+            "date": "2025-04-14",
+            "total_assets": 57172.25
+          },
+          {
+            "date": "2025-04-15",
+            "total_assets": 59074.65
+          },
+          {
+            "date": "2025-04-16",
+            "total_assets": 56571.49
+          },
+          {
+            "date": "2025-04-17",
+            "total_assets": 56271.11
+          },
+          {
+            "date": "2025-04-18",
+            "total_assets": 56471.36
+          },
+          {
+            "date": "2025-04-21",
+            "total_assets": 54669.08
+          },
+          {
+            "date": "2025-04-22",
+            "total_assets": 53167.19
+          },
+          {
+            "date": "2025-04-23",
+            "total_assets": 57622.82
+          },
+          {
+            "date": "2025-04-24",
+            "total_assets": 56771.74
+          },
+          {
+            "date": "2025-04-25",
+            "total_assets": 59375.03
+          },
+          {
+            "date": "2025-04-28",
+            "total_assets": 60125.98
+          },
+          {
+            "date": "2025-04-29",
+            "total_assets": 61177.31
+          },
+          {
+            "date": "2025-04-30",
+            "total_assets": 61027.12
+          },
+          {
+            "date": "2025-05-02",
+            "total_assets": 84381.36
+          },
+          {
+            "date": "2025-05-05",
+            "total_assets": 82679.21
+          },
+          {
+            "date": "2025-05-06",
+            "total_assets": 82228.64
+          },
+          {
+            "date": "2025-05-07",
+            "total_assets": 82378.83
+          },
+          {
+            "date": "2025-05-08",
+            "total_assets": 83830.66
+          },
+          {
+            "date": "2025-05-09",
+            "total_assets": 85182.37
+          },
+          {
+            "date": "2025-05-12",
+            "total_assets": 86734.33
+          },
+          {
+            "date": "2025-05-13",
+            "total_assets": 88286.29
+          },
+          {
+            "date": "2025-05-14",
+            "total_assets": 91189.96
+          },
+          {
+            "date": "2025-05-15",
+            "total_assets": 90839.52
+          },
+          {
+            "date": "2025-05-16",
+            "total_assets": 91640.53
+          },
+          {
+            "date": "2025-05-19",
+            "total_assets": 89487.81
+          },
+          {
+            "date": "2025-05-20",
+            "total_assets": 89688.06
+          },
+          {
+            "date": "2025-05-21",
+            "total_assets": 91390.21
+          },
+          {
+            "date": "2025-05-22",
+            "total_assets": 89838.25
+          },
+          {
+            "date": "2025-05-23",
+            "total_assets": 89587.94
+          },
+          {
+            "date": "2025-05-26",
+            "total_assets": 89187.43
+          },
+          {
+            "date": "2025-05-27",
+            "total_assets": 87935.85
+          },
+          {
+            "date": "2025-05-28",
+            "total_assets": 88136.1
+          },
+          {
+            "date": "2025-05-29",
+            "total_assets": 88636.73
+          },
+          {
+            "date": "2025-06-02",
+            "total_assets": 104886.97
+          },
+          {
+            "date": "2025-06-03",
+            "total_assets": 105921.39
+          },
+          {
+            "date": "2025-06-04",
+            "total_assets": 111261.29
+          },
+          {
+            "date": "2025-06-05",
+            "total_assets": 111500.39
+          },
+          {
+            "date": "2025-06-06",
+            "total_assets": 112137.99
+          },
+          {
+            "date": "2025-06-09",
+            "total_assets": 113492.89
+          },
+          {
+            "date": "2025-06-10",
+            "total_assets": 117716.99
+          },
+          {
+            "date": "2025-06-11",
+            "total_assets": 119948.6
+          },
+          {
+            "date": "2025-06-12",
+            "total_assets": 119071.9
+          },
+          {
+            "date": "2025-06-13",
+            "total_assets": 115883.89
+          },
+          {
+            "date": "2025-06-16",
+            "total_assets": 116760.59
+          },
+          {
+            "date": "2025-06-17",
+            "total_assets": 117238.79
+          },
+          {
+            "date": "2025-06-18",
+            "total_assets": 118992.2
+          },
+          {
+            "date": "2025-06-19",
+            "total_assets": 116601.19
+          },
+          {
+            "date": "2025-06-20",
+            "total_assets": 115963.59
+          },
+          {
+            "date": "2025-06-23",
+            "total_assets": 114130.49
+          },
+          {
+            "date": "2025-06-24",
+            "total_assets": 119311.0
+          },
+          {
+            "date": "2025-06-25",
+            "total_assets": 121462.9
+          },
+          {
+            "date": "2025-06-26",
+            "total_assets": 120905.0
+          },
+          {
+            "date": "2025-06-27",
+            "total_assets": 120665.9
+          },
+          {
+            "date": "2025-06-30",
+            "total_assets": 121303.5
+          },
+          {
+            "date": "2025-07-01",
+            "total_assets": 143774.2
+          },
+          {
+            "date": "2025-07-02",
+            "total_assets": 143853.9
+          },
+          {
+            "date": "2025-07-03",
+            "total_assets": 147440.4
+          },
+          {
+            "date": "2025-07-04",
+            "total_assets": 144810.3
+          },
+          {
+            "date": "2025-07-07",
+            "total_assets": 143296.0
+          },
+          {
+            "date": "2025-07-08",
+            "total_assets": 142339.6
+          },
+          {
+            "date": "2025-07-09",
+            "total_assets": 144730.6
+          },
+          {
+            "date": "2025-07-10",
+            "total_assets": 146085.5
+          },
+          {
+            "date": "2025-07-11",
+            "total_assets": 148157.7
+          },
+          {
+            "date": "2025-07-14",
+            "total_assets": 145607.3
+          },
+          {
+            "date": "2025-07-15",
+            "total_assets": 148954.7
+          },
+          {
+            "date": "2025-07-16",
+            "total_assets": 151186.31
+          },
+          {
+            "date": "2025-07-17",
+            "total_assets": 153178.81
+          },
+          {
+            "date": "2025-07-18",
+            "total_assets": 155808.91
+          },
+          {
+            "date": "2025-07-21",
+            "total_assets": 154932.21
+          },
+          {
+            "date": "2025-07-22",
+            "total_assets": 152461.51
+          },
+          {
+            "date": "2025-07-23",
+            "total_assets": 154613.41
+          },
+          {
+            "date": "2025-07-24",
+            "total_assets": 156127.71
+          },
+          {
+            "date": "2025-07-25",
+            "total_assets": 155569.81
+          },
+          {
+            "date": "2025-07-28",
+            "total_assets": 156765.31
+          },
+          {
+            "date": "2025-07-29",
+            "total_assets": 154214.91
+          },
+          {
+            "date": "2025-07-30",
+            "total_assets": 156526.21
+          },
+          {
+            "date": "2025-07-31",
+            "total_assets": 159395.41
+          },
+          {
+            "date": "2025-08-01",
+            "total_assets": 176845.01
+          },
+          {
+            "date": "2025-08-04",
+            "total_assets": 175649.51
+          },
+          {
+            "date": "2025-08-05",
+            "total_assets": 179156.31
+          },
+          {
+            "date": "2025-08-06",
+            "total_assets": 177243.51
+          },
+          {
+            "date": "2025-08-07",
+            "total_assets": 184018.02
+          },
+          {
+            "date": "2025-08-08",
+            "total_assets": 183619.52
+          },
+          {
+            "date": "2025-08-11",
+            "total_assets": 185930.82
+          },
+          {
+            "date": "2025-08-12",
+            "total_assets": 186329.32
+          },
+          {
+            "date": "2025-08-13",
+            "total_assets": 187923.32
+          },
+          {
+            "date": "2025-08-14",
+            "total_assets": 187604.52
+          },
+          {
+            "date": "2025-08-15",
+            "total_assets": 187843.62
+          },
+          {
+            "date": "2025-08-18",
+            "total_assets": 189597.02
+          },
+          {
+            "date": "2025-08-19",
+            "total_assets": 188401.52
+          },
+          {
+            "date": "2025-08-20",
+            "total_assets": 180590.91
+          },
+          {
+            "date": "2025-08-21",
+            "total_assets": 183061.62
+          },
+          {
+            "date": "2025-08-22",
+            "total_assets": 183061.62
+          },
+          {
+            "date": "2025-08-25",
+            "total_assets": 186819.63
+          },
+          {
+            "date": "2025-08-26",
+            "total_assets": 186617.77
+          },
+          {
+            "date": "2025-08-27",
+            "total_assets": 190352.15
+          },
+          {
+            "date": "2025-08-28",
+            "total_assets": 186920.56
+          },
+          {
+            "date": "2025-08-29",
+            "total_assets": 187021.49
+          },
+          {
+            "date": "2025-09-01",
+            "total_assets": 202681.54
+          },
+          {
+            "date": "2025-09-02",
+            "total_assets": 202479.68
+          },
+          {
+            "date": "2025-09-03",
+            "total_assets": 202815.65
+          },
+          {
+            "date": "2025-09-04",
+            "total_assets": 205167.46
+          },
+          {
+            "date": "2025-09-05",
+            "total_assets": 209759.09
+          },
+          {
+            "date": "2025-09-08",
+            "total_assets": 212894.84
+          },
+          {
+            "date": "2025-09-09",
+            "total_assets": 216478.55
+          },
+          {
+            "date": "2025-09-10",
+            "total_assets": 223981.95
+          },
+          {
+            "date": "2025-09-11",
+            "total_assets": 223981.95
+          },
+          {
+            "date": "2025-09-12",
+            "total_assets": 228349.6
+          },
+          {
+            "date": "2025-09-15",
+            "total_assets": 226445.75
+          },
+          {
+            "date": "2025-09-16",
+            "total_assets": 231485.34
+          },
+          {
+            "date": "2025-09-17",
+            "total_assets": 228685.57
+          },
+          {
+            "date": "2025-09-18",
+            "total_assets": 232717.24
+          },
+          {
+            "date": "2025-09-19",
+            "total_assets": 232941.23
+          },
+          {
+            "date": "2025-09-22",
+            "total_assets": 236188.96
+          },
+          {
+            "date": "2025-09-23",
+            "total_assets": 242236.48
+          },
+          {
+            "date": "2025-09-24",
+            "total_assets": 242348.47
+          },
+          {
+            "date": "2025-09-25",
+            "total_assets": 240332.63
+          },
+          {
+            "date": "2025-09-26",
+            "total_assets": 231709.33
+          },
+          {
+            "date": "2025-09-30",
+            "total_assets": 237532.86
+          },
+          {
+            "date": "2025-10-01",
+            "total_assets": 258764.76
+          },
+          {
+            "date": "2025-10-02",
+            "total_assets": 265484.22
+          },
+          {
+            "date": "2025-10-03",
+            "total_assets": 271419.74
+          },
+          {
+            "date": "2025-10-07",
+            "total_assets": 281834.9
+          },
+          {
+            "date": "2025-10-08",
+            "total_assets": 278475.17
+          },
+          {
+            "date": "2025-10-09",
+            "total_assets": 282618.83
+          },
+          {
+            "date": "2025-10-13",
+            "total_assets": 274891.46
+          },
+          {
+            "date": "2025-10-14",
+            "total_assets": 272987.61
+          },
+          {
+            "date": "2025-10-15",
+            "total_assets": 280826.98
+          },
+          {
+            "date": "2025-10-16",
+            "total_assets": 290010.24
+          },
+          {
+            "date": "2025-10-17",
+            "total_assets": 282170.87
+          },
+          {
+            "date": "2025-10-20",
+            "total_assets": 289786.26
+          },
+          {
+            "date": "2025-10-21",
+            "total_assets": 290682.18
+          },
+          {
+            "date": "2025-10-22",
+            "total_assets": 289338.29
+          },
+          {
+            "date": "2025-10-23",
+            "total_assets": 286090.55
+          },
+          {
+            "date": "2025-10-27",
+            "total_assets": 297961.6
+          },
+          {
+            "date": "2025-10-28",
+            "total_assets": 294713.86
+          },
+          {
+            "date": "2025-10-29",
+            "total_assets": 302217.25
+          },
+          {
+            "date": "2025-10-30",
+            "total_assets": 301433.32
+          },
+          {
+            "date": "2025-10-31",
+            "total_assets": 303337.16
+          },
+          {
+            "date": "2025-11-03",
+            "total_assets": 319753.45
+          },
+          {
+            "date": "2025-11-04",
+            "total_assets": 316057.75
+          },
+          {
+            "date": "2025-11-05",
+            "total_assets": 310234.22
+          },
+          {
+            "date": "2025-11-06",
+            "total_assets": 315385.81
+          },
+          {
+            "date": "2025-11-07",
+            "total_assets": 307882.41
+          },
+          {
+            "date": "2025-11-10",
+            "total_assets": 314265.9
+          },
+          {
+            "date": "2025-11-11",
+            "total_assets": 314265.9
+          },
+          {
+            "date": "2025-11-12",
+            "total_assets": 314265.9
+          },
+          {
+            "date": "2025-11-13",
+            "total_assets": 313433.49
+          },
+          {
+            "date": "2025-11-14",
+            "total_assets": 307094.38
+          },
+          {
+            "date": "2025-11-17",
+            "total_assets": 308405.63
+          },
+          {
+            "date": "2025-11-18",
+            "total_assets": 293719.65
+          },
+          {
+            "date": "2025-11-19",
+            "total_assets": 290179.28
+          },
+          {
+            "date": "2025-11-20",
+            "total_assets": 307356.63
+          },
+          {
+            "date": "2025-11-21",
+            "total_assets": 286638.91
+          },
+          {
+            "date": "2025-11-24",
+            "total_assets": 287556.78
+          },
+          {
+            "date": "2025-11-25",
+            "total_assets": 294113.02
+          },
+          {
+            "date": "2025-11-26",
+            "total_assets": 303685.14
+          },
+          {
+            "date": "2025-11-27",
+            "total_assets": 309585.76
+          },
+          {
+            "date": "2025-11-28",
+            "total_assets": 314437.38
+          },
+          {
+            "date": "2025-12-01",
+            "total_assets": 326045.39
+          },
+          {
+            "date": "2025-12-02",
+            "total_assets": 328667.88
+          },
+          {
+            "date": "2025-12-03",
+            "total_assets": 332716.89
+          },
+          {
+            "date": "2025-12-04",
+            "total_assets": 334392.34
+          },
+          {
+            "date": "2025-12-05",
+            "total_assets": 338860.22
+          },
+          {
+            "date": "2025-12-08",
+            "total_assets": 345980.89
+          },
+          {
+            "date": "2025-12-09",
+            "total_assets": 344584.68
+          },
+          {
+            "date": "2025-12-10",
+            "total_assets": 348912.93
+          },
+          {
+            "date": "2025-12-11",
+            "total_assets": 340954.53
+          },
+          {
+            "date": "2025-12-12",
+            "total_assets": 345980.89
+          },
+          {
+            "date": "2025-12-15",
+            "total_assets": 337464.01
+          },
+          {
+            "date": "2025-12-16",
+            "total_assets": 330622.58
+          },
+          {
+            "date": "2025-12-17",
+            "total_assets": 328807.5
+          },
+          {
+            "date": "2025-12-18",
+            "total_assets": 327271.67
+          },
+          {
+            "date": "2025-12-19",
+            "total_assets": 334671.59
+          },
+          {
+            "date": "2025-12-22",
+            "total_assets": 344445.06
+          },
+          {
+            "date": "2025-12-23",
+            "total_assets": 345841.27
+          },
+          {
+            "date": "2025-12-24",
+            "total_assets": 346678.99
+          },
+          {
+            "date": "2025-12-26",
+            "total_assets": 353241.18
+          },
+          {
+            "date": "2025-12-29",
+            "total_assets": 359384.51
+          },
+          {
+            "date": "2025-12-30",
+            "total_assets": 358686.4
+          },
+          {
+            "date": "2025-12-31",
+            "total_assets": 360780.72
+          }
+        ],
+        "total_deposits": 240000.0,
+        "end_close": 5.3833,
+        "end_capital_pool": 0.0,
+        "end_shares": 67018.0898,
+        "end_avg_cost": 4.9877,
+        "end_market_value": 360780.72,
+        "end_total_assets": 360780.72,
+        "return_pct": 50.33,
+        "num_trades": 15,
+        "num_buys": 13,
+        "num_sells": 2,
+        "num_alerts": 0,
+        "num_completed_rounds": 2
       }
     },
     "2026": {
@@ -37341,8 +42863,1215 @@
         "num_sells": 11,
         "num_alerts": 0,
         "num_completed_rounds": 11
+      },
+      "VII": {
+        "trades": [
+          {
+            "date": "2026-01-12",
+            "action": "BUY_TRANCHE_1",
+            "price": 6.0333,
+            "invested": 10000.0,
+            "capital_after": 10000.0
+          },
+          {
+            "date": "2026-02-03",
+            "action": "SELL_ALL",
+            "price": 6.5875,
+            "invested": -10918.51,
+            "capital_after": 40918.51
+          },
+          {
+            "date": "2026-02-04",
+            "action": "BUY_TRANCHE_1",
+            "price": 6.6604,
+            "invested": 20459.25,
+            "capital_after": 20459.25
+          },
+          {
+            "date": "2026-02-09",
+            "action": "BUY_TRANCHE_2",
+            "price": 6.7312,
+            "invested": 20459.25,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-03-04",
+            "action": "SELL_ALL",
+            "price": 6.7792,
+            "invested": -41428.92,
+            "capital_after": 61428.92
+          },
+          {
+            "date": "2026-03-05",
+            "action": "BUY_TRANCHE_1",
+            "price": 7.1083,
+            "invested": 30714.46,
+            "capital_after": 30714.46
+          },
+          {
+            "date": "2026-03-10",
+            "action": "BUY_TRANCHE_2",
+            "price": 6.6917,
+            "invested": 30714.46,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-04-02",
+            "action": "BUY_TRANCHE_2",
+            "price": 6.525,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-05-18",
+            "action": "SELL_ALL",
+            "price": 10.0688,
+            "invested": -120583.35,
+            "capital_after": 140583.35
+          },
+          {
+            "date": "2026-05-19",
+            "action": "BUY_TRANCHE_1",
+            "price": 9.7917,
+            "invested": 70291.67,
+            "capital_after": 70291.67
+          },
+          {
+            "date": "2026-05-20",
+            "action": "BUY_TRANCHE_2",
+            "price": 9.625,
+            "invested": 70291.67,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-06-08",
+            "action": "SELL_ALL",
+            "price": 11.1188,
+            "invested": -161019.01,
+            "capital_after": 181019.01
+          },
+          {
+            "date": "2026-06-09",
+            "action": "BUY_TRANCHE_1",
+            "price": 11.7625,
+            "invested": 90509.51,
+            "capital_after": 90509.51
+          },
+          {
+            "date": "2026-06-11",
+            "action": "BUY_TRANCHE_2",
+            "price": 11.0104,
+            "invested": 90509.51,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-06-25",
+            "action": "SELL_ALL",
+            "price": 12.7104,
+            "invested": -202287.6,
+            "capital_after": 202287.6
+          },
+          {
+            "date": "2026-06-26",
+            "action": "BUY_TRANCHE_1",
+            "price": 11.6812,
+            "invested": 101143.8,
+            "capital_after": 101143.8
+          },
+          {
+            "date": "2026-06-29",
+            "action": "BUY_TRANCHE_2",
+            "price": 12.0146,
+            "invested": 101143.8,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-07-13",
+            "action": "SELL_ALL",
+            "price": 12.08,
+            "invested": -206290.94,
+            "capital_after": 226290.94
+          },
+          {
+            "date": "2026-07-14",
+            "action": "BUY_TRANCHE_1",
+            "price": 11.72,
+            "invested": 113145.47,
+            "capital_after": 113145.47
+          },
+          {
+            "date": "2026-07-15",
+            "action": "BUY_TRANCHE_2",
+            "price": 12.15,
+            "invested": 113145.47,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-08-04",
+            "action": "BUY_TRANCHE_2",
+            "price": 10.49,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-09-15",
+            "action": "BUY_TRANCHE_2",
+            "price": 11.55,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-10-14",
+            "action": "SELL_ALL",
+            "price": 13.2,
+            "invested": -298380.9,
+            "capital_after": 318380.9
+          },
+          {
+            "date": "2026-10-15",
+            "action": "BUY_TRANCHE_1",
+            "price": 12.26,
+            "invested": 159190.45,
+            "capital_after": 159190.45
+          },
+          {
+            "date": "2026-10-16",
+            "action": "BUY_TRANCHE_2",
+            "price": 12.32,
+            "invested": 159190.45,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-11-03",
+            "action": "BUY_TRANCHE_2",
+            "price": 10.31,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          },
+          {
+            "date": "2026-12-08",
+            "action": "BUY_TRANCHE_2",
+            "price": 8.0,
+            "invested": 20000.0,
+            "capital_after": 0.0
+          }
+        ],
+        "rounds": [
+          {
+            "entry_date": "2026-01-12",
+            "exit_date": "2026-02-03",
+            "days_held": 22,
+            "entry_avg_cost": 6.0333,
+            "exit_price": 6.5875,
+            "pnl": 918.51,
+            "pnl_pct": 9.19,
+            "total_invested": 10000.0,
+            "total_proceeds": 10918.51
+          },
+          {
+            "entry_date": "2026-02-04",
+            "exit_date": "2026-03-04",
+            "days_held": 28,
+            "entry_avg_cost": 6.6956,
+            "exit_price": 6.7792,
+            "pnl": 510.41,
+            "pnl_pct": 1.25,
+            "total_invested": 40918.51,
+            "total_proceeds": 41428.92
+          },
+          {
+            "entry_date": "2026-03-05",
+            "exit_date": "2026-05-18",
+            "days_held": 74,
+            "entry_avg_cost": 6.7993,
+            "exit_price": 10.0688,
+            "pnl": 39154.43,
+            "pnl_pct": 48.08,
+            "total_invested": 81428.92,
+            "total_proceeds": 120583.35
+          },
+          {
+            "entry_date": "2026-05-19",
+            "exit_date": "2026-06-08",
+            "days_held": 20,
+            "entry_avg_cost": 9.7076,
+            "exit_price": 11.1188,
+            "pnl": 20435.67,
+            "pnl_pct": 14.54,
+            "total_invested": 140583.35,
+            "total_proceeds": 161019.01
+          },
+          {
+            "entry_date": "2026-06-09",
+            "exit_date": "2026-06-25",
+            "days_held": 16,
+            "entry_avg_cost": 11.374,
+            "exit_price": 12.7104,
+            "pnl": 21268.58,
+            "pnl_pct": 11.75,
+            "total_invested": 181019.01,
+            "total_proceeds": 202287.6
+          },
+          {
+            "entry_date": "2026-06-26",
+            "exit_date": "2026-07-13",
+            "days_held": 17,
+            "entry_avg_cost": 11.8456,
+            "exit_price": 12.08,
+            "pnl": 4003.34,
+            "pnl_pct": 1.98,
+            "total_invested": 202287.6,
+            "total_proceeds": 206290.94
+          },
+          {
+            "entry_date": "2026-07-14",
+            "exit_date": "2026-10-14",
+            "days_held": 92,
+            "entry_avg_cost": 11.7804,
+            "exit_price": 13.2,
+            "pnl": 32089.97,
+            "pnl_pct": 12.05,
+            "total_invested": 266290.94,
+            "total_proceeds": 298380.9
+          }
+        ],
+        "daily": [
+          {
+            "date": "2026-01-02",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-05",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-06",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-07",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-08",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-09",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-12",
+            "total_assets": 20000.0
+          },
+          {
+            "date": "2026-01-13",
+            "total_assets": 20072.51
+          },
+          {
+            "date": "2026-01-14",
+            "total_assets": 20176.1
+          },
+          {
+            "date": "2026-01-15",
+            "total_assets": 20179.56
+          },
+          {
+            "date": "2026-01-16",
+            "total_assets": 20504.14
+          },
+          {
+            "date": "2026-01-19",
+            "total_assets": 20662.98
+          },
+          {
+            "date": "2026-01-20",
+            "total_assets": 20676.8
+          },
+          {
+            "date": "2026-01-21",
+            "total_assets": 20424.72
+          },
+          {
+            "date": "2026-01-22",
+            "total_assets": 20690.61
+          },
+          {
+            "date": "2026-01-23",
+            "total_assets": 20852.9
+          },
+          {
+            "date": "2026-01-26",
+            "total_assets": 20877.07
+          },
+          {
+            "date": "2026-01-27",
+            "total_assets": 21087.71
+          },
+          {
+            "date": "2026-01-28",
+            "total_assets": 21384.67
+          },
+          {
+            "date": "2026-01-29",
+            "total_assets": 21281.08
+          },
+          {
+            "date": "2026-01-30",
+            "total_assets": 20949.59
+          },
+          {
+            "date": "2026-02-02",
+            "total_assets": 40538.67
+          },
+          {
+            "date": "2026-02-03",
+            "total_assets": 40918.51
+          },
+          {
+            "date": "2026-02-04",
+            "total_assets": 40918.51
+          },
+          {
+            "date": "2026-02-05",
+            "total_assets": 40246.56
+          },
+          {
+            "date": "2026-02-06",
+            "total_assets": 40022.58
+          },
+          {
+            "date": "2026-02-09",
+            "total_assets": 41136.09
+          },
+          {
+            "date": "2026-02-10",
+            "total_assets": 42536.58
+          },
+          {
+            "date": "2026-02-11",
+            "total_assets": 44038.92
+          },
+          {
+            "date": "2026-02-23",
+            "total_assets": 44077.11
+          },
+          {
+            "date": "2026-02-24",
+            "total_assets": 46636.18
+          },
+          {
+            "date": "2026-02-25",
+            "total_assets": 48393.16
+          },
+          {
+            "date": "2026-02-26",
+            "total_assets": 48749.64
+          },
+          {
+            "date": "2026-03-02",
+            "total_assets": 67718.38
+          },
+          {
+            "date": "2026-03-03",
+            "total_assets": 65464.87
+          },
+          {
+            "date": "2026-03-04",
+            "total_assets": 61428.92
+          },
+          {
+            "date": "2026-03-05",
+            "total_assets": 61428.92
+          },
+          {
+            "date": "2026-03-06",
+            "total_assets": 61455.93
+          },
+          {
+            "date": "2026-03-09",
+            "total_assets": 58350.27
+          },
+          {
+            "date": "2026-03-10",
+            "total_assets": 59628.54
+          },
+          {
+            "date": "2026-03-11",
+            "total_assets": 64418.13
+          },
+          {
+            "date": "2026-03-12",
+            "total_assets": 62301.8
+          },
+          {
+            "date": "2026-03-13",
+            "total_assets": 61670.62
+          },
+          {
+            "date": "2026-03-16",
+            "total_assets": 61484.97
+          },
+          {
+            "date": "2026-03-17",
+            "total_assets": 63508.48
+          },
+          {
+            "date": "2026-03-18",
+            "total_assets": 65624.81
+          },
+          {
+            "date": "2026-03-19",
+            "total_assets": 62506.01
+          },
+          {
+            "date": "2026-03-20",
+            "total_assets": 62190.42
+          },
+          {
+            "date": "2026-03-23",
+            "total_assets": 58570.38
+          },
+          {
+            "date": "2026-03-24",
+            "total_assets": 58570.38
+          },
+          {
+            "date": "2026-03-25",
+            "total_assets": 62004.77
+          },
+          {
+            "date": "2026-03-26",
+            "total_assets": 61317.89
+          },
+          {
+            "date": "2026-03-27",
+            "total_assets": 60501.06
+          },
+          {
+            "date": "2026-03-30",
+            "total_assets": 58273.35
+          },
+          {
+            "date": "2026-03-31",
+            "total_assets": 55989.94
+          },
+          {
+            "date": "2026-04-01",
+            "total_assets": 80965.17
+          },
+          {
+            "date": "2026-04-02",
+            "total_assets": 78143.4
+          },
+          {
+            "date": "2026-04-07",
+            "total_assets": 80862.95
+          },
+          {
+            "date": "2026-04-08",
+            "total_assets": 89595.45
+          },
+          {
+            "date": "2026-04-09",
+            "total_assets": 89246.15
+          },
+          {
+            "date": "2026-04-10",
+            "total_assets": 92514.6
+          },
+          {
+            "date": "2026-04-13",
+            "total_assets": 92215.2
+          },
+          {
+            "date": "2026-04-14",
+            "total_assets": 97105.4
+          },
+          {
+            "date": "2026-04-15",
+            "total_assets": 99101.4
+          },
+          {
+            "date": "2026-04-16",
+            "total_assets": 101521.55
+          },
+          {
+            "date": "2026-04-17",
+            "total_assets": 99899.8
+          },
+          {
+            "date": "2026-04-20",
+            "total_assets": 101272.05
+          },
+          {
+            "date": "2026-04-21",
+            "total_assets": 104814.95
+          },
+          {
+            "date": "2026-04-22",
+            "total_assets": 105763.05
+          },
+          {
+            "date": "2026-04-23",
+            "total_assets": 103966.65
+          },
+          {
+            "date": "2026-04-24",
+            "total_assets": 111227.1
+          },
+          {
+            "date": "2026-04-27",
+            "total_assets": 115718.1
+          },
+          {
+            "date": "2026-04-28",
+            "total_assets": 114520.5
+          },
+          {
+            "date": "2026-04-29",
+            "total_assets": 112574.4
+          },
+          {
+            "date": "2026-04-30",
+            "total_assets": 111850.85
+          },
+          {
+            "date": "2026-05-04",
+            "total_assets": 141456.6
+          },
+          {
+            "date": "2026-05-05",
+            "total_assets": 141581.35
+          },
+          {
+            "date": "2026-05-06",
+            "total_assets": 144400.7
+          },
+          {
+            "date": "2026-05-07",
+            "total_assets": 149490.5
+          },
+          {
+            "date": "2026-05-08",
+            "total_assets": 147120.25
+          },
+          {
+            "date": "2026-05-11",
+            "total_assets": 147719.05
+          },
+          {
+            "date": "2026-05-12",
+            "total_assets": 147095.3
+          },
+          {
+            "date": "2026-05-13",
+            "total_assets": 144400.7
+          },
+          {
+            "date": "2026-05-14",
+            "total_assets": 145673.15
+          },
+          {
+            "date": "2026-05-15",
+            "total_assets": 142429.65
+          },
+          {
+            "date": "2026-05-18",
+            "total_assets": 140583.35
+          },
+          {
+            "date": "2026-05-19",
+            "total_assets": 140583.35
+          },
+          {
+            "date": "2026-05-20",
+            "total_assets": 139386.89
+          },
+          {
+            "date": "2026-05-21",
+            "total_assets": 149463.78
+          },
+          {
+            "date": "2026-05-22",
+            "total_assets": 155890.06
+          },
+          {
+            "date": "2026-05-25",
+            "total_assets": 166208.31
+          },
+          {
+            "date": "2026-05-26",
+            "total_assets": 165876.44
+          },
+          {
+            "date": "2026-05-27",
+            "total_assets": 172574.25
+          },
+          {
+            "date": "2026-05-28",
+            "total_assets": 165816.1
+          },
+          {
+            "date": "2026-05-29",
+            "total_assets": 177401.5
+          },
+          {
+            "date": "2026-06-01",
+            "total_assets": 202017.56
+          },
+          {
+            "date": "2026-06-02",
+            "total_assets": 202983.01
+          },
+          {
+            "date": "2026-06-03",
+            "total_assets": 208926.56
+          },
+          {
+            "date": "2026-06-04",
+            "total_assets": 204582.04
+          },
+          {
+            "date": "2026-06-05",
+            "total_assets": 195923.15
+          },
+          {
+            "date": "2026-06-08",
+            "total_assets": 181019.01
+          },
+          {
+            "date": "2026-06-09",
+            "total_assets": 181019.01
+          },
+          {
+            "date": "2026-06-10",
+            "total_assets": 176017.43
+          },
+          {
+            "date": "2026-06-11",
+            "total_assets": 175231.92
+          },
+          {
+            "date": "2026-06-12",
+            "total_assets": 184084.7
+          },
+          {
+            "date": "2026-06-15",
+            "total_assets": 196253.12
+          },
+          {
+            "date": "2026-06-16",
+            "total_assets": 197214.66
+          },
+          {
+            "date": "2026-06-17",
+            "total_assets": 198275.66
+          },
+          {
+            "date": "2026-06-18",
+            "total_assets": 203414.92
+          },
+          {
+            "date": "2026-06-22",
+            "total_assets": 218534.26
+          },
+          {
+            "date": "2026-06-23",
+            "total_assets": 211239.84
+          },
+          {
+            "date": "2026-06-24",
+            "total_assets": 201723.94
+          },
+          {
+            "date": "2026-06-25",
+            "total_assets": 202287.6
+          },
+          {
+            "date": "2026-06-26",
+            "total_assets": 202287.6
+          },
+          {
+            "date": "2026-06-29",
+            "total_assets": 205173.81
+          },
+          {
+            "date": "2026-06-30",
+            "total_assets": 217732.57
+          },
+          {
+            "date": "2026-07-07",
+            "total_assets": 228852.5
+          },
+          {
+            "date": "2026-07-08",
+            "total_assets": 227827.87
+          },
+          {
+            "date": "2026-07-09",
+            "total_assets": 226461.71
+          },
+          {
+            "date": "2026-07-13",
+            "total_assets": 226290.94
+          },
+          {
+            "date": "2026-07-14",
+            "total_assets": 226290.94
+          },
+          {
+            "date": "2026-07-15",
+            "total_assets": 230442.18
+          },
+          {
+            "date": "2026-07-16",
+            "total_assets": 230821.51
+          },
+          {
+            "date": "2026-07-17",
+            "total_assets": 199906.22
+          },
+          {
+            "date": "2026-07-20",
+            "total_assets": 197440.58
+          },
+          {
+            "date": "2026-07-21",
+            "total_assets": 212424.06
+          },
+          {
+            "date": "2026-07-22",
+            "total_assets": 215838.02
+          },
+          {
+            "date": "2026-07-23",
+            "total_assets": 217545.0
+          },
+          {
+            "date": "2026-07-24",
+            "total_assets": 207682.46
+          },
+          {
+            "date": "2026-07-27",
+            "total_assets": 207872.12
+          },
+          {
+            "date": "2026-07-28",
+            "total_assets": 188336.69
+          },
+          {
+            "date": "2026-07-29",
+            "total_assets": 174870.52
+          },
+          {
+            "date": "2026-07-30",
+            "total_assets": 173732.54
+          },
+          {
+            "date": "2026-07-31",
+            "total_assets": 205406.48
+          },
+          {
+            "date": "2026-08-03",
+            "total_assets": 220285.55
+          },
+          {
+            "date": "2026-08-04",
+            "total_assets": 218957.9
+          },
+          {
+            "date": "2026-08-05",
+            "total_assets": 232107.89
+          },
+          {
+            "date": "2026-08-06",
+            "total_assets": 230646.78
+          },
+          {
+            "date": "2026-08-07",
+            "total_assets": 229811.86
+          },
+          {
+            "date": "2026-08-10",
+            "total_assets": 237326.15
+          },
+          {
+            "date": "2026-08-11",
+            "total_assets": 238369.8
+          },
+          {
+            "date": "2026-08-12",
+            "total_assets": 242126.94
+          },
+          {
+            "date": "2026-08-13",
+            "total_assets": 248597.57
+          },
+          {
+            "date": "2026-08-14",
+            "total_assets": 245466.62
+          },
+          {
+            "date": "2026-08-17",
+            "total_assets": 247136.46
+          },
+          {
+            "date": "2026-08-18",
+            "total_assets": 238787.26
+          },
+          {
+            "date": "2026-08-19",
+            "total_assets": 232942.81
+          },
+          {
+            "date": "2026-08-20",
+            "total_assets": 234821.39
+          },
+          {
+            "date": "2026-08-21",
+            "total_assets": 237326.15
+          },
+          {
+            "date": "2026-08-24",
+            "total_assets": 233151.54
+          },
+          {
+            "date": "2026-08-25",
+            "total_assets": 236699.96
+          },
+          {
+            "date": "2026-08-26",
+            "total_assets": 245257.89
+          },
+          {
+            "date": "2026-08-27",
+            "total_assets": 247136.46
+          },
+          {
+            "date": "2026-08-28",
+            "total_assets": 249641.22
+          },
+          {
+            "date": "2026-08-31",
+            "total_assets": 246719.0
+          },
+          {
+            "date": "2026-09-01",
+            "total_assets": 276946.78
+          },
+          {
+            "date": "2026-09-02",
+            "total_assets": 268180.11
+          },
+          {
+            "date": "2026-09-03",
+            "total_assets": 264005.51
+          },
+          {
+            "date": "2026-09-04",
+            "total_assets": 273189.64
+          },
+          {
+            "date": "2026-09-07",
+            "total_assets": 281330.11
+          },
+          {
+            "date": "2026-09-08",
+            "total_assets": 277781.7
+          },
+          {
+            "date": "2026-09-09",
+            "total_assets": 278616.62
+          },
+          {
+            "date": "2026-09-10",
+            "total_assets": 275903.13
+          },
+          {
+            "date": "2026-09-11",
+            "total_assets": 267136.46
+          },
+          {
+            "date": "2026-09-14",
+            "total_assets": 263796.78
+          },
+          {
+            "date": "2026-09-15",
+            "total_assets": 261083.29
+          },
+          {
+            "date": "2026-09-16",
+            "total_assets": 265152.12
+          },
+          {
+            "date": "2026-09-17",
+            "total_assets": 270803.27
+          },
+          {
+            "date": "2026-09-18",
+            "total_assets": 280749.3
+          },
+          {
+            "date": "2026-09-21",
+            "total_assets": 287304.64
+          },
+          {
+            "date": "2026-09-22",
+            "total_assets": 288660.92
+          },
+          {
+            "date": "2026-09-23",
+            "total_assets": 291373.47
+          },
+          {
+            "date": "2026-09-24",
+            "total_assets": 290921.38
+          },
+          {
+            "date": "2026-09-29",
+            "total_assets": 285722.32
+          },
+          {
+            "date": "2026-09-30",
+            "total_assets": 291825.56
+          },
+          {
+            "date": "2026-10-01",
+            "total_assets": 316120.44
+          },
+          {
+            "date": "2026-10-02",
+            "total_assets": 316572.53
+          },
+          {
+            "date": "2026-10-05",
+            "total_assets": 331039.49
+          },
+          {
+            "date": "2026-10-06",
+            "total_assets": 333525.99
+          },
+          {
+            "date": "2026-10-07",
+            "total_assets": 332847.85
+          },
+          {
+            "date": "2026-10-08",
+            "total_assets": 325840.42
+          },
+          {
+            "date": "2026-10-12",
+            "total_assets": 326292.52
+          },
+          {
+            "date": "2026-10-13",
+            "total_assets": 314312.07
+          },
+          {
+            "date": "2026-10-14",
+            "total_assets": 318380.9
+          },
+          {
+            "date": "2026-10-15",
+            "total_assets": 318380.9
+          },
+          {
+            "date": "2026-10-16",
+            "total_assets": 319159.97
+          },
+          {
+            "date": "2026-10-19",
+            "total_assets": 312683.51
+          },
+          {
+            "date": "2026-10-20",
+            "total_assets": 306725.17
+          },
+          {
+            "date": "2026-10-21",
+            "total_assets": 314237.86
+          },
+          {
+            "date": "2026-10-22",
+            "total_assets": 305170.82
+          },
+          {
+            "date": "2026-10-27",
+            "total_assets": 304393.64
+          },
+          {
+            "date": "2026-10-28",
+            "total_assets": 316310.33
+          },
+          {
+            "date": "2026-10-29",
+            "total_assets": 307243.29
+          },
+          {
+            "date": "2026-10-30",
+            "total_assets": 291181.66
+          },
+          {
+            "date": "2026-11-02",
+            "total_assets": 309368.26
+          },
+          {
+            "date": "2026-11-03",
+            "total_assets": 287089.23
+          },
+          {
+            "date": "2026-11-04",
+            "total_assets": 282355.46
+          },
+          {
+            "date": "2026-11-05",
+            "total_assets": 264534.21
+          },
+          {
+            "date": "2026-11-06",
+            "total_assets": 238359.25
+          },
+          {
+            "date": "2026-11-09",
+            "total_assets": 261471.18
+          },
+          {
+            "date": "2026-11-10",
+            "total_assets": 274280.21
+          },
+          {
+            "date": "2026-11-11",
+            "total_assets": 293493.74
+          },
+          {
+            "date": "2026-11-12",
+            "total_assets": 279849.35
+          },
+          {
+            "date": "2026-11-13",
+            "total_assets": 289595.35
+          },
+          {
+            "date": "2026-11-16",
+            "total_assets": 253395.93
+          },
+          {
+            "date": "2026-11-17",
+            "total_assets": 242814.56
+          },
+          {
+            "date": "2026-11-18",
+            "total_assets": 242814.56
+          },
+          {
+            "date": "2026-11-19",
+            "total_assets": 221373.36
+          },
+          {
+            "date": "2026-11-20",
+            "total_assets": 189350.8
+          },
+          {
+            "date": "2026-11-23",
+            "total_assets": 199932.17
+          },
+          {
+            "date": "2026-11-24",
+            "total_assets": 239751.53
+          },
+          {
+            "date": "2026-11-25",
+            "total_assets": 212184.28
+          },
+          {
+            "date": "2026-11-26",
+            "total_assets": 229727.08
+          },
+          {
+            "date": "2026-11-27",
+            "total_assets": 227777.88
+          },
+          {
+            "date": "2026-11-30",
+            "total_assets": 248105.24
+          },
+          {
+            "date": "2026-12-01",
+            "total_assets": 274788.21
+          },
+          {
+            "date": "2026-12-02",
+            "total_assets": 270054.44
+          },
+          {
+            "date": "2026-12-03",
+            "total_assets": 280357.35
+          },
+          {
+            "date": "2026-12-04",
+            "total_assets": 266156.04
+          },
+          {
+            "date": "2026-12-07",
+            "total_assets": 242208.74
+          },
+          {
+            "date": "2026-12-08",
+            "total_assets": 242765.65
+          },
+          {
+            "date": "2026-12-09",
+            "total_assets": 237303.42
+          },
+          {
+            "date": "2026-12-10",
+            "total_assets": 243069.11
+          },
+          {
+            "date": "2026-12-11",
+            "total_assets": 211813.03
+          },
+          {
+            "date": "2026-12-14",
+            "total_assets": 217578.71
+          },
+          {
+            "date": "2026-12-15",
+            "total_assets": 207261.17
+          },
+          {
+            "date": "2026-12-16",
+            "total_assets": 215757.97
+          },
+          {
+            "date": "2026-12-17",
+            "total_assets": 233055.02
+          },
+          {
+            "date": "2026-12-18",
+            "total_assets": 232448.11
+          },
+          {
+            "date": "2026-12-21",
+            "total_assets": 249441.71
+          }
+        ],
+        "total_deposits": 240000.0,
+        "end_close": 8.22,
+        "end_capital_pool": 0.0,
+        "end_shares": 30345.7063,
+        "end_avg_cost": 11.8099,
+        "end_market_value": 249441.71,
+        "end_total_assets": 249441.71,
+        "return_pct": 3.93,
+        "num_trades": 27,
+        "num_buys": 20,
+        "num_sells": 7,
+        "num_alerts": 0,
+        "num_completed_rounds": 7
       }
     }
   },
-  "updated_at": "2026-12-21T13:38:06Z"
+  "updated_at": "2026-12-21T17:43:07Z"
 }

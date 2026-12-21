@@ -114,8 +114,10 @@ def run_backtest_iii(
     drop1: float = DROP_FIRST,
     drop2: float = DROP_SECOND,
     exit_pct: float = PROFIT_EXIT,
+    lag: int = 0,
 ) -> BacktestResult:
-    """Strategy III backtest. Returns BacktestResult compatible with strategy I result."""
+    """Strategy III backtest. Returns BacktestResult compatible with strategy I result.
+    `lag=1`: signal on day t's close, filled at day t+1's close (one order at a time)."""
     start_ts = pd.Timestamp(start_date) if start_date is not None else None
     df = df.copy().reset_index(drop=True)
     # add MA columns so downstream helpers (build_latest_state) can read df["ma5"], etc.
@@ -137,6 +139,7 @@ def run_backtest_iii(
     round_initial_capital = 0.0
     round_total_invested = 0.0
     round_position_max = Position.CASH
+    pending: Optional[Action] = None
 
     for _, row in df.iterrows():
         date = row["date"]
@@ -157,10 +160,13 @@ def run_backtest_iii(
         drop = row["drop_pct_today"] if pd.notna(row["drop_pct_today"]) else 0.0
 
         for _ in range(3):
-            action = next_action_iii(
-                position, close, drop, avg_cost, capital_pool,
-                drop1=drop1, drop2=drop2, exit_pct=exit_pct,
-            )
+            if lag:
+                action, pending = pending, None
+            else:
+                action = next_action_iii(
+                    position, close, drop, avg_cost, capital_pool,
+                    drop1=drop1, drop2=drop2, exit_pct=exit_pct,
+                )
             if action is None:
                 break
 
@@ -232,6 +238,12 @@ def run_backtest_iii(
 
             if action is Action.SELL_ALL:
                 break
+
+        if lag:
+            pending = next_action_iii(
+                position, close, drop, avg_cost, capital_pool,
+                drop1=drop1, drop2=drop2, exit_pct=exit_pct,
+            )
 
     stats = compute_stats(rounds)
 

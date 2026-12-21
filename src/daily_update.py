@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import shutil
 
+from .calendar_tw import refresh_calendar
 from .main_p3 import fetch_benchmark_standalone, run_pipeline
 from .targets import PROJECT_ROOT, TARGETS_JSON, load_targets
 
@@ -19,6 +20,7 @@ DOCS_TARGETS_JSON = PROJECT_ROOT / "docs" / "targets.json"
 def main() -> None:
     shutil.copy(TARGETS_JSON, DOCS_TARGETS_JSON)
 
+    refresh_calendar()   # 台股交易日曆（月底投入判斷用）；失敗時沿用快取
     raw_benchmark, div_events = fetch_benchmark_standalone()
 
     targets = load_targets()

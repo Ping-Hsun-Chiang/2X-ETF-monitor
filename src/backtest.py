@@ -108,8 +108,13 @@ def run_backtest(
     start_date: Optional[pd.Timestamp] = None,
     initial_capital: float = 0.0,
     monthly_deposit: float = MONTHLY_DEPOSIT,
+    lag: int = 0,
 ) -> BacktestResult:
     """Iterate df day-by-day and apply the capital-pool strategy.
+
+    `lag=0` (default): signal and fill on the same close. `lag=1`: the signal decided on
+    day t's close is filled at day t+1's close (one order at a time; an MA60 alert is
+    just informational and also takes effect a day later).
 
     - Every month's first traded day: deposit `monthly_deposit` into capital pool.
     - BUY_TRANCHE_1 (CASH → HALF): invest capital_pool × 0.5
@@ -136,6 +141,7 @@ def run_backtest(
     trades: list[Trade] = []
     rounds: list[Round] = []
     deposits: list[Deposit] = []
+    pending: Optional[Action] = None
 
     for _, row in df.iterrows():
         date = row["date"]
@@ -162,11 +168,14 @@ def run_backtest(
             continue
 
         for _ in range(3):
-            action = next_action(
-                position, close, ma5, ma20, ma60,
-                avg_cost, capital_pool,
-                ma60_already_alerted=ma60_alerted_this_round,
-            )
+            if lag:
+                action, pending = pending, None
+            else:
+                action = next_action(
+                    position, close, ma5, ma20, ma60,
+                    avg_cost, capital_pool,
+                    ma60_already_alerted=ma60_alerted_this_round,
+                )
             if action is None:
                 break
 
@@ -249,6 +258,13 @@ def run_backtest(
                 break
             if action is Action.ALERT_MA60:
                 break
+
+        if lag:
+            pending = next_action(
+                position, close, ma5, ma20, ma60,
+                avg_cost, capital_pool,
+                ma60_already_alerted=ma60_alerted_this_round,
+            )
 
     stats = compute_stats(rounds)
 

@@ -4,6 +4,7 @@ const STRATEGY_COLORS = {
   III: '#ea580c',
   IV: '#a855f7',
   V: '#dc2626',
+  VII: '#059669',
 };
 
 const SIGNAL_CLASS = {

@@ -3,6 +3,7 @@ const DCA_COLORS = {
   B: '#dc2626',
   C: '#2563eb',
   D: '#ea580c',
+  E: '#059669',
 };
 
 let dcaData = null;
