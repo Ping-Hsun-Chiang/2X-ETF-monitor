@@ -34,13 +34,13 @@ from .strategy import (
 )
 from .strategy_iii import describe_next_actions_iii, run_backtest_iii
 from .strategy_i_plus import describe_next_actions_i_plus, run_backtest_i_plus
-from .strategy_vii import (
+from .strategy_ct import (
     TRAIL_ACTIVATE,
     TRAIL_DROP,
-    BacktestResultVII,
-    describe_next_actions_vii,
+    BacktestResultCT,
+    describe_next_actions_ct,
     describe_pending_order,
-    run_backtest_vii,
+    run_backtest_ct,
 )
 from .targets import BENCHMARK_RAW_CSV, Target, get_target
 
@@ -63,7 +63,7 @@ SIGNAL_ZH_III = {
     Action.SELL_ALL: "獲利出場（累積損益達 +3%）",
 }
 
-ACTION_SHORT_ZH_VII = {
+ACTION_SHORT_ZH_CT = {
     Action.BUY_TRANCHE_1: "第一批買進",
     Action.BUY_TRANCHE_2: "加碼買進",
     Action.SELL_ALL: "移動停利出場",
@@ -135,11 +135,11 @@ def write_json(payload: dict, path: Path) -> None:
         f.write("\n")
 
 
-def build_status_payload_vii(result: BacktestResultVII, stock_id: str) -> dict:
-    """Strategy VII status: the 'signal' is the order to place on the NEXT trading day
+def build_status_payload_ct(result: BacktestResultCT, stock_id: str) -> dict:
+    """Strategy CT status: the 'signal' is the order to place on the NEXT trading day
     (decided on today's close), not something already executed today."""
     state = build_latest_state(result)
-    payload = build_status_payload(state, stock_id, next_actions=describe_next_actions_vii(result))
+    payload = build_status_payload(state, stock_id, next_actions=describe_next_actions_ct(result))
     order = describe_pending_order(result)
     if order:
         amount = f" · 約 {order['amount']:,.0f} 元" if order.get("amount") else ""
@@ -152,7 +152,7 @@ def build_status_payload_vii(result: BacktestResultVII, stock_id: str) -> dict:
         payload["pending_note"] = ""
     payload["pending_order"] = order
     executed = [
-        f"{ACTION_SHORT_ZH_VII[t.action]} @ {t.price:.2f}"
+        f"{ACTION_SHORT_ZH_CT[t.action]} @ {t.price:.2f}"
         for t in result.trades if t.date == state.date
     ]
     payload["executed_today"] = executed
@@ -172,7 +172,7 @@ def build_status_payload_vii(result: BacktestResultVII, stock_id: str) -> dict:
                                       + payload["trail_status_zh"])
     payload["trail_active"] = result.trailing_active
     payload["trail_peak"] = round(result.trail_peak, 4)
-    payload["strategy"] = "VII"
+    payload["strategy"] = "CT"
     payload["execution"] = "next_day_close"
     return payload
 
@@ -455,10 +455,10 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     payload_iii["strategy"] = "III"
     write_json(payload_iii, docs_dir / "latest_iii.json")
 
-    # 策略 VII：今日收盤判定訊號 → 明日下單（隔日成交）
-    result_vii = run_backtest_vii(adjusted, start_date=LIVE_START_DATE, calendar=load_calendar())
-    payload_vii = build_status_payload_vii(result_vii, target.id)
-    write_json(payload_vii, docs_dir / "latest_vii.json")
+    # 策略 CT：今日收盤判定訊號 → 明日下單（隔日成交）
+    result_ct = run_backtest_ct(adjusted, start_date=LIVE_START_DATE, calendar=load_calendar())
+    payload_ct = build_status_payload_ct(result_ct, target.id)
+    write_json(payload_ct, docs_dir / "latest_ct.json")
 
     # 圖表顯示用原始未還原價格（策略仍用還原後的 adjusted 資料）
     history = build_history_payload(raw, target.id, target.split_date_ts)
@@ -470,15 +470,15 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     live_iii = build_live_trades_payload(result_iii, state_iii.date, target.id)
     write_json(live_iii, docs_dir / "live_trades_iii.json")
 
-    live_vii = build_live_trades_payload(
-        result_vii, result_vii.df["date"].iloc[-1], target.id, action_zh=ACTION_SHORT_ZH_VII)
-    for item, sig in zip(live_vii["trades"], result_vii.signals or []):
+    live_ct = build_live_trades_payload(
+        result_ct, result_ct.df["date"].iloc[-1], target.id, action_zh=ACTION_SHORT_ZH_CT)
+    for item, sig in zip(live_ct["trades"], result_ct.signals or []):
         item["signal_date"] = sig.signal_date.strftime("%Y-%m-%d")
         item["reason"] = sig.reason
         item["action_zh"] = f"{item['action_zh']}（{sig.signal_date.strftime('%m/%d')} 訊號）"
-    live_vii["strategy"] = "VII"
-    live_vii["execution"] = "next_day_close"
-    write_json(live_vii, docs_dir / "live_trades_vii.json")
+    live_ct["strategy"] = "CT"
+    live_ct["execution"] = "next_day_close"
+    write_json(live_ct, docs_dir / "live_trades_ct.json")
 
     # 年度回測：策略 I
     annual_segments = compute_annual_reports(raw, split_date=target.split_date_ts)
@@ -506,20 +506,20 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     }
     write_json(annual_iii_payload, docs_dir / "annual_backtest_iii.json")
 
-    # 年度回測：策略 VII（隔日成交）
-    annual_vii_segments = compute_annual_reports(
-        raw, split_date=target.split_date_ts, backtest_fn=run_backtest_vii, action_zh=ACTION_SHORT_ZH_VII)
-    annual_vii_payload = {
+    # 年度回測：策略 CT（隔日成交）
+    annual_ct_segments = compute_annual_reports(
+        raw, split_date=target.split_date_ts, backtest_fn=run_backtest_ct, action_zh=ACTION_SHORT_ZH_CT)
+    annual_ct_payload = {
         "stock_id": target.id,
-        "strategy": "VII",
+        "strategy": "CT",
         "execution": "next_day_close",
         "monthly_deposit": MONTHLY_DEPOSIT,
-        "start_date": annual_vii_segments[0]["start_date"] if annual_vii_segments else None,
-        "end_date": annual_vii_segments[-1]["end_date"] if annual_vii_segments else None,
-        "segments": annual_vii_segments,
+        "start_date": annual_ct_segments[0]["start_date"] if annual_ct_segments else None,
+        "end_date": annual_ct_segments[-1]["end_date"] if annual_ct_segments else None,
+        "segments": annual_ct_segments,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
-    write_json(annual_vii_payload, docs_dir / "annual_backtest_vii.json")
+    write_json(annual_ct_payload, docs_dir / "annual_backtest_ct.json")
 
     _write_plus_outputs(adjusted, raw, target)
 
@@ -548,10 +548,10 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     write_json(strategies_5_payload, docs_dir / "strategies_5.json")
 
     print_summary(payload, prev_date, latest_json)
-    print(f"\n策略 VII    : {payload_vii['position_zh']}｜均價 {payload_vii['avg_cost']}｜"
-          f"資本池 {payload_vii['capital_pool']:,.0f}｜{payload_vii['signal_zh']}")
-    if payload_vii.get("trail_status_zh"):
-        print(f"              {payload_vii['trail_status_zh']}")
+    print(f"\n策略 CT    : {payload_ct['position_zh']}｜均價 {payload_ct['avg_cost']}｜"
+          f"資本池 {payload_ct['capital_pool']:,.0f}｜{payload_ct['signal_zh']}")
+    if payload_ct.get("trail_status_zh"):
+        print(f"              {payload_ct['trail_status_zh']}")
     print(f"歷史序列    : {docs_dir / 'history.json'}（{len(history['segments'])} 段）")
     for seg in history["segments"]:
         print(f"  {seg['label']:16s}: {seg['count']:>4} 天（{seg['start_date']} ~ {seg['end_date']}）")

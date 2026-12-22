@@ -1,10 +1,10 @@
-"""Out-of-sample check of strategy VII's parameters (trailing activate / drop).
+"""Out-of-sample check of strategy CT's parameters (trailing activate / drop).
 
 Pick the best (activate, drop) on a TRAIN window only, then evaluate it on a later TEST
 window it has never seen, against monthly DCA. Next-day fills, fees included.
 Metric = money-weighted return (final assets / total deposits - 1).
 
-Usage: python -m scripts.validate_vii
+Usage: python -m scripts.validate_ct
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import pandas as pd
 
 sys.path.insert(0, ".")
 from src.costs import buy_shares  # noqa: E402
-from src.strategy_vii import run_backtest_vii  # noqa: E402
+from src.strategy_ct import run_backtest_ct  # noqa: E402
 from src.targets import load_targets  # noqa: E402
 
 ACTS = (0.05, 0.075, 0.10)
@@ -33,9 +33,9 @@ def dca_return(df: pd.DataFrame, start: str, end: str | None = None) -> float:
     return shares * d["close"].iloc[-1] / (20000 * len(first)) - 1
 
 
-def vii_return(df: pd.DataFrame, start, end, act, drop) -> float:
+def ct_return(df: pd.DataFrame, start, end, act, drop) -> float:
     d = df[df["date"] <= pd.Timestamp(end)] if end else df
-    r = run_backtest_vii(d, start_date=start, trail_activate=act, trail_drop=drop, with_fees=True)
+    r = run_backtest_ct(d, start_date=start, trail_activate=act, trail_drop=drop, with_fees=True)
     eq = r.final_capital_pool + r.final_shares * d["close"].iloc[-1]
     return eq / sum(x.amount for x in r.deposits) - 1
 
@@ -49,7 +49,7 @@ def main() -> None:
             rel = []
             for tid, df in data.items():
                 start = df["date"].iloc[0]
-                v = vii_return(df, start, train_end, act, drop)
+                v = ct_return(df, start, train_end, act, drop)
                 rel.append((1 + v) / (1 + dca_return(df, start, train_end)) - 1)
             score[(act, drop)] = sum(rel) / len(rel)
         best = max(score, key=score.get)
@@ -62,8 +62,8 @@ def main() -> None:
         tot = {"dca": [], "best": [], "def": []}
         for tid, df in data.items():
             d = dca_return(df, split)
-            b = vii_return(df, split, None, *best)
-            f = vii_return(df, split, None, *default)
+            b = ct_return(df, split, None, *best)
+            f = ct_return(df, split, None, *default)
             tot["dca"].append(d); tot["best"].append(b); tot["def"].append(f)
             print(f"{tid:8s} {d:>+10.1%} {b:>+10.1%} {f:>+10.1%}")
         n = len(data)

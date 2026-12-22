@@ -5,7 +5,7 @@ Five scenarios, all with monthly 20K deposit:
   B. Each month's first traded day → all-in the target (2x leveraged ETF)
   C. Strategy I applied to the target continuously (MA-based)
   D. Strategy III applied to the target continuously (daily-drop)
-  E. Strategy VII applied to the target continuously (MA + month-end deploy + trailing stop)
+  E. Strategy CT applied to the target continuously (MA + month-end deploy + trailing stop)
 
 C / D / E all use NEXT-DAY execution (signal on day t's close, fill at day t+1's close),
 since the signal is only known after the close. Trading costs (see src/costs.py) are deducted in every scenario.
@@ -23,7 +23,7 @@ from .fetch_data import request_finmind
 from .strategy import LIVE_START_DATE, MONTHLY_DEPOSIT
 from .strategy_iii import run_backtest_iii
 from .strategy_i_plus import run_backtest_i_plus
-from .strategy_vii import run_backtest_vii
+from .strategy_ct import run_backtest_ct
 from .targets import Target
 
 DCA_START_DATE = pd.Timestamp("2021-01-01")
@@ -364,7 +364,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
     d = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, **kw))
     f = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_i_plus(df, lag=1, **kw))
     g = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, refire=True, **kw))
-    e = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_vii(df, calendar=load_calendar(), **kw))
+    e = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_ct(df, calendar=load_calendar(), **kw))
 
     scenarios = [
         {
@@ -417,11 +417,11 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
             **d,
         },
         {
-            "key": "E", "name": "策略 VII 持續操作",
-            "target": target.id, "target_name": f"策略 VII 於 {target.id} 持續操作",
-            "kind": "strategy_vii",
+            "key": "E", "name": "策略 CT 持續操作",
+            "target": target.id, "target_name": f"策略 CT 於 {target.id} 持續操作",
+            "kind": "strategy_ct",
             "description": [
-                f"從 2021 起、按策略 VII (MA5/MA20 進場加碼、月底資金全投入、+7.5% 後移動停利回落 5% 出) 持續操作 {target.id}",
+                f"從 2021 起、按策略 CT (MA5/MA20 進場加碼、月底資金全投入、+7.5% 後移動停利回落 5% 出) 持續操作 {target.id}",
                 "每月月初入金 20,000 到資本池；有持股時資金不閒置",
                 "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
             ],

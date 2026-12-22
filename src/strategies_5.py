@@ -14,7 +14,7 @@ import pandas as pd
 from .costs import buy_shares, sell_proceeds
 from .backtest import run_backtest
 from .strategy_i_plus import run_backtest_i_plus
-from .strategy_vii import run_backtest_vii
+from .strategy_ct import run_backtest_ct
 from .strategy import MONTHLY_DEPOSIT, add_moving_averages
 
 STRATEGIES_META = [
@@ -29,8 +29,8 @@ STRATEGIES_META = [
         ],
     },
     {
-        "key": "VII", "name": "策略 VII", "subtitle": "MA5 / MA20 · 月底投入 · 移動停利 · 隔天成交",
-        "kind": "VII",
+        "key": "CT", "name": "策略 CT", "subtitle": "Continuous Trailing · 月底投入 · 移動停利 · 隔天成交",
+        "kind": "CT",
         "params": {"trail_activate_pct": 7.5, "trail_drop_pct": 5.0},
         "description": [
             "空手時，收盤跌破 MA5 → 隔天第一批進場（投資本池 × 0.5）",
@@ -101,7 +101,7 @@ STRATEGIES_META += [
         ],
     },
 ]
-STRATEGIES_META.sort(key=lambda m: ["I", "I+", "II", "III", "III+", "IV", "V", "VII"].index(m["key"]))
+STRATEGIES_META.sort(key=lambda m: ["I", "I+", "II", "III", "III+", "IV", "V", "CT"].index(m["key"]))
 
 YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
 
@@ -380,8 +380,8 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
                 r = _run_strategy_i(df_ma, year_df)
             elif meta["kind"] == "I_PLUS":
                 r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_i_plus)
-            elif meta["kind"] == "VII":
-                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_vii)
+            elif meta["kind"] == "CT":
+                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_ct)
             else:
                 p = meta["params"]
                 r = _run_daily_drop(year_df, p["drop1"], p["drop2"], p["exit_pct"],

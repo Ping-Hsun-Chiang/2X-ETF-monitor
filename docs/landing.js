@@ -1,6 +1,6 @@
 const POSITION_ZH = { CASH: '空手', HALF: '半倉', FULL: '滿倉' };
 const POSITION_BADGE_CLASS = { CASH: '', HALF: 'half', FULL: 'full' };
-const STRATEGY_LABEL = { I: 'I', III: 'III', VII: 'VII', DCA: '定期定額' };
+const STRATEGY_LABEL = { I: 'I', III: 'III', CT: 'CT', DCA: '定期定額' };
 
 function fmtCurrency(n) {
   if (typeof n !== 'number') return '-';
@@ -64,7 +64,7 @@ async function loadLiveSummary(targets) {
   const files = [
     { strategy: 'I', file: 'live_trades.json' },
     { strategy: 'III', file: 'live_trades_iii.json' },
-    { strategy: 'VII', file: 'live_trades_vii.json' },
+    { strategy: 'CT', file: 'live_trades_ct.json' },
     { strategy: 'DCA', file: 'live_trades_dca.json' },
   ];
 
@@ -99,12 +99,12 @@ function renderLiveSummary(results) {
 
   const liveStart = results[0].data.live_start_date;
   const asOf = results.map((r) => r.data.as_of_date).sort().slice(-1)[0];
-  if (subtitle) subtitle.textContent = `自實盤模擬啟動日 ${liveStart} 起，策略 I / III / VII 與定期定額於各標的的累積成效｜資料截至 ${asOf}`;
+  if (subtitle) subtitle.textContent = `自實盤模擬啟動日 ${liveStart} 起，策略 I / III / CT 與定期定額於各標的的累積成效｜資料截至 ${asOf}`;
 
   // 依標的、策略排序，同一標的的各策略排在一起
   results.sort((a, b) => {
     if (a.target.id !== b.target.id) return a.target.id < b.target.id ? -1 : 1;
-    const order = { I: 1, III: 3, VII: 7, DCA: 99 };
+    const order = { I: 1, III: 3, CT: 7, DCA: 99 };
     return (order[a.strategy] || 99) - (order[b.strategy] || 99);
   });
 
