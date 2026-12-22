@@ -1,0 +1,23 @@
+{
+  "stock_id": "00663L",
+  "date": "2026-12-22",
+  "close": 67.55,
+  "ma5": 66.67,
+  "ma20": 69.6225,
+  "ma60": 88.5025,
+  "position": "FULL",
+  "position_zh": "滿倉",
+  "signal": "NONE",
+  "signal_zh": "無訊號",
+  "live_start_date": "2026-07-13",
+  "shares": 1274.4386,
+  "avg_cost": 102.7789,
+  "capital_pool": 0.0,
+  "total_assets": 86088.33,
+  "current_pnl": -44897.07,
+  "current_pnl_pct": -34.28,
+  "ma60_alerted_this_round": true,
+  "next_actions": [],
+  "updated_at": "2026-12-22T16:16:01Z",
+  "strategy": "I+"
+}

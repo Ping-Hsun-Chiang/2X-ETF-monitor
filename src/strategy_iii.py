@@ -116,9 +116,22 @@ def run_backtest_iii(
     drop2: float = DROP_SECOND,
     exit_pct: float = PROFIT_EXIT,
     lag: int = 0,
+    refire: bool = False,
 ) -> BacktestResult:
     """Strategy III backtest. Returns BacktestResult compatible with strategy I result.
-    `lag=1`: signal on day t's close, filled at day t+1's close (one order at a time)."""
+    `lag=1`: signal on day t's close, filled at day t+1's close (one order at a time).
+    `refire=True` (strategy III+): once FULL, later deposits are still invested whenever the
+    add-on condition (daily drop > drop2) fires again."""
+    def decide(close, drop):
+        action = next_action_iii(
+            position, close, drop, avg_cost, capital_pool,
+            drop1=drop1, drop2=drop2, exit_pct=exit_pct,
+        )
+        if (refire and action is None and position is Position.FULL
+                and drop > drop2 and capital_pool > 0):
+            return Action.BUY_TRANCHE_2
+        return action
+
     start_ts = pd.Timestamp(start_date) if start_date is not None else None
     df = df.copy().reset_index(drop=True)
     # add MA columns so downstream helpers (build_latest_state) can read df["ma5"], etc.
@@ -164,10 +177,7 @@ def run_backtest_iii(
             if lag:
                 action, pending = pending, None
             else:
-                action = next_action_iii(
-                    position, close, drop, avg_cost, capital_pool,
-                    drop1=drop1, drop2=drop2, exit_pct=exit_pct,
-                )
+                action = decide(close, drop)
             if action is None:
                 break
 
@@ -241,10 +251,7 @@ def run_backtest_iii(
                 break
 
         if lag:
-            pending = next_action_iii(
-                position, close, drop, avg_cost, capital_pool,
-                drop1=drop1, drop2=drop2, exit_pct=exit_pct,
-            )
+            pending = decide(close, drop)
 
     stats = compute_stats(rounds)
 

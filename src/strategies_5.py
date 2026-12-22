@@ -7,6 +7,7 @@ Shared funding model: 20K monthly deposit, tranche 1 = pool × 0.5, tranche 2 = 
 """
 from __future__ import annotations
 
+from functools import partial
 from typing import Any
 
 import pandas as pd
@@ -80,7 +81,27 @@ STRATEGIES_META = [
     },
 ]
 
-STRATEGIES_META.sort(key=lambda m: ["I", "II", "III", "IV", "V", "VII"].index(m["key"]))
+STRATEGIES_META += [
+    {
+        "key": "I+", "name": "策略 I+", "subtitle": "同策略 I · 滿倉後新資金照樣加碼",
+        "kind": "MA_PLUS",
+        "params": {"exit_pct": 7.5},
+        "description": [
+            "進出場同策略 I",
+            "滿倉後資本池又有新入金時，收盤跌破 MA20 → 全部投入",
+        ],
+    },
+    {
+        "key": "III+", "name": "策略 III+", "subtitle": "同策略 III · 滿倉後新資金照樣加碼",
+        "kind": "DAILY_DROP_PLUS",
+        "params": {"drop1": 1.0, "drop2": 3.0, "exit_pct": 3.0},
+        "description": [
+            "進出場同策略 III",
+            "滿倉後資本池又有新入金時，單日跌幅 > 3% → 全部投入",
+        ],
+    },
+]
+STRATEGIES_META.sort(key=lambda m: ["I", "I+", "II", "III", "III+", "IV", "V", "VII"].index(m["key"]))
 
 YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
 
@@ -185,7 +206,8 @@ def _run_strategy_i(df_ma_full: pd.DataFrame, year_df: pd.DataFrame,
 
 
 def _run_daily_drop(year_df: pd.DataFrame, drop1: float, drop2: float,
-                    exit_pct: float, monthly_deposit: float = MONTHLY_DEPOSIT) -> dict:
+                    exit_pct: float, monthly_deposit: float = MONTHLY_DEPOSIT,
+                    refire: bool = False) -> dict:
     df = year_df.copy().reset_index(drop=True)
     df["prev_close"] = df["close"].shift(1)
     df["drop_pct_today"] = (df["prev_close"] - df["close"]) / df["prev_close"] * 100
@@ -245,7 +267,8 @@ def _run_daily_drop(year_df: pd.DataFrame, drop1: float, drop2: float,
                 exited_today = True
 
         if not exited_today:
-            if position == "HALF" and drop > drop2 and capital_pool > 0:
+            add_states = ("HALF", "FULL") if refire else ("HALF",)
+            if position in add_states and drop > drop2 and capital_pool > 0:
                 invest = capital_pool
                 new_shares = buy_shares(invest, close)
                 cost_pool = avg_cost * shares + invest
@@ -355,11 +378,14 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
         for meta in STRATEGIES_META:
             if meta["kind"] == "MA":
                 r = _run_strategy_i(df_ma, year_df)
+            elif meta["kind"] == "MA_PLUS":
+                r = _run_strategy_i(df_ma, year_df, backtest_fn=partial(run_backtest, refire=True))
             elif meta["kind"] == "VII":
                 r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_vii)
             else:
                 p = meta["params"]
-                r = _run_daily_drop(year_df, p["drop1"], p["drop2"], p["exit_pct"])
+                r = _run_daily_drop(year_df, p["drop1"], p["drop2"], p["exit_pct"],
+                                    refire=meta["kind"] == "DAILY_DROP_PLUS")
             year_results[meta["key"]] = r
             year_pivot[meta["key"]] = r["return_pct"]
         results[str(year)] = year_results

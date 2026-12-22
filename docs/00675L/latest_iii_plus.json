@@ -1,0 +1,23 @@
+{
+  "stock_id": "00675L",
+  "date": "2026-12-22",
+  "close": 202.75,
+  "ma5": 200.06,
+  "ma20": 208.8525,
+  "ma60": 267.2175,
+  "position": "FULL",
+  "position_zh": "滿倉",
+  "signal": "NONE",
+  "signal_zh": "無訊號",
+  "live_start_date": "2026-07-13",
+  "shares": 423.2778,
+  "avg_cost": 312.6857,
+  "capital_pool": 0.0,
+  "total_assets": 85819.56,
+  "current_pnl": -46533.33,
+  "current_pnl_pct": -35.16,
+  "ma60_alerted_this_round": false,
+  "next_actions": [],
+  "updated_at": "2026-12-22T16:16:10Z",
+  "strategy": "III+"
+}

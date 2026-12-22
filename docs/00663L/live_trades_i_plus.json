@@ -1,0 +1,253 @@
+{
+  "stock_id": "00663L",
+  "live_start_date": "2026-07-13",
+  "as_of_date": "2026-12-22",
+  "summary": {
+    "num_completed_rounds": 3,
+    "total_realized_pnl": 10985.39,
+    "total_deposits": 120000.0,
+    "capital_pool": 0.0,
+    "market_value": 86088.33,
+    "total_assets": 86088.33,
+    "current_open_pnl": -44897.07
+  },
+  "trades": [
+    {
+      "date": "2026-07-13",
+      "action": "BUY_TRANCHE_1",
+      "action_zh": "第一批買進",
+      "price": 105.65,
+      "capital_before": 20000.0,
+      "capital_after": 10000.0,
+      "invested_amount": 10000.0,
+      "shares_after": 94.4628,
+      "avg_cost_after": 105.8617
+    },
+    {
+      "date": "2026-07-13",
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "加碼買進",
+      "price": 105.65,
+      "capital_before": 10000.0,
+      "capital_after": 0.0,
+      "invested_amount": 10000.0,
+      "shares_after": 188.9257,
+      "avg_cost_after": 105.8617
+    },
+    {
+      "date": "2026-07-17",
+      "action": "ALERT_MA60",
+      "action_zh": "MA60 警戒",
+      "price": 92.25,
+      "capital_before": 0.0,
+      "capital_after": 0.0,
+      "invested_amount": 0.0,
+      "shares_after": 188.9257,
+      "avg_cost_after": 105.8617
+    },
+    {
+      "date": "2026-08-03",
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "加碼買進",
+      "price": 92.6,
+      "capital_before": 20000.0,
+      "capital_after": 0.0,
+      "invested_amount": 20000.0,
+      "shares_after": 404.6011,
+      "avg_cost_after": 98.8628
+    },
+    {
+      "date": "2026-09-01",
+      "action": "SELL_ALL",
+      "action_zh": "獲利出場",
+      "price": 107.85,
+      "capital_before": 20000.0,
+      "capital_after": 63530.41,
+      "invested_amount": -43530.41,
+      "shares_after": 0.0,
+      "avg_cost_after": 0.0
+    },
+    {
+      "date": "2026-09-02",
+      "action": "BUY_TRANCHE_1",
+      "action_zh": "第一批買進",
+      "price": 104.25,
+      "capital_before": 63530.41,
+      "capital_after": 31765.2,
+      "invested_amount": 31765.2,
+      "shares_after": 304.2686,
+      "avg_cost_after": 104.3986
+    },
+    {
+      "date": "2026-09-14",
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "加碼買進",
+      "price": 102.25,
+      "capital_before": 31765.2,
+      "capital_after": 0.0,
+      "invested_amount": 31765.2,
+      "shares_after": 614.4887,
+      "avg_cost_after": 103.3874
+    },
+    {
+      "date": "2026-09-14",
+      "action": "ALERT_MA60",
+      "action_zh": "MA60 警戒",
+      "price": 102.25,
+      "capital_before": 0.0,
+      "capital_after": 0.0,
+      "invested_amount": 0.0,
+      "shares_after": 614.4887,
+      "avg_cost_after": 103.3874
+    },
+    {
+      "date": "2026-09-21",
+      "action": "SELL_ALL",
+      "action_zh": "獲利出場",
+      "price": 111.2,
+      "capital_before": 0.0,
+      "capital_after": 68165.44,
+      "invested_amount": -68165.44,
+      "shares_after": 0.0,
+      "avg_cost_after": 0.0
+    },
+    {
+      "date": "2026-09-29",
+      "action": "BUY_TRANCHE_1",
+      "action_zh": "第一批買進",
+      "price": 110.45,
+      "capital_before": 68165.44,
+      "capital_after": 34082.72,
+      "invested_amount": 34082.72,
+      "shares_after": 308.1414,
+      "avg_cost_after": 110.6074
+    },
+    {
+      "date": "2026-10-05",
+      "action": "SELL_ALL",
+      "action_zh": "獲利出場",
+      "price": 120.05,
+      "capital_before": 54082.72,
+      "capital_after": 90985.39,
+      "invested_amount": -36902.67,
+      "shares_after": 0.0,
+      "avg_cost_after": 0.0
+    },
+    {
+      "date": "2026-10-08",
+      "action": "BUY_TRANCHE_1",
+      "action_zh": "第一批買進",
+      "price": 118.1,
+      "capital_before": 90985.39,
+      "capital_after": 45492.7,
+      "invested_amount": 45492.7,
+      "shares_after": 384.6567,
+      "avg_cost_after": 118.2683
+    },
+    {
+      "date": "2026-10-15",
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "加碼買進",
+      "price": 107.0,
+      "capital_before": 45492.7,
+      "capital_after": 0.0,
+      "invested_amount": 45492.7,
+      "shares_after": 809.2171,
+      "avg_cost_after": 112.4363
+    },
+    {
+      "date": "2026-10-20",
+      "action": "ALERT_MA60",
+      "action_zh": "MA60 警戒",
+      "price": 103.45,
+      "capital_before": 0.0,
+      "capital_after": 0.0,
+      "invested_amount": 0.0,
+      "shares_after": 809.2171,
+      "avg_cost_after": 112.4363
+    },
+    {
+      "date": "2026-11-02",
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "加碼買進",
+      "price": 97.5,
+      "capital_before": 20000.0,
+      "capital_after": 0.0,
+      "invested_amount": 20000.0,
+      "shares_after": 1014.0534,
+      "avg_cost_after": 109.4473
+    },
+    {
+      "date": "2026-12-04",
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "加碼買進",
+      "price": 76.7,
+      "capital_before": 20000.0,
+      "capital_after": 0.0,
+      "invested_amount": 20000.0,
+      "shares_after": 1274.4386,
+      "avg_cost_after": 102.7789
+    }
+  ],
+  "rounds": [
+    {
+      "entry_date": "2026-07-13",
+      "exit_date": "2026-09-01",
+      "days_held": 50,
+      "initial_capital": 20000.0,
+      "entry_avg_price": 98.8628,
+      "exit_price": 107.85,
+      "position_taken": "FULL",
+      "total_invested": 40000.0,
+      "total_proceeds": 43530.41,
+      "pnl": 3530.41,
+      "pnl_pct": 8.83,
+      "capital_after": 63530.41,
+      "ma60_alerted": true
+    },
+    {
+      "entry_date": "2026-09-02",
+      "exit_date": "2026-09-21",
+      "days_held": 19,
+      "initial_capital": 63530.41,
+      "entry_avg_price": 103.3874,
+      "exit_price": 111.2,
+      "position_taken": "FULL",
+      "total_invested": 63530.41,
+      "total_proceeds": 68165.44,
+      "pnl": 4635.03,
+      "pnl_pct": 7.3,
+      "capital_after": 68165.44,
+      "ma60_alerted": true
+    },
+    {
+      "entry_date": "2026-09-29",
+      "exit_date": "2026-10-05",
+      "days_held": 6,
+      "initial_capital": 68165.44,
+      "entry_avg_price": 110.6074,
+      "exit_price": 120.05,
+      "position_taken": "HALF",
+      "total_invested": 34082.72,
+      "total_proceeds": 36902.67,
+      "pnl": 2819.95,
+      "pnl_pct": 8.27,
+      "capital_after": 90985.39,
+      "ma60_alerted": false
+    }
+  ],
+  "current_round": {
+    "entry_date": "2026-10-08",
+    "initial_capital": 90985.39,
+    "shares": 1274.4386,
+    "avg_cost": 102.7789,
+    "total_invested": 130985.39,
+    "market_value": 86088.33,
+    "current_pnl": -44897.07,
+    "current_pnl_pct": -34.28,
+    "position_taken": "FULL",
+    "ma60_alerted": true
+  },
+  "updated_at": "2026-12-22T16:16:01Z",
+  "strategy": "I+"
+}

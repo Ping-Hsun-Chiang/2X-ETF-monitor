@@ -338,6 +338,8 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
     b = _buy_and_hold(df_target_adjusted)
     c = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest(df, lag=1, **kw))
     d = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, **kw))
+    f = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest(df, lag=1, refire=True, **kw))
+    g = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, refire=True, **kw))
     e = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_vii(df, calendar=load_calendar(), **kw))
 
     scenarios = [
@@ -400,6 +402,26 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
             ],
             **e,
+        },
+        {
+            "key": "F", "name": "策略 I+ 持續操作",
+            "target": target.id, "target_name": f"策略 I+ 於 {target.id} 持續操作",
+            "kind": "strategy_i_plus",
+            "description": [
+                "進出場同策略 I，但滿倉後新入金在收盤 < MA20 時照樣加碼",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
+            ],
+            **f,
+        },
+        {
+            "key": "G", "name": "策略 III+ 持續操作",
+            "target": target.id, "target_name": f"策略 III+ 於 {target.id} 持續操作",
+            "kind": "strategy_iii_plus",
+            "description": [
+                "進出場同策略 III，但滿倉後新入金在單日跌幅 > 3% 時照樣加碼",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
+            ],
+            **g,
         },
     ]
 

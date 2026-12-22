@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 from typing import Optional
 
@@ -173,6 +174,56 @@ def build_status_payload_vii(result: BacktestResultVII, stock_id: str) -> dict:
     payload["strategy"] = "VII"
     payload["execution"] = "next_day_close"
     return payload
+
+
+ACTION_SHORT_ZH_PLUS = {
+    Action.BUY_TRANCHE_1: "第一批買進",
+    Action.BUY_TRANCHE_2: "加碼買進",
+    Action.SELL_ALL: "獲利出場",
+    Action.ALERT_MA60: "MA60 警戒",
+}
+
+
+def _write_plus_outputs(adjusted: pd.DataFrame, raw: pd.DataFrame, target: Target) -> None:
+    """Strategies I+ / III+: like I / III, but a FULL position keeps investing new deposits
+    whenever the add-on condition fires again. Writes latest / live_trades / annual JSON."""
+    for key, suffix, base_fn, signal_map in (
+        ("I+", "i_plus", run_backtest, SIGNAL_ZH),
+        ("III+", "iii_plus", run_backtest_iii, SIGNAL_ZH_III),
+    ):
+        fn = partial(base_fn, refire=True)
+        result = fn(adjusted, start_date=LIVE_START_DATE)
+        state = build_latest_state(result)
+        # 提示沿用原策略；滿倉且資本池有錢時，仍會顯示加碼條件
+        hint_position = state.position
+        if hint_position is Position.FULL and state.capital_pool > 0:
+            hint_position = Position.HALF
+        if key == "I+":
+            hints = describe_next_actions(
+                hint_position, state.close, state.ma5, state.ma20, state.ma60,
+                state.avg_cost, state.capital_pool, state.ma60_alerted_this_round)
+        else:
+            hints = describe_next_actions_iii(
+                hint_position, state.close, state.avg_cost, state.capital_pool)
+        payload = build_status_payload(state, target.id, signal_zh_map=signal_map, next_actions=hints)
+        payload["strategy"] = key
+        write_json(payload, target.docs_dir / f"latest_{suffix}.json")
+
+        live = build_live_trades_payload(result, state.date, target.id, action_zh=ACTION_SHORT_ZH_PLUS)
+        live["strategy"] = key
+        write_json(live, target.docs_dir / f"live_trades_{suffix}.json")
+
+        segments = compute_annual_reports(
+            raw, split_date=target.split_date_ts, backtest_fn=fn, action_zh=ACTION_SHORT_ZH_PLUS)
+        write_json({
+            "stock_id": target.id,
+            "strategy": key,
+            "monthly_deposit": MONTHLY_DEPOSIT,
+            "start_date": segments[0]["start_date"] if segments else None,
+            "end_date": segments[-1]["end_date"] if segments else None,
+            "segments": segments,
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }, target.docs_dir / f"annual_backtest_{suffix}.json")
 
 
 def _num_or_none(v) -> Optional[float]:
@@ -469,6 +520,8 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     write_json(annual_vii_payload, docs_dir / "annual_backtest_vii.json")
+
+    _write_plus_outputs(adjusted, raw, target)
 
     # DCA 對照（0050 vs 本標的），benchmark 資料由呼叫端注入、不重複抓取
     dca_payload = compute_dca_comparison(adjusted, raw_benchmark, target, div_events_benchmark)

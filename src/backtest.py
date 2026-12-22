@@ -110,6 +110,7 @@ def run_backtest(
     initial_capital: float = 0.0,
     monthly_deposit: float = MONTHLY_DEPOSIT,
     lag: int = 0,
+    refire: bool = False,
 ) -> BacktestResult:
     """Iterate df day-by-day and apply the capital-pool strategy.
 
@@ -124,6 +125,19 @@ def run_backtest(
     - Days before `start_date` are used only for MA calculation.
     """
     df = add_moving_averages(df)
+
+    def decide(close, ma5, ma20, ma60):
+        action = next_action(
+            position, close, ma5, ma20, ma60,
+            avg_cost, capital_pool,
+            ma60_already_alerted=ma60_alerted_this_round,
+        )
+        # I+：滿倉後資本池又有錢且再次跌破 MA20 → 照加碼條件投入
+        if (refire and position is Position.FULL and close < ma20 and capital_pool > 0
+                and action in (None, Action.ALERT_MA60)):
+            return Action.BUY_TRANCHE_2
+        return action
+
     start_ts = pd.Timestamp(start_date) if start_date is not None else None
 
     capital_pool = initial_capital
@@ -172,11 +186,7 @@ def run_backtest(
             if lag:
                 action, pending = pending, None
             else:
-                action = next_action(
-                    position, close, ma5, ma20, ma60,
-                    avg_cost, capital_pool,
-                    ma60_already_alerted=ma60_alerted_this_round,
-                )
+                action = decide(close, ma5, ma20, ma60)
             if action is None:
                 break
 
@@ -261,11 +271,7 @@ def run_backtest(
                 break
 
         if lag:
-            pending = next_action(
-                position, close, ma5, ma20, ma60,
-                avg_cost, capital_pool,
-                ma60_already_alerted=ma60_alerted_this_round,
-            )
+            pending = decide(close, ma5, ma20, ma60)
 
     stats = compute_stats(rounds)
 
