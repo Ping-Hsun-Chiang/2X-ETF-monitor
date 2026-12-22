@@ -5786,6 +5786,10 @@
         {
           "date": "2026-12-21",
           "total_assets": 3643978.32
+        },
+        {
+          "date": "2026-12-22",
+          "total_assets": 3538355.76
         }
       ],
       "trades": [
@@ -6535,13 +6539,13 @@
       ],
       "total_deposits": 1440000.0,
       "total_dividends_received": 149239.33,
-      "end_close": 93.15,
+      "end_close": 90.45,
       "end_shares": 39119.4667,
-      "end_market_value": 3643978.32,
+      "end_market_value": 3538355.76,
       "end_pending_cash": 0.0,
-      "end_total_assets": 3643978.32,
+      "end_total_assets": 3538355.76,
       "avg_cost_per_share": 36.8103,
-      "return_pct": 153.05,
+      "return_pct": 145.72,
       "months_invested": 72,
       "num_dividend_events": 12,
       "num_split_events": 1
@@ -12189,6 +12193,10 @@
         {
           "date": "2026-12-21",
           "total_assets": 4937244.31
+        },
+        {
+          "date": "2026-12-22",
+          "total_assets": 4678969.97
         }
       ],
       "trades": [
@@ -12698,12 +12706,12 @@
         }
       ],
       "total_deposits": 1440000.0,
-      "end_close": 8.22,
+      "end_close": 7.79,
       "end_shares": 600637.9937,
-      "end_market_value": 4937244.31,
-      "end_total_assets": 4937244.31,
+      "end_market_value": 4678969.97,
+      "end_total_assets": 4678969.97,
       "avg_cost_per_share": 2.3975,
-      "return_pct": 242.86,
+      "return_pct": 224.93,
       "months_invested": 72
     },
     {
@@ -18350,16 +18358,20 @@
         {
           "date": "2026-12-21",
           "total_assets": 2615923.02
+        },
+        {
+          "date": "2026-12-22",
+          "total_assets": 2481172.79
         }
       ],
       "total_deposits": 1440000.0,
-      "end_close": 8.22,
+      "end_close": 7.79,
       "end_shares": 313372.6305,
       "end_avg_cost": 12.9058,
       "end_capital_pool": 40000.0,
-      "end_market_value": 2575923.02,
-      "end_total_assets": 2615923.02,
-      "return_pct": 81.66,
+      "end_market_value": 2441172.79,
+      "end_total_assets": 2481172.79,
+      "return_pct": 72.3,
       "months_invested": 72,
       "num_buys": 38,
       "num_sells": 22,
@@ -24009,16 +24021,20 @@
         {
           "date": "2026-12-21",
           "total_assets": 2105480.85
+        },
+        {
+          "date": "2026-12-22",
+          "total_assets": 1997432.58
         }
       ],
       "total_deposits": 1440000.0,
-      "end_close": 8.22,
+      "end_close": 7.79,
       "end_shares": 251275.0424,
       "end_avg_cost": 13.3727,
       "end_capital_pool": 40000.0,
-      "end_market_value": 2065480.85,
-      "end_total_assets": 2105480.85,
-      "return_pct": 46.21,
+      "end_market_value": 1957432.58,
+      "end_total_assets": 1997432.58,
+      "return_pct": 38.71,
       "months_invested": 72,
       "num_buys": 75,
       "num_sells": 52,
@@ -29667,16 +29683,20 @@
         {
           "date": "2026-12-21",
           "total_assets": 5296774.54
+        },
+        {
+          "date": "2026-12-22",
+          "total_assets": 5019692.66
         }
       ],
       "total_deposits": 1440000.0,
-      "end_close": 8.22,
+      "end_close": 7.79,
       "end_shares": 644376.4648,
       "end_avg_cost": 12.2673,
       "end_capital_pool": 0.0,
-      "end_market_value": 5296774.54,
-      "end_total_assets": 5296774.54,
-      "return_pct": 267.83,
+      "end_market_value": 5019692.66,
+      "end_total_assets": 5019692.66,
+      "return_pct": 248.59,
       "months_invested": 72,
       "num_buys": 86,
       "num_sells": 20,
@@ -29693,5 +29713,5 @@
     }
   ],
   "stock_id": "00685L",
-  "updated_at": "2026-12-21T17:43:05Z"
+  "updated_at": "2026-12-22T13:01:18Z"
 }

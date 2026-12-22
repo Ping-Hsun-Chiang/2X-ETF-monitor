@@ -1,15 +1,15 @@
 {
   "stock_id": "00685L",
   "live_start_date": "2026-07-13",
-  "as_of_date": "2026-12-21",
+  "as_of_date": "2026-12-22",
   "summary": {
     "num_completed_rounds": 8,
     "total_realized_pnl": 12934.92,
     "total_deposits": 120000.0,
     "capital_pool": 40000.0,
-    "market_value": 57567.39,
-    "total_assets": 97567.39,
-    "current_open_pnl": -35367.54
+    "market_value": 54555.95,
+    "total_assets": 94555.95,
+    "current_open_pnl": -38378.97
   },
   "trades": [
     {
@@ -394,11 +394,11 @@
     "shares": 7003.3318,
     "avg_cost": 13.2701,
     "total_invested": 92934.92,
-    "market_value": 57567.39,
-    "current_pnl": -35367.54,
-    "current_pnl_pct": -38.06,
+    "market_value": 54555.95,
+    "current_pnl": -38378.97,
+    "current_pnl_pct": -41.3,
     "position_taken": "FULL",
     "ma60_alerted": false
   },
-  "updated_at": "2026-12-21T17:43:02Z"
+  "updated_at": "2026-12-22T13:01:16Z"
 }
