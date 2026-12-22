@@ -253,9 +253,7 @@ python scripts/add_target.py <代號> "<中文全名>" <掛牌日 YYYY-MM-DD> \
 
 # 例：新增一檔沒分割過的標的
 python scripts/add_target.py 00670L "富邦台灣加權正2" 2019-04-01
-python -m src.main_p1 --ticker 00670L   # 補歷史資料
-python -m src.main_p2 --ticker 00670L   # 補回測 reports/
-python -m src.main_p3 --ticker 00670L   # 產出第一份 JSON
+python -m src.daily_update --ticker 00670L   # 抓資料並產出 JSON
 ```
 
 之後每日排程會自動處理這個新標的。
@@ -267,10 +265,10 @@ python -m src.main_p3 --ticker 00670L   # 產出第一份 JSON
 ```bash
 pip install -r requirements.txt
 
-python -m src.main_p1 --ticker 00631L   # 抓歷史資料、分割還原、產出 CSV
-python -m src.main_p2 --ticker 00631L   # 分割前／後兩段回測（產出 reports/00631L/）
-python -m src.main_p3 --ticker 00631L   # 單一標的每日訊號更新（產出 docs/00631L/*.json）
-python -m src.daily_update               # 所有標的一次跑完（排程使用的入口）
+python -m src.daily_update                   # 所有標的（排程使用的入口）
+python -m src.daily_update --ticker 00631L   # 單一標的
+python -m unittest                           # 交易規則測試
+python -m scripts.validate_main              # 策略 Main 參數的樣本外驗證
 
 gh workflow run daily-signal.yml --ref main          # 手動觸發排程
 gh run list --workflow=daily-signal.yml --limit=3
@@ -278,50 +276,39 @@ gh run list --workflow=daily-signal.yml --limit=3
 
 ### 調整參數
 
-| 想改的東西 | 檔案 | 常數 |
+| 想改的東西 | 檔案 | 名稱 |
 | --- | --- | --- |
-| 週線／月線／季線期別 | `src/strategy.py` | `MA_SHORT` / `MA_LONG` / `MA_QUARTER` |
-| 每月入金金額 | `src/strategy.py` | `MONTHLY_DEPOSIT` |
-| 策略 I 出場獲利門檻 | `src/strategy.py` | `PROFIT_EXIT_THRESHOLD` |
-| 實盤模擬起始日 | `src/strategy.py` | `LIVE_START_DATE` |
-| 策略 Main 移動停利啟動點／回落幅度 | `src/strategy_main.py` | `TRAIL_ACTIVATE` / `TRAIL_DROP` |
-| 策略 Main 第一批投入比例 | `src/strategy_main.py` | `ENTRY_FRACTION` |
-| 標的清單、掛牌日、分割日期與比例 | `targets.json` | — |
-| 大盤基準 | `targets.json` | `benchmark`（目前為 `0050`） |
+| 均線期別、每月入金、實盤起始日、各比較的起始年 | `src/config.py` | `MA_*`、`MONTHLY_DEPOSIT`、`LIVE_START_DATE`… |
+| 策略 I 出場獲利門檻 | `src/strategies/moving_average.py` | `StrategyI.profit_exit` |
+| 策略 Main 移動停利啟動點／回落幅度 | `src/strategies/main.py` | `MainStrategy(trail_activate, trail_drop)` |
+| 單日跌幅策略的門檻、新增一組策略 | `src/strategies/__init__.py` | `comparison_strategies()` |
+| 標的清單、掛牌日、分割、大盤基準 | `targets.json` | `targets`、`benchmark` |
 | 排程時間 | `.github/workflows/daily-signal.yml` | `schedule.cron`（UTC） |
 
 ## 專案結構
 
 ```
-targets.json                  唯一設定來源：每個標的一筆（代號、名稱、掛牌日、分割日與比例）
+targets.json            唯一設定來源：標的代號、名稱、掛牌日、分割日與比例
 src/
-  targets.py                  讀取設定、算出各標的的資料路徑
-  fetch_data.py               FinMind 抓歷史收盤價
-  split_adjust.py             股票分割還原
-  costs.py                    台股交易成本（手續費、證交稅、補充保費），所有回測共用
-  strategy.py                 策略 I：均線、狀態機、參數常數
-  strategy_b.py / strategy_iii.py   策略 III（單日跌幅）
-  strategy_i_plus.py              策略 I+：策略 I＋滿倉後新資金照樣加碼
-  strategy_main.py             策略 Main：均線＋月底投入＋移動停利，隔日成交回測與明日委託
-  calendar_tw.py              台股交易日曆（FinMind），判斷下一個交易日是否為月底
-  strategies_5.py             五策略年度對照
-  backtest.py                 資本池模型、月度入金、交易與回合紀錄
-  state.py                    產生當日狀態與下一步提示
-  annual_report.py            年度統計
-  comparison_report.py        策略年度對照
-  dca_report.py               持續投入・大盤比較（含 0050 配息再投入與分割處理）
-  plot_backtest.py            回測作圖
-  main_p1.py / main_p2.py / main_p3.py   抓資料／回測／每日更新
-  daily_update.py             每日排程入口：迴圈處理所有標的
-scripts/add_target.py         新增標的：寫入設定並從模板建立前端頁面
-scripts/validate_main.py       策略 Main 參數的樣本外驗證
-data/{id}/                    原始與分割還原後的收盤價 CSV
-reports/{id}/                 回測圖表與交易紀錄
-notebooks/{id}/               探索用 notebook（單日跌幅統計、策略比較）
-docs/                         GitHub Pages：共用前端資源、_shared/ 頁面模板、{id}/ 各標的頁面與 JSON
-assets/screenshots/           README 使用的截圖
-.github/workflows/            每日排程
+  daily_update.py       入口（排程與手動執行）
+  pipeline.py           DailyUpdate：抓資料 → 產出所有報表；單一標的失敗不影響其他
+  config.py             路徑與投資參數
+  targets.py / site.py  讀取標的設定／由模板產生各標的頁面
+  market/               FinMind、交易日曆、分割還原與 CSV
+  trading/              Account（資本池、買賣、回合紀錄）與交易成本
+  strategies/           base.py 是共用回測引擎，各策略只實作「今天該做什麼」
+                        main.py、moving_average.py、daily_drop.py、dca.py
+  reports/              每個輸出的 JSON 一個類別（signal、annual、comparison、long_run）
+docs/                   GitHub Pages：common.js 共用、每頁一支 JS、_shared/ 頁面模板、{id}/ 資料
+scripts/                add_target.py（新增標的）、validate_main.py（參數驗證）
+tests/                  unittest
+data/{id}/              原始與分割還原後的收盤價
+reports/{id}/           早期的回測圖表與交易紀錄（不再更新）
+notebooks/{id}/         探索用 notebook
 ```
+
+新增一個策略：在 `strategies/` 繼承 `Strategy`、實作 `decide()`，再放進 `comparison_strategies()`，
+對照頁就會自動多一欄（顏色在 `docs/comparison.js` 設定）。
 
 ## 已知限制
 
@@ -332,7 +319,7 @@ assets/screenshots/           README 使用的截圖
 - **月底投入依賴交易日曆：** 每日排程會從 FinMind 抓台股交易日曆並快取在 `data/_shared/trading_calendar.csv`；
   抓取失敗又沒有快取時，才退回以週一至週五推估（此時遇到臨時休市可能判斷錯一天）。
 - **策略 Main 在下跌年回撤較大：** 資金不閒置的設計讓空頭年虧損比策略 I、III 大（例如 2022 年），這是刻意的取捨，不是 bug。
-- **模板不會回頭同步：** 修改 `docs/_shared/*.html` 後要手動同步到既有的 `docs/{id}/*.html`；`add_target.py` 只在新增標的時複製一次。
+- **頁面由模板產生：** `docs/{id}/*.html` 每次更新都會從 `docs/_shared/` 覆寫，請改模板。
 - 頁面顯示的分割前價位為原始未還原價格；策略內部一律使用還原後價格計算。
 
 ## 免責聲明

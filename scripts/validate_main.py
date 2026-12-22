@@ -14,8 +14,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, ".")
-from src.costs import buy_shares  # noqa: E402
-from src.strategy_main import run_backtest_main  # noqa: E402
+from src.strategies import MainStrategy, MonthlyDca  # noqa: E402
 from src.targets import load_targets  # noqa: E402
 
 ACTS = (0.05, 0.075, 0.10)
@@ -24,20 +23,13 @@ SPLITS = [("2021-01-01", "訓練 ~2020 → 測試 2021~今"), ("2024-01-01", "�
 
 
 def dca_return(df: pd.DataFrame, start: str, end: str | None = None) -> float:
-    d = df[df["date"] >= pd.Timestamp(start)]
-    if end:
-        d = d[d["date"] <= pd.Timestamp(end)]
-    ym = d["date"].dt.year * 100 + d["date"].dt.month
-    first = d[ym != ym.shift()]
-    shares = sum(buy_shares(20000, c) for c in first["close"])
-    return shares * d["close"].iloc[-1] / (20000 * len(first)) - 1
+    d = df[df["date"] <= pd.Timestamp(end)] if end else df
+    return MonthlyDca().run(d, start_date=start).return_pct / 100
 
 
 def main_return(df: pd.DataFrame, start, end, act, drop) -> float:
     d = df[df["date"] <= pd.Timestamp(end)] if end else df
-    r = run_backtest_main(d, start_date=start, trail_activate=act, trail_drop=drop, with_fees=True)
-    eq = r.final_capital_pool + r.final_shares * d["close"].iloc[-1]
-    return eq / sum(x.amount for x in r.deposits) - 1
+    return MainStrategy(trail_activate=act, trail_drop=drop).run(d, start_date=start).return_pct / 100
 
 
 def main() -> None:

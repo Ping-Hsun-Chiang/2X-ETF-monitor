@@ -1,22 +1,32 @@
 {
-  "start_date": "2021-01-01",
+  "stock_id": "00631L",
   "as_of_date": "2026-12-22",
+  "start_date": "2021-01-01",
   "monthly_deposit": 20000.0,
   "scenarios": [
     {
       "key": "A",
       "group": "benchmark",
       "name": "每月全額投入 0050（含配息再投入）",
-      "target": "0050",
-      "target_name": "元大台灣50 (追蹤大盤)",
-      "kind": "buy_and_hold_with_dividends",
       "description": [
         "每月第 1 個交易日、把 20,000 全部投入 0050",
-        "**配息**於除息日累積為 pending_cash",
-        "**下個月月初**跟著月度 20,000 一起投入",
-        "**分割日**：實際持有股數自動 × ratio（例如 2025-06-18 1:4 分割 → shares × 4）",
-        "已扣買進手續費 0.1425%（最低 20 元）；配息單筆達 2 萬元扣 2.11% 健保補充保費"
+        "**配息**於除息日先保留為現金，下個月月初跟著 20,000 一起投入",
+        "**分割日**：持有股數自動乘上分割比例",
+        "已扣買進手續費；配息單筆達 2 萬元扣 2.11% 健保補充保費"
       ],
+      "sells": false,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 90.45,
+      "end_capital_pool": 0.0,
+      "end_shares": 39034.5026,
+      "end_avg_cost": 36.8904,
+      "end_market_value": 3530670.76,
+      "end_total_assets": 3530670.76,
+      "return_pct": 145.19,
+      "num_buys": 72,
+      "num_sells": 0,
+      "num_completed_rounds": 0,
       "daily": [
         {
           "date": "2021-01-04",
@@ -5795,740 +5805,78 @@
           "total_assets": 3530670.76
         }
       ],
-      "trades": [
-        {
-          "date": "2021-01-04",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 124.35,
-          "shares_bought": 160.6075,
-          "total_shares_after": 160.6075
-        },
-        {
-          "date": "2021-02-01",
-          "invested": 20489.85,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 489.85,
-          "price": 130.75,
-          "shares_bought": 156.4872,
-          "total_shares_after": 317.0946
-        },
-        {
-          "date": "2021-03-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 133.45,
-          "shares_bought": 149.6556,
-          "total_shares_after": 466.7503
-        },
-        {
-          "date": "2021-04-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 135.75,
-          "shares_bought": 147.12,
-          "total_shares_after": 613.8703
-        },
-        {
-          "date": "2021-05-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 138.25,
-          "shares_bought": 144.4596,
-          "total_shares_after": 758.3299
-        },
-        {
-          "date": "2021-06-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 137.7,
-          "shares_bought": 145.0366,
-          "total_shares_after": 903.3665
-        },
-        {
-          "date": "2021-07-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 138.3,
-          "shares_bought": 144.4074,
-          "total_shares_after": 1047.7738
-        },
-        {
-          "date": "2021-08-02",
-          "invested": 20366.72,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 366.72,
-          "price": 137.9,
-          "shares_bought": 147.4818,
-          "total_shares_after": 1195.2556
-        },
-        {
-          "date": "2021-09-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 141.0,
-          "shares_bought": 141.6421,
-          "total_shares_after": 1336.8978
-        },
-        {
-          "date": "2021-10-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 133.95,
-          "shares_bought": 149.097,
-          "total_shares_after": 1485.9948
-        },
-        {
-          "date": "2021-11-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 136.5,
-          "shares_bought": 146.3117,
-          "total_shares_after": 1632.3064
-        },
-        {
-          "date": "2021-12-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 140.3,
-          "shares_bought": 142.3488,
-          "total_shares_after": 1774.6552
-        },
-        {
-          "date": "2022-01-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 146.4,
-          "shares_bought": 136.4176,
-          "total_shares_after": 1911.0729
-        },
-        {
-          "date": "2022-02-07",
-          "invested": 26115.43,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 6115.43,
-          "price": 142.3,
-          "shares_bought": 183.2626,
-          "total_shares_after": 2094.3355
-        },
-        {
-          "date": "2022-03-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 140.45,
-          "shares_bought": 142.1968,
-          "total_shares_after": 2236.5323
-        },
-        {
-          "date": "2022-04-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 136.95,
-          "shares_bought": 145.8309,
-          "total_shares_after": 2382.3632
-        },
-        {
-          "date": "2022-05-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 127.8,
-          "shares_bought": 156.2718,
-          "total_shares_after": 2538.635
-        },
-        {
-          "date": "2022-06-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 129.15,
-          "shares_bought": 154.6383,
-          "total_shares_after": 2693.2733
-        },
-        {
-          "date": "2022-07-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 111.55,
-          "shares_bought": 179.0367,
-          "total_shares_after": 2872.31
-        },
-        {
-          "date": "2022-08-01",
-          "invested": 25170.16,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 5170.16,
-          "price": 117.65,
-          "shares_bought": 213.6366,
-          "total_shares_after": 3085.9466
-        },
-        {
-          "date": "2022-09-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 115.15,
-          "shares_bought": 173.4393,
-          "total_shares_after": 3259.3859
-        },
-        {
-          "date": "2022-10-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 102.2,
-          "shares_bought": 195.4162,
-          "total_shares_after": 3454.8022
-        },
-        {
-          "date": "2022-11-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 99.6,
-          "shares_bought": 200.5175,
-          "total_shares_after": 3655.3196
-        },
-        {
-          "date": "2022-12-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 118.35,
-          "shares_bought": 168.7498,
-          "total_shares_after": 3824.0695
-        },
-        {
-          "date": "2023-01-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 110.75,
-          "shares_bought": 180.3299,
-          "total_shares_after": 4004.3994
-        },
-        {
-          "date": "2023-02-01",
-          "invested": 30411.44,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 10411.44,
-          "price": 119.0,
-          "shares_bought": 255.1947,
-          "total_shares_after": 4259.5941
-        },
-        {
-          "date": "2023-03-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 119.35,
-          "shares_bought": 167.3359,
-          "total_shares_after": 4426.93
-        },
-        {
-          "date": "2023-04-06",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 121.0,
-          "shares_bought": 165.0541,
-          "total_shares_after": 4591.984
-        },
-        {
-          "date": "2023-05-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 117.7,
-          "shares_bought": 169.6817,
-          "total_shares_after": 4761.6657
-        },
-        {
-          "date": "2023-06-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 125.15,
-          "shares_bought": 159.5808,
-          "total_shares_after": 4921.2466
-        },
-        {
-          "date": "2023-07-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 130.7,
-          "shares_bought": 152.8044,
-          "total_shares_after": 5074.051
-        },
-        {
-          "date": "2023-08-01",
-          "invested": 29640.7,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 9640.7,
-          "price": 129.45,
-          "shares_bought": 228.6483,
-          "total_shares_after": 5302.6993
-        },
-        {
-          "date": "2023-09-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 125.9,
-          "shares_bought": 158.6302,
-          "total_shares_after": 5461.3295
-        },
-        {
-          "date": "2023-10-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 124.25,
-          "shares_bought": 160.7367,
-          "total_shares_after": 5622.0662
-        },
-        {
-          "date": "2023-11-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 121.75,
-          "shares_bought": 164.0373,
-          "total_shares_after": 5786.1035
-        },
-        {
-          "date": "2023-12-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 131.8,
-          "shares_bought": 151.5291,
-          "total_shares_after": 5937.6327
-        },
-        {
-          "date": "2024-01-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 134.9,
-          "shares_bought": 148.047,
-          "total_shares_after": 6085.6797
-        },
-        {
-          "date": "2024-02-01",
-          "invested": 38257.04,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 18257.04,
-          "price": 134.35,
-          "shares_bought": 284.3513,
-          "total_shares_after": 6370.031
-        },
-        {
-          "date": "2024-03-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 142.8,
-          "shares_bought": 139.8567,
-          "total_shares_after": 6509.8877
-        },
-        {
-          "date": "2024-04-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 157.4,
-          "shares_bought": 126.884,
-          "total_shares_after": 6636.7717
-        },
-        {
-          "date": "2024-05-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 156.15,
-          "shares_bought": 127.8997,
-          "total_shares_after": 6764.6714
-        },
-        {
-          "date": "2024-06-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 169.55,
-          "shares_bought": 117.7915,
-          "total_shares_after": 6882.4629
-        },
-        {
-          "date": "2024-07-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 186.6,
-          "shares_bought": 107.0286,
-          "total_shares_after": 6989.4915
-        },
-        {
-          "date": "2024-08-01",
-          "invested": 26989.49,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 6989.49,
-          "price": 184.0,
-          "shares_bought": 146.4733,
-          "total_shares_after": 7135.9648
-        },
-        {
-          "date": "2024-09-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 180.85,
-          "shares_bought": 110.4315,
-          "total_shares_after": 7246.3963
-        },
-        {
-          "date": "2024-10-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 183.6,
-          "shares_bought": 108.7775,
-          "total_shares_after": 7355.1738
-        },
-        {
-          "date": "2024-11-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 190.5,
-          "shares_bought": 104.8375,
-          "total_shares_after": 7460.0112
-        },
-        {
-          "date": "2024-12-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 191.7,
-          "shares_bought": 104.1812,
-          "total_shares_after": 7564.1925
-        },
-        {
-          "date": "2025-01-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 194.05,
-          "shares_bought": 102.9196,
-          "total_shares_after": 7667.112
-        },
-        {
-          "date": "2025-02-03",
-          "invested": 40264.41,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 20264.41,
-          "price": 192.7,
-          "shares_bought": 208.6513,
-          "total_shares_after": 7875.7634
-        },
-        {
-          "date": "2025-03-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 188.05,
-          "shares_bought": 106.2034,
-          "total_shares_after": 7981.9667
-        },
-        {
-          "date": "2025-04-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 176.3,
-          "shares_bought": 113.2816,
-          "total_shares_after": 8095.2483
-        },
-        {
-          "date": "2025-05-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 173.5,
-          "shares_bought": 115.1097,
-          "total_shares_after": 8210.358
-        },
-        {
-          "date": "2025-06-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 175.9,
-          "shares_bought": 113.5392,
-          "total_shares_after": 8323.8972
-        },
-        {
-          "date": "2025-07-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 48.64,
-          "shares_bought": 410.5991,
-          "total_shares_after": 33706.1879
-        },
-        {
-          "date": "2025-08-01",
-          "invested": 32134.23,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 12134.23,
-          "price": 51.1,
-          "shares_bought": 627.955,
-          "total_shares_after": 34334.1429
-        },
-        {
-          "date": "2025-09-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 52.0,
-          "shares_bought": 384.0681,
-          "total_shares_after": 34718.211
-        },
-        {
-          "date": "2025-10-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 58.1,
-          "shares_bought": 343.7442,
-          "total_shares_after": 35061.9553
-        },
-        {
-          "date": "2025-11-03",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 64.15,
-          "shares_bought": 311.3257,
-          "total_shares_after": 35373.2809
-        },
-        {
-          "date": "2025-12-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 61.5,
-          "shares_bought": 324.7405,
-          "total_shares_after": 35698.0214
-        },
-        {
-          "date": "2026-01-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 66.95,
-          "shares_bought": 298.3053,
-          "total_shares_after": 35996.3267
-        },
-        {
-          "date": "2026-02-02",
-          "invested": 55236.8,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 35236.8,
-          "price": 71.5,
-          "shares_bought": 771.4434,
-          "total_shares_after": 36767.7701
-        },
-        {
-          "date": "2026-03-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 80.35,
-          "shares_bought": 248.5568,
-          "total_shares_after": 37016.3269
-        },
-        {
-          "date": "2026-04-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 75.45,
-          "shares_bought": 264.699,
-          "total_shares_after": 37281.026
-        },
-        {
-          "date": "2026-05-04",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 94.6,
-          "shares_bought": 211.1157,
-          "total_shares_after": 37492.1416
-        },
-        {
-          "date": "2026-06-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 105.5,
-          "shares_bought": 189.3037,
-          "total_shares_after": 37681.4453
-        },
-        {
-          "date": "2026-07-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 109.35,
-          "shares_bought": 182.6387,
-          "total_shares_after": 37864.084
-        },
-        {
-          "date": "2026-08-03",
-          "invested": 42239.09,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 22239.09,
-          "price": 102.0,
-          "shares_bought": 413.5195,
-          "total_shares_after": 38277.6035
-        },
-        {
-          "date": "2026-09-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 108.45,
-          "shares_bought": 184.1544,
-          "total_shares_after": 38461.7578
-        },
-        {
-          "date": "2026-10-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 112.9,
-          "shares_bought": 176.8958,
-          "total_shares_after": 38638.6537
-        },
-        {
-          "date": "2026-11-02",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 104.1,
-          "shares_bought": 191.8496,
-          "total_shares_after": 38830.5032
-        },
-        {
-          "date": "2026-12-01",
-          "invested": 20000.0,
-          "of_which_deposit": 20000.0,
-          "of_which_dividend": 0.0,
-          "price": 97.9,
-          "shares_bought": 203.9994,
-          "total_shares_after": 39034.5026
-        }
-      ],
       "dividends_log": [
         {
           "date": "2021-01-22",
           "cash_per_share": 3.05,
           "shares_at_ex_date": 160.6075,
-          "dividend_received": 489.85,
-          "pending_cash_after": 489.85
+          "dividend_received": 489.85
         },
         {
           "date": "2021-07-21",
           "cash_per_share": 0.35,
           "shares_at_ex_date": 1047.7738,
-          "dividend_received": 366.72,
-          "pending_cash_after": 366.72
+          "dividend_received": 366.72
         },
         {
           "date": "2022-01-21",
           "cash_per_share": 3.2,
           "shares_at_ex_date": 1911.0729,
-          "dividend_received": 6115.43,
-          "pending_cash_after": 6115.43
+          "dividend_received": 6115.43
         },
         {
           "date": "2022-07-18",
           "cash_per_share": 1.8,
           "shares_at_ex_date": 2872.31,
-          "dividend_received": 5170.16,
-          "pending_cash_after": 5170.16
+          "dividend_received": 5170.16
         },
         {
           "date": "2023-01-30",
           "cash_per_share": 2.6,
           "shares_at_ex_date": 4004.3994,
-          "dividend_received": 10411.44,
-          "pending_cash_after": 10411.44
+          "dividend_received": 10411.44
         },
         {
           "date": "2023-07-18",
           "cash_per_share": 1.9,
           "shares_at_ex_date": 5074.051,
-          "dividend_received": 9640.7,
-          "pending_cash_after": 9640.7
+          "dividend_received": 9640.7
         },
         {
           "date": "2024-01-17",
           "cash_per_share": 3.0,
           "shares_at_ex_date": 6085.6797,
-          "dividend_received": 18257.04,
-          "pending_cash_after": 18257.04
+          "dividend_received": 18257.04
         },
         {
           "date": "2024-07-16",
           "cash_per_share": 1.0,
           "shares_at_ex_date": 6989.4915,
-          "dividend_received": 6989.49,
-          "pending_cash_after": 6989.49
+          "dividend_received": 6989.49
         },
         {
           "date": "2025-01-17",
           "cash_per_share": 2.7,
           "shares_at_ex_date": 7667.112,
-          "dividend_received": 20264.41,
-          "pending_cash_after": 20264.41
+          "dividend_received": 20264.41
         },
         {
           "date": "2025-07-21",
           "cash_per_share": 0.36,
           "shares_at_ex_date": 33706.1879,
-          "dividend_received": 12134.23,
-          "pending_cash_after": 12134.23
+          "dividend_received": 12134.23
         },
         {
           "date": "2026-01-22",
           "cash_per_share": 1.0,
           "shares_at_ex_date": 35996.3267,
-          "dividend_received": 35236.8,
-          "pending_cash_after": 35236.8
+          "dividend_received": 35236.8
         },
         {
           "date": "2026-07-21",
           "cash_per_share": 0.6,
           "shares_at_ex_date": 37864.084,
-          "dividend_received": 22239.09,
-          "pending_cash_after": 22239.09
+          "dividend_received": 22239.09
         }
       ],
       "splits_log": [
@@ -6536,36 +5884,33 @@
           "date": "2025-06-18",
           "ratio": "1:4",
           "shares_before": 8323.8972,
-          "shares_after": 33295.5888,
-          "close_after_split": 47.57
+          "shares_after": 33295.5888
         }
       ],
-      "total_deposits": 1440000.0,
-      "total_dividends_received": 147315.36,
-      "end_close": 90.45,
-      "end_shares": 39034.5026,
-      "end_market_value": 3530670.76,
-      "end_pending_cash": 0.0,
-      "end_total_assets": 3530670.76,
-      "avg_cost_per_share": 36.8904,
-      "return_pct": 145.19,
-      "months_invested": 72,
-      "num_dividend_events": 12,
-      "num_split_events": 1
+      "total_dividends_received": 147315.36
     },
     {
       "key": "B",
       "group": "benchmark",
       "name": "每月全額投入 00631L",
-      "target": "00631L",
-      "target_name": "元大台灣50正2 (2× 槓桿)",
-      "kind": "buy_and_hold",
       "description": [
         "每月第 1 個交易日、把 20,000 全部投入 00631L",
         "不停損、不停利、單純累積持股（分割還原後）",
-        "反映「無腦定期定額槓桿 ETF」的表現",
         "已扣買進手續費 0.1425%（最低 20 元）"
       ],
+      "sells": false,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 24.16,
+      "end_capital_pool": 0.0,
+      "end_shares": 192960.9664,
+      "end_avg_cost": 7.4626,
+      "end_market_value": 4661936.95,
+      "end_total_assets": 4661936.95,
+      "return_pct": 223.75,
+      "num_buys": 72,
+      "num_sells": 0,
+      "num_completed_rounds": 0,
       "daily": [
         {
           "date": "2021-01-04",
@@ -12347,534 +11692,30 @@
           "date": "2026-12-22",
           "total_assets": 4661936.95
         }
-      ],
-      "trades": [
-        {
-          "date": "2021-01-04",
-          "invested": 20000.0,
-          "price": 4.2205,
-          "shares_bought": 4732.0828,
-          "total_shares_after": 4732.0828
-        },
-        {
-          "date": "2021-02-01",
-          "invested": 20000.0,
-          "price": 4.5659,
-          "shares_bought": 4374.0557,
-          "total_shares_after": 9106.1385
-        },
-        {
-          "date": "2021-03-02",
-          "invested": 20000.0,
-          "price": 4.875,
-          "shares_bought": 4096.7263,
-          "total_shares_after": 13202.8648
-        },
-        {
-          "date": "2021-04-01",
-          "invested": 20000.0,
-          "price": 5.2727,
-          "shares_bought": 3787.706,
-          "total_shares_after": 16990.5708
-        },
-        {
-          "date": "2021-05-03",
-          "invested": 20000.0,
-          "price": 5.7045,
-          "shares_bought": 3500.9872,
-          "total_shares_after": 20491.5579
-        },
-        {
-          "date": "2021-06-01",
-          "invested": 20000.0,
-          "price": 5.6205,
-          "shares_bought": 3553.3675,
-          "total_shares_after": 24044.9254
-        },
-        {
-          "date": "2021-07-01",
-          "invested": 20000.0,
-          "price": 5.9841,
-          "shares_bought": 3337.4394,
-          "total_shares_after": 27382.3648
-        },
-        {
-          "date": "2021-08-02",
-          "invested": 20000.0,
-          "price": 5.9841,
-          "shares_bought": 3337.4394,
-          "total_shares_after": 30719.8042
-        },
-        {
-          "date": "2021-09-01",
-          "invested": 20000.0,
-          "price": 6.0773,
-          "shares_bought": 3286.267,
-          "total_shares_after": 34006.0711
-        },
-        {
-          "date": "2021-10-01",
-          "invested": 20000.0,
-          "price": 5.4364,
-          "shares_bought": 3673.6948,
-          "total_shares_after": 37679.7659
-        },
-        {
-          "date": "2021-11-01",
-          "invested": 20000.0,
-          "price": 5.8136,
-          "shares_bought": 3435.2924,
-          "total_shares_after": 41115.0582
-        },
-        {
-          "date": "2021-12-01",
-          "invested": 20000.0,
-          "price": 6.1545,
-          "shares_bought": 3245.0066,
-          "total_shares_after": 44360.0648
-        },
-        {
-          "date": "2022-01-03",
-          "invested": 20000.0,
-          "price": 6.6614,
-          "shares_bought": 2998.1159,
-          "total_shares_after": 47358.1808
-        },
-        {
-          "date": "2022-02-07",
-          "invested": 20000.0,
-          "price": 6.4318,
-          "shares_bought": 3105.1158,
-          "total_shares_after": 50463.2966
-        },
-        {
-          "date": "2022-03-01",
-          "invested": 20000.0,
-          "price": 6.425,
-          "shares_bought": 3108.411,
-          "total_shares_after": 53571.7076
-        },
-        {
-          "date": "2022-04-01",
-          "invested": 20000.0,
-          "price": 6.15,
-          "shares_bought": 3247.405,
-          "total_shares_after": 56819.1126
-        },
-        {
-          "date": "2022-05-03",
-          "invested": 20000.0,
-          "price": 5.4136,
-          "shares_bought": 3689.1175,
-          "total_shares_after": 60508.2301
-        },
-        {
-          "date": "2022-06-01",
-          "invested": 20000.0,
-          "price": 5.5091,
-          "shares_bought": 3625.1971,
-          "total_shares_after": 64133.4272
-        },
-        {
-          "date": "2022-07-01",
-          "invested": 20000.0,
-          "price": 4.1977,
-          "shares_bought": 4757.7032,
-          "total_shares_after": 68891.1304
-        },
-        {
-          "date": "2022-08-01",
-          "invested": 20000.0,
-          "price": 4.725,
-          "shares_bought": 4226.7811,
-          "total_shares_after": 73117.9115
-        },
-        {
-          "date": "2022-09-01",
-          "invested": 20000.0,
-          "price": 4.5909,
-          "shares_bought": 4350.2366,
-          "total_shares_after": 77468.148
-        },
-        {
-          "date": "2022-10-03",
-          "invested": 20000.0,
-          "price": 3.7045,
-          "shares_bought": 5391.0907,
-          "total_shares_after": 82859.2387
-        },
-        {
-          "date": "2022-11-01",
-          "invested": 20000.0,
-          "price": 3.5545,
-          "shares_bought": 5618.592,
-          "total_shares_after": 88477.8307
-        },
-        {
-          "date": "2022-12-01",
-          "invested": 20000.0,
-          "price": 4.7432,
-          "shares_bought": 4210.5787,
-          "total_shares_after": 92688.4094
-        },
-        {
-          "date": "2023-01-03",
-          "invested": 20000.0,
-          "price": 4.275,
-          "shares_bought": 4671.7054,
-          "total_shares_after": 97360.1148
-        },
-        {
-          "date": "2023-02-01",
-          "invested": 20000.0,
-          "price": 5.025,
-          "shares_bought": 3974.4359,
-          "total_shares_after": 101334.5508
-        },
-        {
-          "date": "2023-03-01",
-          "invested": 20000.0,
-          "price": 5.1136,
-          "shares_bought": 3905.5457,
-          "total_shares_after": 105240.0965
-        },
-        {
-          "date": "2023-04-06",
-          "invested": 20000.0,
-          "price": 5.2727,
-          "shares_bought": 3787.706,
-          "total_shares_after": 109027.8024
-        },
-        {
-          "date": "2023-05-02",
-          "invested": 20000.0,
-          "price": 5.1705,
-          "shares_bought": 3862.6276,
-          "total_shares_after": 112890.4301
-        },
-        {
-          "date": "2023-06-01",
-          "invested": 20000.0,
-          "price": 5.7932,
-          "shares_bought": 3447.4217,
-          "total_shares_after": 116337.8517
-        },
-        {
-          "date": "2023-07-03",
-          "invested": 20000.0,
-          "price": 6.3068,
-          "shares_bought": 3166.6587,
-          "total_shares_after": 119504.5104
-        },
-        {
-          "date": "2023-08-01",
-          "invested": 20000.0,
-          "price": 6.4318,
-          "shares_bought": 3105.1158,
-          "total_shares_after": 122609.6263
-        },
-        {
-          "date": "2023-09-01",
-          "invested": 20000.0,
-          "price": 6.0477,
-          "shares_bought": 3302.3216,
-          "total_shares_after": 125911.9479
-        },
-        {
-          "date": "2023-10-02",
-          "invested": 20000.0,
-          "price": 5.9568,
-          "shares_bought": 3352.7195,
-          "total_shares_after": 129264.6674
-        },
-        {
-          "date": "2023-11-01",
-          "invested": 20000.0,
-          "price": 5.5864,
-          "shares_bought": 3575.052,
-          "total_shares_after": 132839.7194
-        },
-        {
-          "date": "2023-12-01",
-          "invested": 20000.0,
-          "price": 6.5364,
-          "shares_bought": 3055.4513,
-          "total_shares_after": 135895.1707
-        },
-        {
-          "date": "2024-01-02",
-          "invested": 20000.0,
-          "price": 6.8159,
-          "shares_bought": 2930.136,
-          "total_shares_after": 138825.3067
-        },
-        {
-          "date": "2024-02-01",
-          "invested": 20000.0,
-          "price": 6.9386,
-          "shares_bought": 2878.3092,
-          "total_shares_after": 141703.6158
-        },
-        {
-          "date": "2024-03-01",
-          "invested": 20000.0,
-          "price": 7.7205,
-          "shares_bought": 2586.8348,
-          "total_shares_after": 144290.4506
-        },
-        {
-          "date": "2024-04-01",
-          "invested": 20000.0,
-          "price": 8.8432,
-          "shares_bought": 2258.4112,
-          "total_shares_after": 146548.8618
-        },
-        {
-          "date": "2024-05-02",
-          "invested": 20000.0,
-          "price": 8.7773,
-          "shares_bought": 2275.3697,
-          "total_shares_after": 148824.2315
-        },
-        {
-          "date": "2024-06-03",
-          "invested": 20000.0,
-          "price": 9.9795,
-          "shares_bought": 2001.2475,
-          "total_shares_after": 150825.479
-        },
-        {
-          "date": "2024-07-01",
-          "invested": 20000.0,
-          "price": 11.4,
-          "shares_bought": 1751.8895,
-          "total_shares_after": 152577.3686
-        },
-        {
-          "date": "2024-08-01",
-          "invested": 20000.0,
-          "price": 11.0,
-          "shares_bought": 1815.5946,
-          "total_shares_after": 154392.9632
-        },
-        {
-          "date": "2024-09-02",
-          "invested": 20000.0,
-          "price": 10.3636,
-          "shares_bought": 1927.0785,
-          "total_shares_after": 156320.0416
-        },
-        {
-          "date": "2024-10-01",
-          "invested": 20000.0,
-          "price": 10.4545,
-          "shares_bought": 1910.3213,
-          "total_shares_after": 158230.3629
-        },
-        {
-          "date": "2024-11-01",
-          "invested": 20000.0,
-          "price": 10.7568,
-          "shares_bought": 1856.6402,
-          "total_shares_after": 160087.0031
-        },
-        {
-          "date": "2024-12-02",
-          "invested": 20000.0,
-          "price": 10.7068,
-          "shares_bought": 1865.3105,
-          "total_shares_after": 161952.3136
-        },
-        {
-          "date": "2025-01-02",
-          "invested": 20000.0,
-          "price": 10.6568,
-          "shares_bought": 1874.0622,
-          "total_shares_after": 163826.3758
-        },
-        {
-          "date": "2025-02-03",
-          "invested": 20000.0,
-          "price": 10.4318,
-          "shares_bought": 1914.4832,
-          "total_shares_after": 165740.859
-        },
-        {
-          "date": "2025-03-03",
-          "invested": 20000.0,
-          "price": 10.4295,
-          "shares_bought": 1914.9004,
-          "total_shares_after": 167655.7594
-        },
-        {
-          "date": "2025-04-01",
-          "invested": 20000.0,
-          "price": 9.0477,
-          "shares_bought": 2207.3544,
-          "total_shares_after": 169863.1138
-        },
-        {
-          "date": "2025-05-02",
-          "invested": 20000.0,
-          "price": 8.175,
-          "shares_bought": 2443.0019,
-          "total_shares_after": 172306.1157
-        },
-        {
-          "date": "2025-06-02",
-          "invested": 20000.0,
-          "price": 8.35,
-          "shares_bought": 2391.8013,
-          "total_shares_after": 174697.9169
-        },
-        {
-          "date": "2025-07-01",
-          "invested": 20000.0,
-          "price": 9.8886,
-          "shares_bought": 2019.6456,
-          "total_shares_after": 176717.5625
-        },
-        {
-          "date": "2025-08-01",
-          "invested": 20000.0,
-          "price": 10.95,
-          "shares_bought": 1823.885,
-          "total_shares_after": 178541.4475
-        },
-        {
-          "date": "2025-09-01",
-          "invested": 20000.0,
-          "price": 11.4909,
-          "shares_bought": 1738.0296,
-          "total_shares_after": 180279.4771
-        },
-        {
-          "date": "2025-10-01",
-          "invested": 20000.0,
-          "price": 13.5545,
-          "shares_bought": 1473.4202,
-          "total_shares_after": 181752.8973
-        },
-        {
-          "date": "2025-11-03",
-          "invested": 20000.0,
-          "price": 15.9159,
-          "shares_bought": 1254.8162,
-          "total_shares_after": 183007.7135
-        },
-        {
-          "date": "2025-12-01",
-          "invested": 20000.0,
-          "price": 14.8841,
-          "shares_bought": 1341.8045,
-          "total_shares_after": 184349.518
-        },
-        {
-          "date": "2026-01-02",
-          "invested": 20000.0,
-          "price": 17.0568,
-          "shares_bought": 1170.8831,
-          "total_shares_after": 185520.4011
-        },
-        {
-          "date": "2026-02-02",
-          "invested": 20000.0,
-          "price": 19.4182,
-          "shares_bought": 1028.4969,
-          "total_shares_after": 186548.8981
-        },
-        {
-          "date": "2026-03-02",
-          "invested": 20000.0,
-          "price": 23.9205,
-          "shares_bought": 834.9148,
-          "total_shares_after": 187383.8128
-        },
-        {
-          "date": "2026-04-01",
-          "invested": 20000.0,
-          "price": 21.0,
-          "shares_bought": 951.0257,
-          "total_shares_after": 188334.8386
-        },
-        {
-          "date": "2026-05-04",
-          "invested": 20000.0,
-          "price": 31.0,
-          "shares_bought": 644.2432,
-          "total_shares_after": 188979.0818
-        },
-        {
-          "date": "2026-06-01",
-          "invested": 20000.0,
-          "price": 37.78,
-          "shares_bought": 528.6273,
-          "total_shares_after": 189507.7092
-        },
-        {
-          "date": "2026-07-01",
-          "invested": 20000.0,
-          "price": 39.48,
-          "shares_bought": 505.8648,
-          "total_shares_after": 190013.5739
-        },
-        {
-          "date": "2026-08-03",
-          "invested": 20000.0,
-          "price": 32.62,
-          "shares_bought": 612.2483,
-          "total_shares_after": 190625.8222
-        },
-        {
-          "date": "2026-09-01",
-          "invested": 20000.0,
-          "price": 37.26,
-          "shares_bought": 536.0048,
-          "total_shares_after": 191161.8271
-        },
-        {
-          "date": "2026-10-01",
-          "invested": 20000.0,
-          "price": 39.62,
-          "shares_bought": 504.0772,
-          "total_shares_after": 191665.9043
-        },
-        {
-          "date": "2026-11-02",
-          "invested": 20000.0,
-          "price": 33.83,
-          "shares_bought": 590.35,
-          "total_shares_after": 192256.2543
-        },
-        {
-          "date": "2026-12-01",
-          "invested": 20000.0,
-          "price": 28.34,
-          "shares_bought": 704.7121,
-          "total_shares_after": 192960.9664
-        }
-      ],
-      "total_deposits": 1440000.0,
-      "end_close": 24.16,
-      "end_shares": 192960.9664,
-      "end_market_value": 4661936.95,
-      "end_total_assets": 4661936.95,
-      "avg_cost_per_share": 7.4626,
-      "return_pct": 223.75,
-      "months_invested": 72
+      ]
     },
     {
       "key": "C",
       "group": "main",
-      "name": "策略 Main 持續操作",
-      "target": "00631L",
-      "target_name": "策略 Main 於 00631L 持續操作",
-      "kind": "strategy_main",
+      "name": "策略 Main",
       "description": [
-        "從 2021 起、按策略 Main (MA5/MA20 進場加碼、月底資金全投入、+7.5% 後移動停利回落 5% 出) 持續操作 00631L",
-        "每月月初入金 20,000 到資本池；有持股時資金不閒置",
+        "MA5 / MA20 進場加碼、月底資金全投入、+7.5% 後移動停利回落 5% 出場",
+        "有持股時資金不閒置",
         "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）"
       ],
+      "sells": true,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 24.16,
+      "end_capital_pool": 0.0,
+      "end_shares": 206047.8025,
+      "end_avg_cost": 37.1314,
+      "end_market_value": 4978114.91,
+      "end_total_assets": 4978114.91,
+      "return_pct": 245.7,
+      "num_buys": 87,
+      "num_sells": 20,
+      "num_completed_rounds": 20,
       "daily": [
         {
           "date": "2021-01-04",
@@ -18656,33 +17497,29 @@
           "date": "2026-12-22",
           "total_assets": 4978114.91
         }
-      ],
-      "total_deposits": 1440000.0,
-      "end_close": 24.16,
-      "end_shares": 206047.8025,
-      "end_avg_cost": 37.1314,
-      "end_capital_pool": 0.0,
-      "end_market_value": 4978114.91,
-      "end_total_assets": 4978114.91,
-      "return_pct": 245.7,
-      "months_invested": 72,
-      "num_buys": 87,
-      "num_sells": 20,
-      "num_completed_rounds": 20
+      ]
     },
     {
       "key": "D",
       "group": "other",
-      "name": "策略 I 持續操作",
-      "target": "00631L",
-      "target_name": "策略 I 於 00631L 持續操作",
-      "kind": "strategy_i",
+      "name": "策略 I",
       "description": [
-        "從 2021 起、按策略 I (MA5/MA20/MA60、+7.5% 出) 持續操作 00631L",
-        "每月月初入金 20,000 到資本池",
-        "不因年底而間斷、跨年連續累積複利",
+        "MA5 / MA20 進場加碼、+7.5% 全賣",
         "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）"
       ],
+      "sells": true,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 24.16,
+      "end_capital_pool": 40000.0,
+      "end_shares": 96350.7773,
+      "end_avg_cost": 38.9859,
+      "end_market_value": 2327834.78,
+      "end_total_assets": 2367834.78,
+      "return_pct": 64.43,
+      "num_buys": 37,
+      "num_sells": 21,
+      "num_completed_rounds": 21,
       "daily": [
         {
           "date": "2021-01-04",
@@ -24464,31 +23301,29 @@
           "date": "2026-12-22",
           "total_assets": 2367834.78
         }
-      ],
-      "total_deposits": 1440000.0,
-      "end_close": 24.16,
-      "end_shares": 96350.7773,
-      "end_avg_cost": 38.9859,
-      "end_capital_pool": 40000.0,
-      "end_market_value": 2327834.78,
-      "end_total_assets": 2367834.78,
-      "return_pct": 64.43,
-      "months_invested": 72,
-      "num_buys": 37,
-      "num_sells": 21,
-      "num_completed_rounds": 21
+      ]
     },
     {
       "key": "E",
       "group": "other",
-      "name": "策略 I+ 持續操作",
-      "target": "00631L",
-      "target_name": "策略 I+ 於 00631L 持續操作",
-      "kind": "strategy_i_plus",
+      "name": "策略 I+",
       "description": [
-        "進出場同策略 I，但滿倉後新入金在收盤 < MA20 時照樣加碼",
+        "同策略 I，但滿倉後新入金在收盤 < MA20 時照樣加碼",
         "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）"
       ],
+      "sells": true,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 24.16,
+      "end_capital_pool": 0.0,
+      "end_shares": 119710.2041,
+      "end_avg_cost": 38.8498,
+      "end_market_value": 2892198.53,
+      "end_total_assets": 2892198.53,
+      "return_pct": 100.85,
+      "num_buys": 90,
+      "num_sells": 24,
+      "num_completed_rounds": 24,
       "daily": [
         {
           "date": "2021-01-04",
@@ -30270,33 +29105,29 @@
           "date": "2026-12-22",
           "total_assets": 2892198.53
         }
-      ],
-      "total_deposits": 1440000.0,
-      "end_close": 24.16,
-      "end_shares": 119710.2041,
-      "end_avg_cost": 38.8498,
-      "end_capital_pool": 0.0,
-      "end_market_value": 2892198.53,
-      "end_total_assets": 2892198.53,
-      "return_pct": 100.85,
-      "months_invested": 72,
-      "num_buys": 90,
-      "num_sells": 24,
-      "num_completed_rounds": 24
+      ]
     },
     {
       "key": "F",
       "group": "other",
-      "name": "策略 III 持續操作",
-      "target": "00631L",
-      "target_name": "策略 III 於 00631L 持續操作",
-      "kind": "strategy_iii",
+      "name": "策略 III",
       "description": [
-        "從 2021 起、按策略 III (單日跌 1%/3%、+3% 出) 持續操作 00631L",
-        "每月月初入金 20,000 到資本池",
-        "不因年底而間斷、跨年連續累積複利",
+        "單日跌 1% / 3% 進場加碼、+3% 全賣",
         "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）"
       ],
+      "sells": true,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 24.16,
+      "end_capital_pool": 40000.0,
+      "end_shares": 75902.7572,
+      "end_avg_cost": 40.3848,
+      "end_market_value": 1833810.61,
+      "end_total_assets": 1873810.61,
+      "return_pct": 30.13,
+      "num_buys": 63,
+      "num_sells": 41,
+      "num_completed_rounds": 41,
       "daily": [
         {
           "date": "2021-01-04",
@@ -36078,31 +34909,29 @@
           "date": "2026-12-22",
           "total_assets": 1873810.61
         }
-      ],
-      "total_deposits": 1440000.0,
-      "end_close": 24.16,
-      "end_shares": 75902.7572,
-      "end_avg_cost": 40.3848,
-      "end_capital_pool": 40000.0,
-      "end_market_value": 1833810.61,
-      "end_total_assets": 1873810.61,
-      "return_pct": 30.13,
-      "months_invested": 72,
-      "num_buys": 63,
-      "num_sells": 41,
-      "num_completed_rounds": 41
+      ]
     },
     {
       "key": "G",
       "group": "other",
-      "name": "策略 III+ 持續操作",
-      "target": "00631L",
-      "target_name": "策略 III+ 於 00631L 持續操作",
-      "kind": "strategy_iii_plus",
+      "name": "策略 III+",
       "description": [
-        "進出場同策略 III，但滿倉後新入金在單日跌幅 > 3% 時照樣加碼",
+        "同策略 III，但滿倉後新入金在單日跌幅 > 3% 時照樣加碼",
         "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）"
       ],
+      "sells": true,
+      "total_deposits": 1440000.0,
+      "months_deposited": 72,
+      "end_close": 24.16,
+      "end_capital_pool": 0.0,
+      "end_shares": 87683.3629,
+      "end_avg_cost": 40.1704,
+      "end_market_value": 2118430.05,
+      "end_total_assets": 2118430.05,
+      "return_pct": 47.11,
+      "num_buys": 106,
+      "num_sells": 50,
+      "num_completed_rounds": 50,
       "daily": [
         {
           "date": "2021-01-04",
@@ -41884,30 +40713,8 @@
           "date": "2026-12-22",
           "total_assets": 2118430.05
         }
-      ],
-      "total_deposits": 1440000.0,
-      "end_close": 24.16,
-      "end_shares": 87683.3629,
-      "end_avg_cost": 40.1704,
-      "end_capital_pool": 0.0,
-      "end_market_value": 2118430.05,
-      "end_total_assets": 2118430.05,
-      "return_pct": 47.11,
-      "months_invested": 72,
-      "num_buys": 106,
-      "num_sells": 50,
-      "num_completed_rounds": 50
+      ]
     }
   ],
-  "split_events_0050": [
-    {
-      "date": "2025-06-18",
-      "close": 47.57,
-      "change_pct": -74.78,
-      "ratio": 4,
-      "ratio_float": 3.966
-    }
-  ],
-  "stock_id": "00631L",
-  "updated_at": "2026-12-22T17:06:24Z"
+  "updated_at": "2026-12-22T17:12:52Z"
 }

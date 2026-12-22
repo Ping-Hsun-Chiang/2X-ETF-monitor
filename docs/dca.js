@@ -62,10 +62,10 @@ class DcaPage extends Page {
         <th>${this.key(s)}</th>
         <td>${Format.price(s.end_close)}</td>
         <td>${(s.end_shares || 0).toFixed(2)}</td>
-        <td>${Format.price(s.avg_cost_per_share || s.end_avg_cost || null)}</td>
+        <td>${Format.price(s.end_avg_cost || null)}</td>
         <td>${Format.number(s.end_market_value)}</td>
-        <td>${Format.number(s.end_capital_pool)}</td>
-        <td class="activity-cell">${s.num_sells === undefined ? '每月買進一次，不賣出'
+        <td>${s.sells || s.end_capital_pool ? Format.number(s.end_capital_pool) : '-'}</td>
+        <td class="activity-cell">${!s.sells ? '每月買進一次，不賣出'
           : `<span class="buy-count">${s.num_buys}</span> 買 / <span class="sell-count">${s.num_sells}</span> 賣 · ${s.num_completed_rounds} 輪`}</td>
       </tr>`);
     this.html('dca-positions', this.table(['方案', '期末收盤', '期末持股', '成本均價', '持股市值', '資本池', '交易活動'], rows));

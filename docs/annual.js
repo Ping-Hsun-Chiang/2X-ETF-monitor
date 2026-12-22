@@ -59,7 +59,7 @@ class AnnualPage extends Page {
     return `${this.metrics(title, [
       ['本年入金', `${Format.number(s.total_deposits)}（${s.months_deposited} 個月）`],
       ['期末總資產', Format.number(s.end_total_assets)],
-      ['本年損益', Format.currency(s.year_gain), Format.tone(s.year_gain)],
+      ['本年損益', Format.currency(s.end_total_assets - s.total_deposits), Format.tone(s.end_total_assets - s.total_deposits)],
       ['期末資本池', Format.number(s.end_capital_pool)],
       ['期末持股市值', Format.number(s.end_market_value)],
       ['成本均價（還原）', s.end_avg_cost ? Format.price(s.end_avg_cost) : '-'],

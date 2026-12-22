@@ -1,6 +1,5 @@
 {
   "stock_id": "00685L",
-  "monthly_deposit": 20000.0,
   "as_of_date": "2026-12-22",
   "strategies": {
     "Main": [
@@ -9,159 +8,95 @@
         "label": "2017",
         "start_date": "2017-03-30",
         "end_date": "2017-12-29",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 10,
         "total_deposits": 200000.0,
+        "months_deposited": 10,
         "end_close": 0.5171,
         "end_capital_pool": 0.0,
         "end_shares": 405960.4836,
         "end_avg_cost": 0.4984,
         "end_market_value": 209915.4,
         "end_total_assets": 209915.4,
-        "realized_pnl": 2311.99,
-        "unrealized_pnl": 7603.41,
-        "year_gain": 9915.4,
         "return_pct": 4.96,
+        "num_buys": 9,
+        "num_sells": 2,
+        "num_completed_rounds": 2,
         "trades": [
           {
             "date": "2017-06-29",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.47,
-            "invested_amount": 40000.0,
-            "capital_after": 40000.0,
-            "shares_after": 84985.279,
-            "avg_cost_after": 0.4707
+            "invested_amount": 40000.0
           },
           {
             "date": "2017-06-30",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.4667,
-            "invested_amount": 40000.0,
-            "capital_after": 0.0,
-            "shares_after": 170577.5956,
-            "avg_cost_after": 0.469
+            "invested_amount": 40000.0
           },
           {
             "date": "2017-07-31",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 0.4838,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 211862.434,
-            "avg_cost_after": 0.472
+            "price": 0.4837,
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-08-11",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 0.4812,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 253361.739,
-            "avg_cost_after": 0.4736
+            "price": 0.4813,
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-09-26",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 0.4825,
-            "invested_amount": -121950.59,
-            "capital_after": 141950.59,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -121950.59
           },
           {
             "date": "2017-09-27",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.4867,
-            "invested_amount": 70975.3,
-            "capital_after": 70975.3,
-            "shares_after": 145632.1215,
-            "avg_cost_after": 0.4874
+            "invested_amount": 70975.3
           },
           {
             "date": "2017-09-28",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.4858,
-            "invested_amount": 70975.3,
-            "capital_after": 0.0,
-            "shares_after": 291514.0408,
-            "avg_cost_after": 0.4869
+            "invested_amount": 70975.3
           },
           {
             "date": "2017-10-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.4996,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 331490.4356,
-            "avg_cost_after": 0.4886
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-12-07",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 0.4908,
-            "invested_amount": -162311.99,
-            "capital_after": 202311.99,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -162311.99
           },
           {
             "date": "2017-12-08",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.4921,
-            "invested_amount": 101156.0,
-            "capital_after": 101156.0,
-            "shares_after": 205274.2839,
-            "avg_cost_after": 0.4928
+            "invested_amount": 101156.0
           },
           {
             "date": "2017-12-11",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5033,
-            "invested_amount": 101156.0,
-            "capital_after": 0.0,
-            "shares_after": 405960.4836,
-            "avg_cost_after": 0.4984
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2017-06-29",
-            "exit_date": "2017-09-26",
-            "days_held": 89,
-            "initial_capital": 80000.0,
-            "total_invested": 120000.0,
-            "total_proceeds": 121950.59,
-            "entry_avg_price": 0.4736,
-            "exit_price": 0.4825,
-            "pnl": 1950.59,
-            "pnl_pct": 1.63,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2017-09-27",
-            "exit_date": "2017-12-07",
-            "days_held": 71,
-            "initial_capital": 141950.59,
-            "total_invested": 161950.59,
-            "total_proceeds": 162311.99,
-            "entry_avg_price": 0.4886,
-            "exit_price": 0.4908,
-            "pnl": 361.4,
-            "pnl_pct": 0.22,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 101156.0
           }
         ]
       },
@@ -170,253 +105,151 @@
         "label": "2018",
         "start_date": "2018-01-02",
         "end_date": "2018-12-28",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 0.455,
         "end_capital_pool": 0.0,
         "end_shares": 456708.1628,
         "end_avg_cost": 0.5461,
         "end_market_value": 207802.21,
         "end_total_assets": 207802.21,
-        "realized_pnl": 9387.25,
-        "unrealized_pnl": -41585.03,
-        "year_gain": -32197.79,
         "return_pct": -13.42,
+        "num_buys": 16,
+        "num_sells": 3,
+        "num_completed_rounds": 3,
         "trades": [
           {
             "date": "2018-01-11",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.5325,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 18741.784,
-            "avg_cost_after": 0.5336
+            "invested_amount": 10000.0
           },
           {
             "date": "2018-02-06",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
-            "price": 0.4938,
-            "invested_amount": -9224.5,
-            "capital_after": 39224.5,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "price": 0.4937,
+            "invested_amount": -9224.5
           },
           {
             "date": "2018-02-07",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.5054,
-            "invested_amount": 19612.25,
-            "capital_after": 19612.25,
-            "shares_after": 38748.9069,
-            "avg_cost_after": 0.5061
+            "invested_amount": 19612.25
           },
           {
             "date": "2018-02-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5046,
-            "invested_amount": 19612.25,
-            "capital_after": 0.0,
-            "shares_after": 77561.8087,
-            "avg_cost_after": 0.5057
+            "invested_amount": 19612.25
           },
           {
             "date": "2018-03-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5225,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 115784.8528,
-            "avg_cost_after": 0.5115
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-03-26",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
-            "price": 0.5362,
-            "invested_amount": -61939.06,
-            "capital_after": 61939.06,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "price": 0.5363,
+            "invested_amount": -61939.06
           },
           {
             "date": "2018-03-27",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.5525,
-            "invested_amount": 30969.53,
-            "capital_after": 30969.53,
-            "shares_after": 55973.6854,
-            "avg_cost_after": 0.5533
+            "invested_amount": 30969.53
           },
           {
             "date": "2018-03-29",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.54,
-            "invested_amount": 30969.53,
-            "capital_after": 0.0,
-            "shares_after": 113243.0581,
-            "avg_cost_after": 0.547
+            "invested_amount": 30969.53
           },
           {
             "date": "2018-04-09",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5458,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 149832.14,
-            "avg_cost_after": 0.5469
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-05-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5083,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 189120.4165,
-            "avg_cost_after": 0.539
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-06-20",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5546,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 225132.2101,
-            "avg_cost_after": 0.5416
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-07-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5396,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 262145.1038,
-            "avg_cost_after": 0.5415
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-08-14",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
-            "price": 0.5712,
-            "invested_amount": -149387.25,
-            "capital_after": 169387.25,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "price": 0.5713,
+            "invested_amount": -149387.25
           },
           {
             "date": "2018-08-15",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
-            "price": 0.5612,
-            "invested_amount": 84693.62,
-            "capital_after": 84693.62,
-            "shares_after": 150687.049,
-            "avg_cost_after": 0.562
+            "price": 0.5613,
+            "invested_amount": 84693.62
           },
           {
             "date": "2018-08-16",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5604,
-            "invested_amount": 84693.62,
-            "capital_after": 0.0,
-            "shares_after": 301598.168,
-            "avg_cost_after": 0.5616
+            "invested_amount": 84693.62
           },
           {
             "date": "2018-09-10",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5658,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 336893.9687,
-            "avg_cost_after": 0.5622
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-10-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5767,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 371526.6979,
-            "avg_cost_after": 0.5636
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-11-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.4733,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 413720.0935,
-            "avg_cost_after": 0.5545
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-12-07",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.4646,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 456708.1628,
-            "avg_cost_after": 0.5461
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2018-01-11",
-            "exit_date": "2018-02-06",
-            "days_held": 26,
-            "initial_capital": 20000.0,
-            "total_invested": 10000.0,
-            "total_proceeds": 9224.5,
-            "entry_avg_price": 0.5336,
-            "exit_price": 0.4938,
-            "pnl": -775.5,
-            "pnl_pct": -7.75,
-            "position_taken": "HALF",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2018-02-07",
-            "exit_date": "2018-03-26",
-            "days_held": 47,
-            "initial_capital": 39224.5,
-            "total_invested": 59224.5,
-            "total_proceeds": 61939.06,
-            "entry_avg_price": 0.5115,
-            "exit_price": 0.5362,
-            "pnl": 2714.56,
-            "pnl_pct": 4.58,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2018-03-27",
-            "exit_date": "2018-08-14",
-            "days_held": 140,
-            "initial_capital": 61939.06,
-            "total_invested": 141939.06,
-            "total_proceeds": 149387.25,
-            "entry_avg_price": 0.5415,
-            "exit_price": 0.5712,
-            "pnl": 7448.19,
-            "pnl_pct": 5.25,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 20000.0
           }
         ]
       },
@@ -425,139 +258,81 @@
         "label": "2019",
         "start_date": "2019-01-02",
         "end_date": "2019-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 0.7642,
         "end_capital_pool": 80000.0,
         "end_shares": 303207.6906,
         "end_avg_cost": 0.557,
         "end_market_value": 231701.21,
         "end_total_assets": 311701.21,
-        "realized_pnl": 8897.25,
-        "unrealized_pnl": 62803.96,
-        "year_gain": 71701.21,
         "return_pct": 29.88,
+        "num_buys": 7,
+        "num_sells": 2,
+        "num_completed_rounds": 2,
         "trades": [
           {
             "date": "2019-01-03",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.4371,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 22833.1745,
-            "avg_cost_after": 0.438
+            "invested_amount": 10000.0
           },
           {
             "date": "2019-01-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.4304,
-            "invested_amount": 10000.0,
-            "capital_after": 0.0,
-            "shares_after": 46020.0089,
-            "avg_cost_after": 0.4346
+            "invested_amount": 10000.0
           },
           {
             "date": "2019-05-13",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 0.5458,
-            "invested_amount": -25058.34,
-            "capital_after": 105058.34,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -25058.34
           },
           {
             "date": "2019-05-14",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.5417,
-            "invested_amount": 52529.17,
-            "capital_after": 52529.17,
-            "shares_after": 96838.9344,
-            "avg_cost_after": 0.5424
+            "invested_amount": 52529.17
           },
           {
             "date": "2019-05-15",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5458,
-            "invested_amount": 52529.17,
-            "capital_after": 0.0,
-            "shares_after": 192938.6402,
-            "avg_cost_after": 0.5445
+            "invested_amount": 52529.17
           },
           {
             "date": "2019-06-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5308,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 230561.6366,
-            "avg_cost_after": 0.5424
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-08-05",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 0.5604,
-            "invested_amount": -128897.25,
-            "capital_after": 168897.25,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -128897.25
           },
           {
             "date": "2019-08-06",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.5583,
-            "invested_amount": 84448.62,
-            "capital_after": 84448.62,
-            "shares_after": 151036.0407,
-            "avg_cost_after": 0.5591
+            "invested_amount": 84448.62
           },
           {
             "date": "2019-08-07",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.5542,
-            "invested_amount": 84448.62,
-            "capital_after": 0.0,
-            "shares_after": 303207.6906,
-            "avg_cost_after": 0.557
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2019-01-03",
-            "exit_date": "2019-05-13",
-            "days_held": 130,
-            "initial_capital": 20000.0,
-            "total_invested": 20000.0,
-            "total_proceeds": 25058.34,
-            "entry_avg_price": 0.4346,
-            "exit_price": 0.5458,
-            "pnl": 5058.34,
-            "pnl_pct": 25.29,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2019-05-14",
-            "exit_date": "2019-08-05",
-            "days_held": 83,
-            "initial_capital": 105058.34,
-            "total_invested": 125058.34,
-            "total_proceeds": 128897.25,
-            "entry_avg_price": 0.5424,
-            "exit_price": 0.5604,
-            "pnl": 3838.91,
-            "pnl_pct": 3.07,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 84448.62
           }
         ]
       },
@@ -566,199 +341,123 @@
         "label": "2020",
         "start_date": "2020-01-02",
         "end_date": "2020-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 1.2558,
         "end_capital_pool": 20000.0,
         "end_shares": 281643.3055,
         "end_avg_cost": 0.9185,
         "end_market_value": 353697.05,
         "end_total_assets": 373697.05,
-        "realized_pnl": 38678.4,
-        "unrealized_pnl": 95018.65,
-        "year_gain": 133697.05,
         "return_pct": 55.71,
+        "num_buys": 13,
+        "num_sells": 2,
+        "num_completed_rounds": 2,
         "trades": [
           {
             "date": "2020-01-06",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.7567,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 13189.4273,
-            "avg_cost_after": 0.7582
+            "invested_amount": 10000.0
           },
           {
             "date": "2020-01-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.7379,
-            "invested_amount": 10000.0,
-            "capital_after": 0.0,
-            "shares_after": 26713.9897,
-            "avg_cost_after": 0.7487
+            "invested_amount": 10000.0
           },
           {
             "date": "2020-02-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.7058,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 55008.9704,
-            "avg_cost_after": 0.7272
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-03-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.6754,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 84578.1853,
-            "avg_cost_after": 0.7094
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-04-06",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 0.4962,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 124823.1033,
-            "avg_cost_after": 0.6409
+            "price": 0.4963,
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-05-25",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.6108,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 157518.6676,
-            "avg_cost_after": 0.6348
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-06-15",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 0.6604,
-            "invested_amount": -103775.69,
-            "capital_after": 123775.69,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -103775.69
           },
           {
             "date": "2020-06-16",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.6933,
-            "invested_amount": 61887.84,
-            "capital_after": 61887.84,
-            "shares_after": 89134.2954,
-            "avg_cost_after": 0.6943
+            "invested_amount": 61887.84
           },
           {
             "date": "2020-06-30",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.7088,
-            "invested_amount": 61887.84,
-            "capital_after": 0.0,
-            "shares_after": 176329.7495,
-            "avg_cost_after": 0.702
+            "invested_amount": 61887.84
           },
           {
             "date": "2020-08-21",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 0.9021,
-            "invested_amount": -158678.4,
-            "capital_after": 198678.4,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -158678.4
           },
           {
             "date": "2020-08-24",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 0.9083,
-            "invested_amount": 99339.2,
-            "capital_after": 99339.2,
-            "shares_after": 109208.6333,
-            "avg_cost_after": 0.9096
+            "invested_amount": 99339.2
           },
           {
             "date": "2020-08-25",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.9233,
-            "invested_amount": 99339.2,
-            "capital_after": 0.0,
-            "shares_after": 216643.1192,
-            "avg_cost_after": 0.9171
+            "invested_amount": 99339.2
           },
           {
             "date": "2020-09-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.9183,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 238390.7133,
-            "avg_cost_after": 0.9173
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-10-06",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.9162,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 260187.7561,
-            "avg_cost_after": 0.9173
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-11-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 0.9308,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 281643.3055,
-            "avg_cost_after": 0.9185
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2020-01-06",
-            "exit_date": "2020-06-15",
-            "days_held": 161,
-            "initial_capital": 20000.0,
-            "total_invested": 100000.0,
-            "total_proceeds": 103775.69,
-            "entry_avg_price": 0.6348,
-            "exit_price": 0.6604,
-            "pnl": 3775.69,
-            "pnl_pct": 3.78,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2020-06-16",
-            "exit_date": "2020-08-21",
-            "days_held": 66,
-            "initial_capital": 123775.69,
-            "total_invested": 123775.69,
-            "total_proceeds": 158678.4,
-            "entry_avg_price": 0.702,
-            "exit_price": 0.9021,
-            "pnl": 34902.71,
-            "pnl_pct": 28.2,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 20000.0
           }
         ]
       },
@@ -767,267 +466,151 @@
         "label": "2021",
         "start_date": "2021-01-04",
         "end_date": "2021-12-30",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 2.0787,
         "end_capital_pool": 0.0,
         "end_shares": 132970.3534,
         "end_avg_cost": 1.9194,
         "end_market_value": 276412.12,
         "end_total_assets": 276412.12,
-        "realized_pnl": 15224.48,
-        "unrealized_pnl": 21187.64,
-        "year_gain": 36412.12,
         "return_pct": 15.17,
+        "num_buys": 15,
+        "num_sells": 4,
+        "num_completed_rounds": 4,
         "trades": [
           {
             "date": "2021-01-19",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 1.4779,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 6752.7488,
-            "avg_cost_after": 1.4809
+            "invested_amount": 10000.0
           },
           {
             "date": "2021-01-29",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.3417,
-            "invested_amount": 10000.0,
-            "capital_after": 0.0,
-            "shares_after": 14191.2581,
-            "avg_cost_after": 1.4093
+            "invested_amount": 10000.0
           },
           {
             "date": "2021-02-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.4612,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 27858.6939,
-            "avg_cost_after": 1.4358
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-03-02",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 1.4925,
-            "invested_amount": -41478.27,
-            "capital_after": 61478.27,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -41478.27
           },
           {
             "date": "2021-03-03",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 1.5433,
-            "invested_amount": 30739.14,
-            "capital_after": 30739.14,
-            "shares_after": 19889.0247,
-            "avg_cost_after": 1.5455
+            "invested_amount": 30739.14
           },
           {
             "date": "2021-03-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.4721,
-            "invested_amount": 30739.14,
-            "capital_after": 0.0,
-            "shares_after": 40740.6939,
-            "avg_cost_after": 1.509
+            "invested_amount": 30739.14
           },
           {
             "date": "2021-05-05",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 1.6896,
-            "invested_amount": -68667.87,
-            "capital_after": 108667.87,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -68667.87
           },
           {
             "date": "2021-05-06",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
-            "price": 1.7062,
-            "invested_amount": 54333.94,
-            "capital_after": 54333.94,
-            "shares_after": 31798.7521,
-            "avg_cost_after": 1.7087
+            "price": 1.7063,
+            "invested_amount": 54333.94
           },
           {
             "date": "2021-05-07",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.7792,
-            "invested_amount": 54333.94,
-            "capital_after": 0.0,
-            "shares_after": 62294.2767,
-            "avg_cost_after": 1.7444
+            "invested_amount": 54333.94
           },
           {
             "date": "2021-06-30",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.8925,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 72847.2704,
-            "avg_cost_after": 1.7663
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-07-21",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 1.8304,
-            "invested_amount": -133017.51,
-            "capital_after": 153017.51,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -133017.51
           },
           {
             "date": "2021-07-22",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 1.8762,
-            "invested_amount": 76508.75,
-            "capital_after": 76508.75,
-            "shares_after": 40719.4581,
-            "avg_cost_after": 1.8789
+            "invested_amount": 76508.75
           },
           {
             "date": "2021-07-23",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.8708,
-            "invested_amount": 76508.75,
-            "capital_after": 0.0,
-            "shares_after": 81556.8122,
-            "avg_cost_after": 1.8762
+            "invested_amount": 76508.75
           },
           {
             "date": "2021-08-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.8996,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 92070.455,
-            "avg_cost_after": 1.8792
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-09-23",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.8196,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 103046.3417,
-            "avg_cost_after": 1.8731
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-10-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 1.6688,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 115014.3061,
-            "avg_cost_after": 1.8521
+            "price": 1.6687,
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-11-29",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 1.8758,
-            "invested_amount": -215224.48,
-            "capital_after": 235224.48,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -215224.48
           },
           {
             "date": "2021-11-30",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 1.8892,
-            "invested_amount": 117612.24,
-            "capital_after": 117612.24,
-            "shares_after": 62167.5597,
-            "avg_cost_after": 1.8919
+            "invested_amount": 117612.24
           },
           {
             "date": "2021-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.9408,
-            "invested_amount": 137612.24,
-            "capital_after": 0.0,
-            "shares_after": 132970.3534,
-            "avg_cost_after": 1.9194
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2021-01-19",
-            "exit_date": "2021-03-02",
-            "days_held": 42,
-            "initial_capital": 20000.0,
-            "total_invested": 40000.0,
-            "total_proceeds": 41478.27,
-            "entry_avg_price": 1.4358,
-            "exit_price": 1.4925,
-            "pnl": 1478.27,
-            "pnl_pct": 3.7,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2021-03-03",
-            "exit_date": "2021-05-05",
-            "days_held": 63,
-            "initial_capital": 61478.27,
-            "total_invested": 61478.27,
-            "total_proceeds": 68667.87,
-            "entry_avg_price": 1.509,
-            "exit_price": 1.6896,
-            "pnl": 7189.6,
-            "pnl_pct": 11.69,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2021-05-06",
-            "exit_date": "2021-07-21",
-            "days_held": 76,
-            "initial_capital": 108667.87,
-            "total_invested": 128667.87,
-            "total_proceeds": 133017.51,
-            "entry_avg_price": 1.7663,
-            "exit_price": 1.8304,
-            "pnl": 4349.63,
-            "pnl_pct": 3.38,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2021-07-22",
-            "exit_date": "2021-11-29",
-            "days_held": 130,
-            "initial_capital": 153017.51,
-            "total_invested": 213017.51,
-            "total_proceeds": 215224.48,
-            "entry_avg_price": 1.8521,
-            "exit_price": 1.8758,
-            "pnl": 2206.97,
-            "pnl_pct": 1.04,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 137612.24
           }
         ]
       },
@@ -1036,307 +619,213 @@
         "label": "2022",
         "start_date": "2022-01-03",
         "end_date": "2022-12-30",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 1.3796,
         "end_capital_pool": 0.0,
         "end_shares": 151946.332,
         "end_avg_cost": 1.5795,
         "end_market_value": 209622.63,
         "end_total_assets": 209622.63,
-        "realized_pnl": 0,
-        "unrealized_pnl": -30377.37,
-        "year_gain": -30377.37,
         "return_pct": -12.66,
+        "num_buys": 13,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2022-01-07",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 2.0675,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 4827.0859,
-            "avg_cost_after": 2.0716
+            "invested_amount": 10000.0
           },
           {
             "date": "2022-01-21",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.01,
-            "invested_amount": 10000.0,
-            "capital_after": 0.0,
-            "shares_after": 9792.26,
-            "avg_cost_after": 2.0424
+            "invested_amount": 10000.0
           },
           {
             "date": "2022-02-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.0367,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 19598.2537,
-            "avg_cost_after": 2.041
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-03-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.9883,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 29642.6161,
-            "avg_cost_after": 2.0241
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-04-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.885,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 40237.5978,
-            "avg_cost_after": 1.9882
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-05-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.7258,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 51809.7121,
-            "avg_cost_after": 1.9301
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-06-14",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.6325,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 64043.4276,
-            "avg_cost_after": 1.8737
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-07-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.3304,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 79054.9207,
-            "avg_cost_after": 1.7709
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-08-30",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.5383,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 92037.5039,
-            "avg_cost_after": 1.7384
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-09-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.465,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 105669.9548,
-            "avg_cost_after": 1.7034
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-10-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.2667,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 121436.9605,
-            "avg_cost_after": 1.6469
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-11-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.1717,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 138482.3721,
-            "avg_cost_after": 1.5886
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-12-09",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.4833,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 151946.332,
-            "avg_cost_after": 1.5795
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2023",
         "label": "2023",
         "start_date": "2023-01-03",
         "end_date": "2023-12-29",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 2.2688,
         "end_capital_pool": 20000.0,
         "end_shares": 119461.3754,
         "end_avg_cost": 1.9864,
         "end_market_value": 271028.0,
         "end_total_assets": 291028.0,
-        "realized_pnl": 17303.2,
-        "unrealized_pnl": 33724.79,
-        "year_gain": 51028.0,
         "return_pct": 21.26,
+        "num_buys": 11,
+        "num_sells": 1,
+        "num_completed_rounds": 1,
         "trades": [
           {
             "date": "2023-02-07",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 1.6358,
-            "invested_amount": 20000.0,
-            "capital_after": 20000.0,
-            "shares_after": 12208.7869,
-            "avg_cost_after": 1.6382
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-02-23",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.6796,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 24099.5577,
-            "avg_cost_after": 1.6598
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-03-13",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.6583,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 36142.6978,
-            "avg_cost_after": 1.6601
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-04-21",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.6967,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 47913.7433,
-            "avg_cost_after": 1.6697
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-05-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.6833,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 59778.0248,
-            "avg_cost_after": 1.6729
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-07-07",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 1.9671,
-            "invested_amount": -117303.2,
-            "capital_after": 157303.2,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -117303.2
           },
           {
             "date": "2023-07-10",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 1.9654,
-            "invested_amount": 78651.6,
-            "capital_after": 78651.6,
-            "shares_after": 39960.831,
-            "avg_cost_after": 1.9682
+            "invested_amount": 78651.6
           },
           {
             "date": "2023-07-11",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 2.0262,
-            "invested_amount": 78651.6,
-            "capital_after": 0.0,
-            "shares_after": 78721.9331,
-            "avg_cost_after": 1.9982
+            "price": 2.0263,
+            "invested_amount": 78651.6
           },
           {
             "date": "2023-08-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 2.0262,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 88578.3381,
-            "avg_cost_after": 2.0017
+            "price": 2.0263,
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-09-12",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.9683,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 98724.76,
-            "avg_cost_after": 1.9985
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-10-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.935,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 109045.9696,
-            "avg_cost_after": 1.9928
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-11-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 1.9175,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 119461.3754,
-            "avg_cost_after": 1.9864
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2023-02-07",
-            "exit_date": "2023-07-07",
-            "days_held": 150,
-            "initial_capital": 40000.0,
-            "total_invested": 100000.0,
-            "total_proceeds": 117303.2,
-            "entry_avg_price": 1.6729,
-            "exit_price": 1.9671,
-            "pnl": 17303.2,
-            "pnl_pct": 17.3,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 20000.0
           }
         ]
       },
@@ -1345,291 +834,158 @@
         "label": "2024",
         "start_date": "2024-01-02",
         "end_date": "2024-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 3.5625,
         "end_capital_pool": 0.0,
         "end_shares": 75355.9149,
         "end_avg_cost": 3.5597,
         "end_market_value": 268455.45,
         "end_total_assets": 268455.45,
-        "realized_pnl": 28246.83,
-        "unrealized_pnl": 208.61,
-        "year_gain": 28455.45,
         "return_pct": 11.86,
+        "num_buys": 15,
+        "num_sells": 5,
+        "num_completed_rounds": 5,
         "trades": [
           {
             "date": "2024-01-03",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 2.1917,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 4553.6122,
-            "avg_cost_after": 2.1961
+            "invested_amount": 10000.0
           },
           {
             "date": "2024-01-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.1875,
-            "invested_amount": 10000.0,
-            "capital_after": 0.0,
-            "shares_after": 9115.8979,
-            "avg_cost_after": 2.194
+            "invested_amount": 10000.0
           },
           {
             "date": "2024-04-17",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 2.8604,
-            "invested_amount": -26012.03,
-            "capital_after": 86012.03,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -26012.03
           },
           {
             "date": "2024-04-18",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 2.8938,
-            "invested_amount": 43006.02,
-            "capital_after": 43006.02,
-            "shares_after": 14840.5427,
-            "avg_cost_after": 2.8979
+            "invested_amount": 43006.02
           },
           {
             "date": "2024-04-19",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.675,
-            "invested_amount": 43006.02,
-            "capital_after": 0.0,
-            "shares_after": 30894.6812,
-            "avg_cost_after": 2.784
+            "invested_amount": 43006.02
           },
           {
             "date": "2024-05-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.9,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 37781.4193,
-            "avg_cost_after": 2.8059
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-05-31",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 3.1625,
-            "invested_amount": -119193.99,
-            "capital_after": 119193.99,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -119193.99
           },
           {
             "date": "2024-06-03",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 3.2708,
-            "invested_amount": 69597.0,
-            "capital_after": 69597.0,
-            "shares_after": 21247.7842,
-            "avg_cost_after": 3.2755
+            "invested_amount": 69597.0
           },
           {
             "date": "2024-06-25",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 3.6521,
-            "invested_amount": -77410.5,
-            "capital_after": 147007.5,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -77410.5
           },
           {
             "date": "2024-06-26",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 3.6875,
-            "invested_amount": 73503.75,
-            "capital_after": 73503.75,
-            "shares_after": 19904.8555,
-            "avg_cost_after": 3.6928
+            "invested_amount": 73503.75
           },
           {
             "date": "2024-06-28",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.725,
-            "invested_amount": 73503.75,
-            "capital_after": 0.0,
-            "shares_after": 39609.3266,
-            "avg_cost_after": 3.7114
+            "invested_amount": 73503.75
           },
           {
             "date": "2024-07-19",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 3.6854,
-            "invested_amount": -145622.88,
-            "capital_after": 165622.88,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -145622.88
           },
           {
             "date": "2024-07-22",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 3.5146,
-            "invested_amount": 82811.44,
-            "capital_after": 82811.44,
-            "shares_after": 23528.7068,
-            "avg_cost_after": 3.5196
+            "invested_amount": 82811.44
           },
           {
             "date": "2024-07-23",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.6729,
-            "invested_amount": 82811.44,
-            "capital_after": 0.0,
-            "shares_after": 46043.1302,
-            "avg_cost_after": 3.5971
+            "invested_amount": 82811.44
           },
           {
             "date": "2024-08-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.2708,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 52149.0789,
-            "avg_cost_after": 3.5595
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-09-05",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.0646,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 58665.965,
-            "avg_cost_after": 3.505
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-10-30",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 3.5583,
-            "invested_amount": -208246.83,
-            "capital_after": 228246.83,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -208246.83
           },
           {
             "date": "2024-11-01",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 3.5146,
-            "invested_amount": 124123.42,
-            "capital_after": 124123.42,
-            "shares_after": 35266.4257,
-            "avg_cost_after": 3.5196
+            "invested_amount": 124123.42
           },
           {
             "date": "2024-11-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.5917,
-            "invested_amount": 124123.42,
-            "capital_after": 0.0,
-            "shares_after": 69775.9734,
-            "avg_cost_after": 3.5578
+            "invested_amount": 124123.42
           },
           {
             "date": "2024-12-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.5792,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 75355.9149,
-            "avg_cost_after": 3.5597
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2024-01-03",
-            "exit_date": "2024-04-17",
-            "days_held": 105,
-            "initial_capital": 20000.0,
-            "total_invested": 20000.0,
-            "total_proceeds": 26012.03,
-            "entry_avg_price": 2.194,
-            "exit_price": 2.8604,
-            "pnl": 6012.03,
-            "pnl_pct": 30.06,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2024-04-18",
-            "exit_date": "2024-05-31",
-            "days_held": 43,
-            "initial_capital": 86012.03,
-            "total_invested": 106012.03,
-            "total_proceeds": 119193.99,
-            "entry_avg_price": 2.8059,
-            "exit_price": 3.1625,
-            "pnl": 13181.96,
-            "pnl_pct": 12.43,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2024-06-03",
-            "exit_date": "2024-06-25",
-            "days_held": 22,
-            "initial_capital": 139193.99,
-            "total_invested": 69597.0,
-            "total_proceeds": 77410.5,
-            "entry_avg_price": 3.2755,
-            "exit_price": 3.6521,
-            "pnl": 7813.51,
-            "pnl_pct": 11.23,
-            "position_taken": "HALF",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2024-06-26",
-            "exit_date": "2024-07-19",
-            "days_held": 23,
-            "initial_capital": 147007.5,
-            "total_invested": 147007.5,
-            "total_proceeds": 145622.88,
-            "entry_avg_price": 3.7114,
-            "exit_price": 3.6854,
-            "pnl": -1384.62,
-            "pnl_pct": -0.94,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2024-07-22",
-            "exit_date": "2024-10-30",
-            "days_held": 100,
-            "initial_capital": 165622.88,
-            "total_invested": 205622.88,
-            "total_proceeds": 208246.83,
-            "entry_avg_price": 3.505,
-            "exit_price": 3.5583,
-            "pnl": 2623.95,
-            "pnl_pct": 1.28,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 20000.0
           }
         ]
       },
@@ -1638,199 +994,123 @@
         "label": "2025",
         "start_date": "2025-01-02",
         "end_date": "2025-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 5.3833,
         "end_capital_pool": 0.0,
         "end_shares": 66560.7029,
         "end_avg_cost": 4.9948,
         "end_market_value": 358318.45,
         "end_total_assets": 358318.45,
-        "realized_pnl": 92455.7,
-        "unrealized_pnl": 25862.75,
-        "year_gain": 118318.45,
         "return_pct": 49.3,
+        "num_buys": 13,
+        "num_sells": 2,
+        "num_completed_rounds": 2,
         "trades": [
           {
             "date": "2025-01-03",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 3.5292,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 2827.863,
-            "avg_cost_after": 3.5362
+            "invested_amount": 10000.0
           },
           {
             "date": "2025-01-06",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.7167,
-            "invested_amount": 10000.0,
-            "capital_after": 0.0,
-            "shares_after": 5513.0648,
-            "avg_cost_after": 3.6277
+            "invested_amount": 10000.0
           },
           {
             "date": "2025-02-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.4229,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 11347.7206,
-            "avg_cost_after": 3.5249
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-03-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.3667,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 17279.8614,
-            "avg_cost_after": 3.4723
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-04-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.975,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 23992.9843,
-            "avg_cost_after": 3.3343
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-05-29",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.8562,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 30985.2085,
-            "avg_cost_after": 3.2273
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-06-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 2.7688,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 38198.406,
-            "avg_cost_after": 3.1415
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-08-21",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 3.7396,
-            "invested_amount": -142499.72,
-            "capital_after": 182499.72,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -142499.72
           },
           {
             "date": "2025-08-22",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 3.7042,
-            "invested_amount": 91249.86,
-            "capital_after": 91249.86,
-            "shares_after": 24599.3289,
-            "avg_cost_after": 3.7094
+            "invested_amount": 91249.86
           },
           {
             "date": "2025-08-25",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.8562,
-            "invested_amount": 91249.86,
-            "capital_after": 0.0,
-            "shares_after": 48228.5061,
-            "avg_cost_after": 3.7841
+            "invested_amount": 91249.86
           },
           {
             "date": "2025-09-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 3.7667,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 53530.685,
-            "avg_cost_after": 3.7829
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-11-10",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 5.1021,
-            "invested_amount": -272455.7,
-            "capital_after": 312455.7,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -272455.7
           },
           {
             "date": "2025-11-12",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 5.1125,
-            "invested_amount": 156227.85,
-            "capital_after": 156227.85,
-            "shares_after": 30514.5319,
-            "avg_cost_after": 5.1198
+            "invested_amount": 156227.85
           },
           {
             "date": "2025-11-14",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 4.8792,
-            "invested_amount": 156227.85,
-            "capital_after": 0.0,
-            "shares_after": 62488.3412,
-            "avg_cost_after": 5.0002
+            "invested_amount": 156227.85
           },
           {
             "date": "2025-12-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 4.9042,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 66560.7029,
-            "avg_cost_after": 4.9948
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2025-01-03",
-            "exit_date": "2025-08-21",
-            "days_held": 230,
-            "initial_capital": 20000.0,
-            "total_invested": 120000.0,
-            "total_proceeds": 142499.72,
-            "entry_avg_price": 3.1415,
-            "exit_price": 3.7396,
-            "pnl": 22499.72,
-            "pnl_pct": 18.75,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2025-08-22",
-            "exit_date": "2025-11-10",
-            "days_held": 80,
-            "initial_capital": 182499.72,
-            "total_invested": 202499.72,
-            "total_proceeds": 272455.7,
-            "entry_avg_price": 3.7829,
-            "exit_price": 5.1021,
-            "pnl": 69955.98,
-            "pnl_pct": 34.55,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 20000.0
           }
         ]
       },
@@ -1839,355 +1119,193 @@
         "label": "2026",
         "start_date": "2026-01-02",
         "end_date": "2026-12-22",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 7.79,
         "end_capital_pool": 0.0,
         "end_shares": 29725.6928,
         "end_avg_cost": 11.8174,
         "end_market_value": 231563.15,
         "end_total_assets": 231563.15,
-        "realized_pnl": 111281.57,
-        "unrealized_pnl": -119718.43,
-        "year_gain": -8436.85,
         "return_pct": -3.52,
+        "num_buys": 19,
+        "num_sells": 6,
+        "num_completed_rounds": 6,
         "trades": [
           {
             "date": "2026-01-12",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 6.0333,
-            "invested_amount": 10000.0,
-            "capital_after": 10000.0,
-            "shares_after": 1654.1436,
-            "avg_cost_after": 6.0454
+            "invested_amount": 10000.0
           },
           {
             "date": "2026-02-03",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 6.5875,
-            "invested_amount": -10865.77,
-            "capital_after": 40865.77,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -10865.77
           },
           {
             "date": "2026-02-04",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 6.6604,
-            "invested_amount": 20432.89,
-            "capital_after": 20432.89,
-            "shares_after": 3063.4438,
-            "avg_cost_after": 6.6699
+            "invested_amount": 20432.89
           },
           {
             "date": "2026-02-09",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
-            "price": 6.7312,
-            "invested_amount": 20432.89,
-            "capital_after": 0.0,
-            "shares_after": 6094.6507,
-            "avg_cost_after": 6.7052
+            "price": 6.7313,
+            "invested_amount": 20432.89
           },
           {
             "date": "2026-03-04",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 6.7792,
-            "invested_amount": -41216.46,
-            "capital_after": 61216.46,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -41216.46
           },
           {
             "date": "2026-03-05",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 7.1083,
-            "invested_amount": 30608.23,
-            "capital_after": 30608.23,
-            "shares_after": 4299.8371,
-            "avg_cost_after": 7.1185
+            "invested_amount": 30608.23
           },
           {
             "date": "2026-03-10",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 6.6917,
-            "invested_amount": 30608.23,
-            "capital_after": 0.0,
-            "shares_after": 8867.41,
-            "avg_cost_after": 6.9035
+            "invested_amount": 30608.23
           },
           {
             "date": "2026-04-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 6.525,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 11928.1825,
-            "avg_cost_after": 6.8088
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-05-18",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
-            "price": 10.0688,
-            "invested_amount": -119810.64,
-            "capital_after": 139810.64,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "price": 10.0687,
+            "invested_amount": -119810.64
           },
           {
             "date": "2026-05-19",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 9.7917,
-            "invested_amount": 69905.32,
-            "capital_after": 69905.32,
-            "shares_after": 7129.1078,
-            "avg_cost_after": 9.8056
+            "invested_amount": 69905.32
           },
           {
             "date": "2026-05-20",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 9.625,
-            "invested_amount": 69905.32,
-            "capital_after": 0.0,
-            "shares_after": 14381.6633,
-            "avg_cost_after": 9.7215
+            "invested_amount": 69905.32
           },
           {
             "date": "2026-06-08",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 11.1188,
-            "invested_amount": -159518.35,
-            "capital_after": 179518.35,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -159518.35
           },
           {
             "date": "2026-06-09",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 11.7625,
-            "invested_amount": 89759.17,
-            "capital_after": 89759.17,
-            "shares_after": 7620.1019,
-            "avg_cost_after": 11.7793
+            "invested_amount": 89759.17
           },
           {
             "date": "2026-06-11",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 11.0104,
-            "invested_amount": 89759.17,
-            "capital_after": 0.0,
-            "shares_after": 15760.7065,
-            "avg_cost_after": 11.3902
+            "invested_amount": 89759.17
           },
           {
             "date": "2026-06-25",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 12.7104,
-            "invested_amount": -199839.36,
-            "capital_after": 199839.36,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -199839.36
           },
           {
             "date": "2026-06-26",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
-            "price": 11.6812,
-            "invested_amount": 99919.68,
-            "capital_after": 99919.68,
-            "shares_after": 8541.6797,
-            "avg_cost_after": 11.6979
+            "price": 11.6813,
+            "invested_amount": 99919.68
           },
           {
             "date": "2026-06-29",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 12.0146,
-            "invested_amount": 99919.68,
-            "capital_after": 0.0,
-            "shares_after": 16846.3785,
-            "avg_cost_after": 11.8625
+            "invested_amount": 99919.68
           },
           {
             "date": "2026-07-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 12.17,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 18487.4254,
-            "avg_cost_after": 11.8913
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-08-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 10.49,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 20391.2901,
-            "avg_cost_after": 11.7619
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-09-15",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 11.55,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 22120.4278,
-            "avg_cost_after": 11.7466
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-10-14",
             "action": "SELL_ALL",
             "action_zh": "移動停利出場",
             "price": 13.2,
-            "invested_amount": -291281.57,
-            "capital_after": 311281.57,
-            "shares_after": 0.0,
-            "avg_cost_after": 0.0
+            "invested_amount": -291281.57
           },
           {
             "date": "2026-10-15",
             "action": "BUY_TRANCHE_1",
             "action_zh": "第一批買進",
             "price": 12.26,
-            "invested_amount": 155640.79,
-            "capital_after": 155640.79,
-            "shares_after": 12676.9424,
-            "avg_cost_after": 12.2775
+            "invested_amount": 155640.79
           },
           {
             "date": "2026-10-16",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 12.32,
-            "invested_amount": 155640.79,
-            "capital_after": 0.0,
-            "shares_after": 25292.1464,
-            "avg_cost_after": 12.3074
+            "invested_amount": 155640.79
           },
           {
             "date": "2026-11-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 10.31,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 27229.2502,
-            "avg_cost_after": 12.1664
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-12-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "加碼買進",
             "price": 8.0,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 29725.6928,
-            "avg_cost_after": 11.8174
-          }
-        ],
-        "rounds": [
-          {
-            "entry_date": "2026-01-12",
-            "exit_date": "2026-02-03",
-            "days_held": 22,
-            "initial_capital": 20000.0,
-            "total_invested": 10000.0,
-            "total_proceeds": 10865.77,
-            "entry_avg_price": 6.0454,
-            "exit_price": 6.5875,
-            "pnl": 865.77,
-            "pnl_pct": 8.66,
-            "position_taken": "HALF",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2026-02-04",
-            "exit_date": "2026-03-04",
-            "days_held": 28,
-            "initial_capital": 40865.77,
-            "total_invested": 40865.77,
-            "total_proceeds": 41216.46,
-            "entry_avg_price": 6.7052,
-            "exit_price": 6.7792,
-            "pnl": 350.69,
-            "pnl_pct": 0.86,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2026-03-05",
-            "exit_date": "2026-05-18",
-            "days_held": 74,
-            "initial_capital": 61216.46,
-            "total_invested": 81216.46,
-            "total_proceeds": 119810.64,
-            "entry_avg_price": 6.8088,
-            "exit_price": 10.0688,
-            "pnl": 38594.18,
-            "pnl_pct": 47.52,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2026-05-19",
-            "exit_date": "2026-06-08",
-            "days_held": 20,
-            "initial_capital": 139810.64,
-            "total_invested": 139810.64,
-            "total_proceeds": 159518.35,
-            "entry_avg_price": 9.7215,
-            "exit_price": 11.1188,
-            "pnl": 19707.71,
-            "pnl_pct": 14.1,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2026-06-09",
-            "exit_date": "2026-06-25",
-            "days_held": 16,
-            "initial_capital": 179518.35,
-            "total_invested": 179518.35,
-            "total_proceeds": 199839.36,
-            "entry_avg_price": 11.3902,
-            "exit_price": 12.7104,
-            "pnl": 20321.01,
-            "pnl_pct": 11.32,
-            "position_taken": "FULL",
-            "ma60_alerted": false
-          },
-          {
-            "entry_date": "2026-06-26",
-            "exit_date": "2026-10-14",
-            "days_held": 110,
-            "initial_capital": 199839.36,
-            "total_invested": 259839.36,
-            "total_proceeds": 291281.57,
-            "entry_avg_price": 11.7466,
-            "exit_price": 13.2,
-            "pnl": 31442.21,
-            "pnl_pct": 12.1,
-            "position_taken": "FULL",
-            "ma60_alerted": false
+            "invested_amount": 20000.0
           }
         ]
       }
@@ -2198,1402 +1316,1028 @@
         "label": "2017",
         "start_date": "2017-03-30",
         "end_date": "2017-12-29",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 10,
         "total_deposits": 200000.0,
+        "months_deposited": 10,
         "end_close": 0.5171,
         "end_capital_pool": 0.0,
         "end_shares": 428050.6369,
         "end_avg_cost": 0.4672,
         "end_market_value": 221337.85,
         "end_total_assets": 221337.85,
-        "realized_pnl": 0,
-        "unrealized_pnl": 21337.85,
-        "year_gain": 21337.85,
         "return_pct": 10.67,
+        "num_buys": 10,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2017-03-30",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4133,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 48318.2433,
-            "avg_cost_after": 0.4139
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-04-05",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4188,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 96011.4745,
-            "avg_cost_after": 0.4166
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-05-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4208,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 143468.6005,
-            "avg_cost_after": 0.4182
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-06-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4346,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 189424.2068,
-            "avg_cost_after": 0.4223
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-07-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4679,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 232106.0388,
-            "avg_cost_after": 0.4308
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4912,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 272760.5743,
-            "avg_cost_after": 0.4399
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5108,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 311856.5753,
-            "avg_cost_after": 0.4489
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-10-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4992,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 351866.3394,
-            "avg_cost_after": 0.4547
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5308,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 389489.3357,
-            "avg_cost_after": 0.4621
+            "invested_amount": 20000.0
           },
           {
             "date": "2017-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5179,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 428050.6369,
-            "avg_cost_after": 0.4672
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2018",
         "label": "2018",
         "start_date": "2018-01-02",
         "end_date": "2018-12-28",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 0.455,
         "end_capital_pool": 0.0,
         "end_shares": 442645.1415,
         "end_avg_cost": 0.5422,
         "end_market_value": 201403.54,
         "end_total_assets": 201403.54,
-        "realized_pnl": 0,
-        "unrealized_pnl": -38596.46,
-        "year_gain": -38596.46,
         "return_pct": -16.08,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2018-01-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5225,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 38223.0441,
-            "avg_cost_after": 0.5232
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-02-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5733,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 73057.1265,
-            "avg_cost_after": 0.5475
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-03-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5321,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 110591.7368,
-            "avg_cost_after": 0.5425
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-04-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5508,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 146848.6939,
-            "avg_cost_after": 0.5448
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-05-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5212,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 185163.4,
-            "avg_cost_after": 0.5401
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-06-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5442,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 221864.5465,
-            "avg_cost_after": 0.5409
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-07-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5408,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 258791.8942,
-            "avg_cost_after": 0.541
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5967,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 292263.7499,
-            "avg_cost_after": 0.5475
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-09-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.585,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 326403.1355,
-            "avg_cost_after": 0.5515
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-10-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5929,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 360086.6895,
-            "avg_cost_after": 0.5554
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4679,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 402768.5214,
-            "avg_cost_after": 0.5462
+            "invested_amount": 20000.0
           },
           {
             "date": "2018-12-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5008,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 442645.1415,
-            "avg_cost_after": 0.5422
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2019",
         "label": "2019",
         "start_date": "2019-01-02",
         "end_date": "2019-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 0.7642,
         "end_capital_pool": 0.0,
         "end_shares": 422540.3986,
         "end_avg_cost": 0.568,
         "end_market_value": 322891.29,
         "end_total_assets": 322891.29,
-        "realized_pnl": 0,
-        "unrealized_pnl": 82891.29,
-        "year_gain": 82891.29,
         "return_pct": 34.54,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2019-01-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.445,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 44879.8664,
-            "avg_cost_after": 0.4456
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-02-11",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.49,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 85638.1124,
-            "avg_cost_after": 0.4671
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-03-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5217,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 123922.2157,
-            "avg_cost_after": 0.4842
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5537,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 159988.2032,
-            "avg_cost_after": 0.5
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-05-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5883,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 193934.1645,
-            "avg_cost_after": 0.5156
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-06-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5329,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 231410.0811,
-            "avg_cost_after": 0.5186
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-07-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5858,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 265500.9042,
-            "avg_cost_after": 0.5273
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5917,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 299255.6207,
-            "avg_cost_after": 0.5347
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-09-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5908,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 333057.946,
-            "avg_cost_after": 0.5404
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-10-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.6292,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 364800.7919,
-            "avg_cost_after": 0.5482
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.6837,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 394009.6264,
-            "avg_cost_after": 0.5584
+            "invested_amount": 20000.0
           },
           {
             "date": "2019-12-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.7,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 422540.3986,
-            "avg_cost_after": 0.568
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2020",
         "label": "2020",
         "start_date": "2020-01-02",
         "end_date": "2020-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 1.2558,
         "end_capital_pool": 0.0,
         "end_shares": 325742.5824,
         "end_avg_cost": 0.7368,
         "end_market_value": 409078.39,
         "end_total_assets": 409078.39,
-        "realized_pnl": 0,
-        "unrealized_pnl": 169078.39,
-        "year_gain": 169078.39,
         "return_pct": 70.45,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2020-01-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.7713,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 25895.0283,
-            "avg_cost_after": 0.7723
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-02-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.6813,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 55211.0511,
-            "avg_cost_after": 0.7245
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-03-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.6583,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 85547.5684,
-            "avg_cost_after": 0.7014
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.4875,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 126514.8311,
-            "avg_cost_after": 0.6323
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-05-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.5963,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 160010.0773,
-            "avg_cost_after": 0.625
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-06-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.635,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 191461.3223,
-            "avg_cost_after": 0.6268
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-07-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.7225,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 219103.5929,
-            "avg_cost_after": 0.639
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-08-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.8875,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 241606.7372,
-            "avg_cost_after": 0.6622
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.9133,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 263473.3875,
-            "avg_cost_after": 0.6832
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-10-05",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.8979,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 285715.4744,
-            "avg_cost_after": 0.7
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-11-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 0.9033,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 307824.1909,
-            "avg_cost_after": 0.7147
+            "invested_amount": 20000.0
           },
           {
             "date": "2020-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.1146,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 325742.5824,
-            "avg_cost_after": 0.7368
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2021",
         "label": "2021",
         "start_date": "2021-01-04",
         "end_date": "2021-12-30",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 2.0787,
         "end_capital_pool": 0.0,
         "end_shares": 143124.2606,
         "end_avg_cost": 1.6769,
         "end_market_value": 297519.56,
         "end_total_assets": 297519.56,
-        "realized_pnl": 0,
-        "unrealized_pnl": 57519.56,
-        "year_gain": 57519.56,
         "return_pct": 23.97,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2021-01-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.2996,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 15367.649,
-            "avg_cost_after": 1.3014
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-02-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.3863,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 29774.5313,
-            "avg_cost_after": 1.3434
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-03-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.4925,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 43155.798,
-            "avg_cost_after": 1.3903
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.6229,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 55461.7537,
-            "avg_cost_after": 1.4424
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-05-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.7792,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 66686.9755,
-            "avg_cost_after": 1.4995
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-06-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.7288,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 78239.5659,
-            "avg_cost_after": 1.5338
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-07-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.8688,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 88926.6779,
-            "avg_cost_after": 1.5743
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-08-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.8642,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 99640.0658,
-            "avg_cost_after": 1.6058
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.8996,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 110153.7085,
-            "avg_cost_after": 1.6341
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-10-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.6983,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 121913.2025,
-            "avg_cost_after": 1.6405
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.8288,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 132834.0722,
-            "avg_cost_after": 1.6562
+            "invested_amount": 20000.0
           },
           {
             "date": "2021-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.9408,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 143124.2606,
-            "avg_cost_after": 1.6769
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2022",
         "label": "2022",
         "start_date": "2022-01-03",
         "end_date": "2022-12-30",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 1.3796,
         "end_capital_pool": 0.0,
         "end_shares": 150569.3008,
         "end_avg_cost": 1.594,
         "end_market_value": 207722.9,
         "end_total_assets": 207722.9,
-        "realized_pnl": 0,
-        "unrealized_pnl": -32277.1,
-        "year_gain": -32277.1,
         "return_pct": -13.45,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2022-01-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.0938,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 9538.6462,
-            "avg_cost_after": 2.0967
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-02-07",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.0092,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 19478.8572,
-            "avg_cost_after": 2.0535
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-03-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.0283,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 29325.1385,
-            "avg_cost_after": 2.046
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.9479,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 39577.908,
-            "avg_cost_after": 2.0213
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-05-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.7296,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 51124.9322,
-            "avg_cost_after": 1.956
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-06-08",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.7671,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 62426.9122,
-            "avg_cost_after": 1.9222
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-07-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.3475,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 77248.0926,
-            "avg_cost_after": 1.8123
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.5179,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 90405.2974,
-            "avg_cost_after": 1.7698
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.4792,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 103907.184,
-            "avg_cost_after": 1.7323
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-10-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.2092,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 120423.9646,
-            "avg_cost_after": 1.6608
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.1592,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 137653.1872,
-            "avg_cost_after": 1.5982
+            "invested_amount": 20000.0
           },
           {
             "date": "2022-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.5462,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 150569.3008,
-            "avg_cost_after": 1.594
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2023",
         "label": "2023",
         "start_date": "2023-01-03",
         "end_date": "2023-12-29",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 2.2688,
         "end_capital_pool": 0.0,
         "end_shares": 131816.3833,
         "end_avg_cost": 1.8207,
         "end_market_value": 299058.42,
         "end_total_assets": 299058.42,
-        "realized_pnl": 0,
-        "unrealized_pnl": 59058.42,
-        "year_gain": 59058.42,
         "return_pct": 24.61,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2023-01-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.3962,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 14303.6996,
-            "avg_cost_after": 1.3982
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-02-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.63,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 26556.1785,
-            "avg_cost_after": 1.5062
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-03-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.6612,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 38578.1743,
-            "avg_cost_after": 1.5553
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-04-06",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.7254,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 50153.0831,
-            "avg_cost_after": 1.5951
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-05-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.6963,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 61927.02,
-            "avg_cost_after": 1.6148
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-06-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.8979,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 72449.8954,
-            "avg_cost_after": 1.6563
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-07-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.0671,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 82111.5961,
-            "avg_cost_after": 1.705
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.1167,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 91546.9696,
-            "avg_cost_after": 1.7477
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.9946,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 101559.8581,
-            "avg_cost_after": 1.7724
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-10-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.9654,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 111721.3373,
-            "avg_cost_after": 1.7902
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 1.8421,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 122563.1598,
-            "avg_cost_after": 1.795
+            "invested_amount": 20000.0
           },
           {
             "date": "2023-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.1583,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 131816.3833,
-            "avg_cost_after": 1.8207
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2024",
         "label": "2024",
         "start_date": "2024-01-02",
         "end_date": "2024-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 3.5625,
         "end_capital_pool": 0.0,
         "end_shares": 79422.5115,
         "end_avg_cost": 3.0218,
         "end_market_value": 282942.7,
         "end_total_assets": 282942.7,
-        "realized_pnl": 0,
-        "unrealized_pnl": 42942.7,
-        "year_gain": 42942.7,
         "return_pct": 17.89,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2024-01-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.25,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 8876.2402,
-            "avg_cost_after": 2.2532
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-02-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.2875,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 17606.9684,
-            "avg_cost_after": 2.2718
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-03-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.5437,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 25458.1882,
-            "avg_cost_after": 2.3568
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.9021,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 32339.9825,
-            "avg_cost_after": 2.4737
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-05-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.8854,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 39261.5273,
-            "avg_cost_after": 2.547
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-06-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.2708,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 45367.476,
-            "avg_cost_after": 2.6451
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-07-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.7271,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 50725.9665,
-            "avg_cost_after": 2.7599
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.5896,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 56289.7154,
-            "avg_cost_after": 2.8424
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-09-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.3896,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 62181.7495,
-            "avg_cost_after": 2.8947
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-10-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.4167,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 68027.0785,
-            "avg_cost_after": 2.94
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-11-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.5146,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 73709.5559,
-            "avg_cost_after": 2.9847
+            "invested_amount": 20000.0
           },
           {
             "date": "2024-12-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.4958,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 79422.5115,
-            "avg_cost_after": 3.0218
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2025",
         "label": "2025",
         "start_date": "2025-01-02",
         "end_date": "2025-12-31",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 5.3833,
         "end_capital_pool": 0.0,
         "end_shares": 68447.9461,
         "end_avg_cost": 3.5063,
         "end_market_value": 368478.11,
         "end_total_assets": 368478.11,
-        "realized_pnl": 0,
-        "unrealized_pnl": 128478.11,
-        "year_gain": 128478.11,
         "return_pct": 53.53,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2025-01-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.4833,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 5733.4566,
-            "avg_cost_after": 3.4883
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-02-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.4062,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 11596.6612,
-            "avg_cost_after": 3.4493
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-03-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.4104,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 17452.7024,
-            "avg_cost_after": 3.4379
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.9604,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 24198.8948,
-            "avg_cost_after": 3.3059
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-05-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.6792,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 31653.2801,
-            "avg_cost_after": 3.1592
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-06-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 2.7354,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 38954.3764,
-            "avg_cost_after": 3.0805
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-07-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.2354,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 45127.1642,
-            "avg_cost_after": 3.1023
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-08-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.5771,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 50710.3556,
-            "avg_cost_after": 3.1552
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 3.7708,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 56006.6757,
-            "avg_cost_after": 3.2139
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-10-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 4.4417,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 60503.0826,
-            "avg_cost_after": 3.3056
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-11-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 5.2042,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 64340.6884,
-            "avg_cost_after": 3.4193
+            "invested_amount": 20000.0
           },
           {
             "date": "2025-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 4.8625,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 68447.9461,
-            "avg_cost_after": 3.5063
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       },
       {
         "key": "2026",
         "label": "2026",
         "start_date": "2026-01-02",
         "end_date": "2026-12-22",
-        "monthly_deposit": 20000.0,
-        "months_deposited": 12,
         "total_deposits": 240000.0,
+        "months_deposited": 12,
         "end_close": 7.79,
         "end_capital_pool": 0.0,
         "end_shares": 26402.9003,
         "end_avg_cost": 9.0899,
         "end_market_value": 205678.59,
         "end_total_assets": 205678.59,
-        "realized_pnl": 0,
-        "unrealized_pnl": -34321.41,
-        "year_gain": -34321.41,
         "return_pct": -14.3,
+        "num_buys": 12,
+        "num_sells": 0,
+        "num_completed_rounds": 0,
         "trades": [
           {
             "date": "2026-01-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 5.5708,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 3585.0185,
-            "avg_cost_after": 5.5788
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-02-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 6.3583,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 6726.0209,
-            "avg_cost_after": 5.9471
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-03-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 7.8083,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 9283.7423,
-            "avg_cost_after": 6.4629
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-04-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 6.8417,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 12202.8468,
-            "avg_cost_after": 6.5558
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-05-04",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 10.1417,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 14172.1031,
-            "avg_cost_after": 7.0561
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-06-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 12.5687,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 15761.0869,
-            "avg_cost_after": 7.6137
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-07-07",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 12.23,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 17394.0829,
-            "avg_cost_after": 8.0487
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-08-03",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 10.56,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 19285.3273,
-            "avg_cost_after": 8.2965
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-09-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 12.31,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 20907.7107,
-            "avg_cost_after": 8.6093
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-10-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 13.1,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 22432.2558,
-            "avg_cost_after": 8.9157
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-11-02",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 11.17,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 24220.2183,
-            "avg_cost_after": 9.0833
+            "invested_amount": 20000.0
           },
           {
             "date": "2026-12-01",
             "action": "BUY_TRANCHE_2",
             "action_zh": "每月投入",
             "price": 9.15,
-            "invested_amount": 20000.0,
-            "capital_after": 0.0,
-            "shares_after": 26402.9003,
-            "avg_cost_after": 9.0899
+            "invested_amount": 20000.0
           }
-        ],
-        "rounds": []
+        ]
       }
     ]
   },
-  "updated_at": "2026-12-22T17:06:28Z"
+  "updated_at": "2026-12-22T17:12:53Z"
 }

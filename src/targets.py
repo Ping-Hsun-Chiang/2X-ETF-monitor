@@ -13,11 +13,7 @@ from typing import Optional
 
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-TARGETS_JSON = PROJECT_ROOT / "targets.json"
-
-BENCHMARK_RAW_CSV = PROJECT_ROOT / "data" / "_shared" / "0050_raw.csv"
-
+from .config import DATA_DIR, DOCS_DIR, TARGETS_JSON
 
 @dataclass(frozen=True)
 class Target:
@@ -33,19 +29,15 @@ class Target:
 
     @property
     def raw_csv(self) -> Path:
-        return PROJECT_ROOT / "data" / self.id / "raw" / f"{self.id}_raw.csv"
+        return DATA_DIR / self.id / "raw" / f"{self.id}_raw.csv"
 
     @property
     def adjusted_csv(self) -> Path:
-        return PROJECT_ROOT / "data" / self.id / "adjusted" / f"{self.id}.csv"
-
-    @property
-    def reports_dir(self) -> Path:
-        return PROJECT_ROOT / "reports" / self.id
+        return DATA_DIR / self.id / "adjusted" / f"{self.id}.csv"
 
     @property
     def docs_dir(self) -> Path:
-        return PROJECT_ROOT / "docs" / self.id
+        return DOCS_DIR / self.id
 
 
 def _load_config() -> dict:

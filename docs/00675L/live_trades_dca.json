@@ -1,60 +1,71 @@
 {
   "stock_id": "00675L",
+  "as_of_date": "2026-12-22",
   "strategy": "DCA",
   "live_start_date": "2026-07-13",
-  "as_of_date": "2026-12-22",
+  "summary": {
+    "num_completed_rounds": 0,
+    "total_realized_pnl": 0,
+    "total_deposits": 120000.0,
+    "capital_pool": 0.0,
+    "market_value": 81908.38,
+    "total_assets": 81908.38,
+    "current_open_pnl": -38091.62
+  },
   "trades": [
     {
       "date": "2026-07-13",
-      "invested": 20000.0,
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "每月投入",
       "price": 319.5,
-      "shares_bought": 62.5087,
-      "total_shares_after": 62.5087
+      "invested_amount": 20000.0
     },
     {
       "date": "2026-08-03",
-      "invested": 20000.0,
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "每月投入",
       "price": 280.1,
-      "shares_bought": 71.3015,
-      "total_shares_after": 133.8102
+      "invested_amount": 20000.0
     },
     {
       "date": "2026-09-01",
-      "invested": 20000.0,
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "每月投入",
       "price": 327.35,
-      "shares_bought": 61.0097,
-      "total_shares_after": 194.8199
+      "invested_amount": 20000.0
     },
     {
       "date": "2026-10-01",
-      "invested": 20000.0,
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "每月投入",
       "price": 347.15,
-      "shares_bought": 57.53,
-      "total_shares_after": 252.3499
+      "invested_amount": 20000.0
     },
     {
       "date": "2026-11-02",
-      "invested": 20000.0,
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "每月投入",
       "price": 294.9,
-      "shares_bought": 67.7231,
-      "total_shares_after": 320.073
+      "invested_amount": 20000.0
     },
     {
       "date": "2026-12-01",
-      "invested": 20000.0,
+      "action": "BUY_TRANCHE_2",
+      "action_zh": "每月投入",
       "price": 238.0,
-      "shares_bought": 83.914,
-      "total_shares_after": 403.9871
+      "invested_amount": 20000.0
     }
   ],
+  "rounds": [],
   "current_round": {
-    "position_taken": "FULL",
+    "entry_date": "2026-07-13",
     "shares": 403.9871,
-    "avg_cost": 297.0392
-  },
-  "summary": {
-    "total_deposits": 120000.0,
+    "avg_cost": 297.0392,
+    "total_invested": 120000.0,
     "market_value": 81908.38,
-    "total_assets": 81908.38
-  }
+    "current_pnl": -38091.62,
+    "current_pnl_pct": -31.74,
+    "position_taken": "FULL"
+  },
+  "updated_at": "2026-12-22T17:12:55Z"
 }

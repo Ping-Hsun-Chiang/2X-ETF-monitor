@@ -105,11 +105,10 @@ class ComparisonPage extends Page {
       ['期末持股市值', Format.number(r.end_market_value)],
       ['成本均價（還原）', r.end_avg_cost ? Format.price(r.end_avg_cost) : '-'],
     ]));
-    const names = { BUY_TRANCHE_1: '第一批買進', BUY_TRANCHE_2: '加碼買進', ALERT_MA60: 'MA60 警戒', SELL_ALL: '全數出場' };
     this.html('detail-trades', r.trades.length ? r.trades.map((t) => `
       <li class="trade-item ${SIGNAL_CLASS[t.action] || 'none'}">
         <div class="trade-date">${t.date}</div>
-        <div class="trade-action">${names[t.action]}${t.invested > 0 ? `｜投入 ${Format.number(t.invested)}` : t.invested < 0 ? `｜收回 ${Format.number(-t.invested)}` : ''}</div>
+        <div class="trade-action">${t.action_zh}${t.invested_amount > 0 ? `｜投入 ${Format.number(t.invested_amount)}` : t.invested_amount < 0 ? `｜收回 ${Format.number(-t.invested_amount)}` : ''}</div>
         <div class="trade-price">@ ${Format.price(t.price)}</div>
       </li>`).join('') : '<li class="empty-placeholder">本年沒有觸發交易</li>');
     this.html('detail-rounds', r.rounds.length ? r.rounds.map((x) => `
