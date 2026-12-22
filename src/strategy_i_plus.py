@@ -1,4 +1,4 @@
-"""Strategy VI: strategy I, but a FULL position keeps investing later deposits.
+"""Strategy I+: strategy I, but a FULL position keeps investing later deposits.
 
 The MA20 add-on tranche can re-fire after the position is already FULL, so new monthly
 money keeps averaging down while price stays below MA20 instead of sitting in the capital
@@ -23,7 +23,7 @@ from .strategy import (
 )
 
 
-def next_action_vi(
+def next_action_i_plus(
     position: Position,
     close: float,
     ma5: float,
@@ -47,7 +47,7 @@ def next_action_vi(
     return action
 
 
-def describe_next_actions_vi(
+def describe_next_actions_i_plus(
     position: Position,
     close: float,
     ma5: float,
@@ -64,14 +64,14 @@ def describe_next_actions_vi(
         position, close, ma5, ma20, ma60, avg_cost, capital_pool, ma60_already_alerted)
 
 
-def run_backtest_vi(
+def run_backtest_i_plus(
     df: pd.DataFrame,
     start_date: Optional[pd.Timestamp] = None,
     initial_capital: float = 0.0,
     monthly_deposit: float = MONTHLY_DEPOSIT,
     lag: int = 0,
 ) -> BacktestResult:
-    """Strategy VI backtest. Returns BacktestResult compatible with strategy I result."""
+    """Strategy I+ backtest. Returns BacktestResult compatible with strategy I result."""
     return run_backtest(
         df, start_date=start_date, initial_capital=initial_capital,
-        monthly_deposit=monthly_deposit, lag=lag, next_action_fn=next_action_vi)
+        monthly_deposit=monthly_deposit, lag=lag, next_action_fn=next_action_i_plus)

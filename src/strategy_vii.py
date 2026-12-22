@@ -1,4 +1,4 @@
-"""Strategy VII: strategy VI's entry/add rules + month-end deployment + trailing-stop
+"""Strategy VII: strategy I+'s entry/add rules + month-end deployment + trailing-stop
 exit, backtested with NEXT-DAY execution (no look-ahead).
 
 Why: the user can only act the trading day *after* the daily update (which runs after
@@ -16,7 +16,7 @@ Rules (decided on each day's close, executed the next trading day):
                   than TRAIL_DROP (5%) below that peak → SELL_ALL. No adds while trailing.
   No stop-loss: a losing position is held and averaged down by later deposits.
 
-Funding model is identical to strategies I / VI: 20K deposited into the capital pool on
+Funding model is identical to strategies I / I+: 20K deposited into the capital pool on
 the first trading day of every month.
 """
 from __future__ import annotations

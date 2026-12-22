@@ -13,7 +13,7 @@ import pandas as pd
 
 from .costs import buy_shares, sell_proceeds
 from .backtest import run_backtest
-from .strategy_vi import run_backtest_vi
+from .strategy_i_plus import run_backtest_i_plus
 from .strategy_vii import run_backtest_vii
 from .strategy import MONTHLY_DEPOSIT, add_moving_averages
 
@@ -83,8 +83,8 @@ STRATEGIES_META = [
 
 STRATEGIES_META += [
     {
-        "key": "VI", "name": "策略 VI", "subtitle": "同策略 I · 滿倉後新資金照樣加碼",
-        "kind": "VI",
+        "key": "I+", "name": "策略 I+", "subtitle": "同策略 I · 滿倉後新資金照樣加碼",
+        "kind": "I_PLUS",
         "params": {"exit_pct": 7.5},
         "description": [
             "進出場同策略 I",
@@ -101,7 +101,7 @@ STRATEGIES_META += [
         ],
     },
 ]
-STRATEGIES_META.sort(key=lambda m: ["I", "II", "III", "III+", "IV", "V", "VI", "VII"].index(m["key"]))
+STRATEGIES_META.sort(key=lambda m: ["I", "I+", "II", "III", "III+", "IV", "V", "VII"].index(m["key"]))
 
 YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
 
@@ -378,8 +378,8 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
         for meta in STRATEGIES_META:
             if meta["kind"] == "MA":
                 r = _run_strategy_i(df_ma, year_df)
-            elif meta["kind"] == "VI":
-                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_vi)
+            elif meta["kind"] == "I_PLUS":
+                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_i_plus)
             elif meta["kind"] == "VII":
                 r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_vii)
             else:

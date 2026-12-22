@@ -22,7 +22,7 @@ from .calendar_tw import load_calendar
 from .fetch_data import request_finmind
 from .strategy import LIVE_START_DATE, MONTHLY_DEPOSIT
 from .strategy_iii import run_backtest_iii
-from .strategy_vi import run_backtest_vi
+from .strategy_i_plus import run_backtest_i_plus
 from .strategy_vii import run_backtest_vii
 from .targets import Target
 
@@ -362,7 +362,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
     b = _buy_and_hold(df_target_adjusted)
     c = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest(df, lag=1, **kw))
     d = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, **kw))
-    f = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_vi(df, lag=1, **kw))
+    f = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_i_plus(df, lag=1, **kw))
     g = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_iii(df, lag=1, refire=True, **kw))
     e = _strategy_run(df_target_adjusted, lambda df, **kw: run_backtest_vii(df, calendar=load_calendar(), **kw))
 
@@ -428,9 +428,9 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
             **e,
         },
         {
-            "key": "F", "name": "策略 VI 持續操作",
-            "target": target.id, "target_name": f"策略 VI 於 {target.id} 持續操作",
-            "kind": "strategy_vi",
+            "key": "F", "name": "策略 I+ 持續操作",
+            "target": target.id, "target_name": f"策略 I+ 於 {target.id} 持續操作",
+            "kind": "strategy_i_plus",
             "description": [
                 "進出場同策略 I，但滿倉後新入金在收盤 < MA20 時照樣加碼",
                 "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",

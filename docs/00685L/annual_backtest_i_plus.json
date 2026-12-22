@@ -1,6 +1,6 @@
 {
   "stock_id": "00685L",
-  "strategy": "VI",
+  "strategy": "I+",
   "monthly_deposit": 20000.0,
   "start_date": "2017-03-30",
   "end_date": "2026-12-22",
@@ -2949,5 +2949,5 @@
       "rounds": []
     }
   ],
-  "updated_at": "2026-12-22T16:26:50Z"
+  "updated_at": "2026-12-22T16:34:25Z"
 }

@@ -5,7 +5,7 @@ const STRATEGY_COLORS = {
   IV: '#a855f7',
   V: '#dc2626',
   VII: '#059669',
-  VI: '#0891b2',
+  'I+': '#0891b2',
   'III+': '#b45309',
 };
 

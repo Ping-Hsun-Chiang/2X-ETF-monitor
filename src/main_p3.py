@@ -33,7 +33,7 @@ from .strategy import (
     describe_next_actions,
 )
 from .strategy_iii import describe_next_actions_iii, run_backtest_iii
-from .strategy_vi import describe_next_actions_vi, run_backtest_vi
+from .strategy_i_plus import describe_next_actions_i_plus, run_backtest_i_plus
 from .strategy_vii import (
     TRAIL_ACTIVATE,
     TRAIL_DROP,
@@ -186,16 +186,16 @@ ACTION_SHORT_ZH_PLUS = {
 
 
 def _write_plus_outputs(adjusted: pd.DataFrame, raw: pd.DataFrame, target: Target) -> None:
-    """Strategies VI / III+: like I / III, but a FULL position keeps investing new deposits
+    """Strategies I+ / III+: like I / III, but a FULL position keeps investing new deposits
     whenever the add-on condition fires again. Writes latest / live_trades / annual JSON."""
     for key, suffix, fn, signal_map in (
-        ("VI", "vi", run_backtest_vi, SIGNAL_ZH),
+        ("I+", "i_plus", run_backtest_i_plus, SIGNAL_ZH),
         ("III+", "iii_plus", partial(run_backtest_iii, refire=True), SIGNAL_ZH_III),
     ):
         result = fn(adjusted, start_date=LIVE_START_DATE)
         state = build_latest_state(result)
-        if key == "VI":
-            hints = describe_next_actions_vi(
+        if key == "I+":
+            hints = describe_next_actions_i_plus(
                 state.position, state.close, state.ma5, state.ma20, state.ma60,
                 state.avg_cost, state.capital_pool, state.ma60_alerted_this_round)
         else:
