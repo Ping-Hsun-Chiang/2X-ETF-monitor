@@ -8,7 +8,7 @@ Five scenarios, all with monthly 20K deposit:
   E. Strategy VII applied to the target continuously (MA + month-end deploy + trailing stop)
 
 C / D / E all use NEXT-DAY execution (signal on day t's close, fill at day t+1's close),
-since the signal is only known after the close. No trading costs are deducted.
+since the signal is only known after the close. Trading costs (see src/costs.py) are deducted in every scenario.
 """
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from typing import Any, Callable, Optional
 
 import pandas as pd
 
+from .costs import buy_shares, net_dividend
 from .backtest import run_backtest
 from .calendar_tw import load_calendar
 from .fetch_data import request_finmind
@@ -129,7 +130,7 @@ def _buy_and_hold_0050(df: pd.DataFrame,
 
         # 除息日：pending_cash += shares × 每股配息
         if date in ex_dates and shares > 0:
-            div_amount = shares * ex_dates[date]
+            div_amount = net_dividend(shares * ex_dates[date])
             pending_cash += div_amount
             total_dividends_received += div_amount
             dividends_log.append({
@@ -144,7 +145,7 @@ def _buy_and_hold_0050(df: pd.DataFrame,
         ym = (date.year, date.month)
         if ym != last_deposit_month:
             invest = deposit + pending_cash
-            new_shares = invest / close
+            new_shares = buy_shares(invest, close)
             shares += new_shares
             total_deposits += deposit  # 只計月度入金作為「本金」
             trades.append({
@@ -212,7 +213,7 @@ def _buy_and_hold(df: pd.DataFrame, deposit: float = MONTHLY_DEPOSIT,
 
         ym = (date.year, date.month)
         if ym != last_deposit_month:
-            new_shares = deposit / close
+            new_shares = buy_shares(deposit, close)
             shares += new_shares
             total_deposits += deposit
             last_deposit_month = ym
@@ -349,6 +350,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 "**配息**於除息日累積為 pending_cash",
                 "**下個月月初**跟著月度 20,000 一起投入",
                 "**分割日**：實際持有股數自動 × ratio（例如 2025-06-18 1:4 分割 → shares × 4）",
+                "已扣買進手續費 0.1425%（最低 20 元）；配息單筆達 2 萬元扣 2.11% 健保補充保費",
             ],
             **(a or {}),
         },
@@ -360,6 +362,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 f"每月第 1 個交易日、把 20,000 全部投入 {target.id}",
                 "不停損、不停利、單純累積持股（分割還原後）",
                 "反映「無腦定期定額槓桿 ETF」的表現",
+                "已扣買進手續費 0.1425%（最低 20 元）",
             ],
             **(b or {}),
         },
@@ -371,7 +374,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 f"從 2021 起、按策略 I (MA5/MA20/MA60、+7.5% 出) 持續操作 {target.id}",
                 "每月月初入金 20,000 到資本池",
                 "不因年底而間斷、跨年連續累積複利",
-                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（未計手續費與證交稅）",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
             ],
             **c,
         },
@@ -383,7 +386,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
                 f"從 2021 起、按策略 III (單日跌 1%/3%、+3% 出) 持續操作 {target.id}",
                 "每月月初入金 20,000 到資本池",
                 "不因年底而間斷、跨年連續累積複利",
-                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（未計手續費與證交稅）",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
             ],
             **d,
         },
@@ -394,7 +397,7 @@ def compute_dca_comparison(df_target_adjusted: pd.DataFrame,
             "description": [
                 f"從 2021 起、按策略 VII (MA5/MA20 進場加碼、月底資金全投入、+7.5% 後移動停利回落 5% 出) 持續操作 {target.id}",
                 "每月月初入金 20,000 到資本池；有持股時資金不閒置",
-                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（未計手續費與證交稅）",
+                "**隔天成交**：收盤出訊號、下一個交易日收盤價成交（已扣手續費與證交稅）",
             ],
             **e,
         },

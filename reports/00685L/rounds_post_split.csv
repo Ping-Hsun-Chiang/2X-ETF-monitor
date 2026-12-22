@@ -1,1 +1,2 @@
 entry_date,exit_date,days_held,initial_capital,entry_avg_price,exit_price,position_taken,total_invested,total_proceeds,pnl,pnl_pct,capital_after,ma60_alerted
+2026-07-07,2026-10-05,90,20000.0,12.2545,13.76,FULL,20000.0,22402.58,2402.58,12.01,82402.58,True

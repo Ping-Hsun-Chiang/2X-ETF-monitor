@@ -37,14 +37,14 @@
       "total_deposits": 240000.0,
       "end_close": 17.97,
       "end_capital_pool": 0.0,
-      "end_shares": 11565.8164,
-      "end_avg_cost": 20.9159,
-      "end_market_value": 207837.72,
-      "end_total_assets": 207837.72,
-      "realized_pnl": 1908.96,
-      "unrealized_pnl": -34071.24,
-      "year_gain": -32162.28,
-      "return_pct": -13.4,
+      "end_shares": 11535.6303,
+      "end_avg_cost": 20.9428,
+      "end_market_value": 207295.28,
+      "end_total_assets": 207295.28,
+      "realized_pnl": 1587.95,
+      "unrealized_pnl": -34292.67,
+      "year_gain": -32704.72,
+      "return_pct": -13.63,
       "trades": [
         {
           "date": "2015-01-30",
@@ -53,8 +53,8 @@
           "price": 22.0,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 454.5455,
-          "avg_cost_after": 22.0
+          "shares_after": 453.6364,
+          "avg_cost_after": 22.0441
         },
         {
           "date": "2015-02-26",
@@ -63,8 +63,8 @@
           "price": 23.2,
           "invested_amount": 30000.0,
           "capital_after": 0.0,
-          "shares_after": 1747.6489,
-          "avg_cost_after": 22.8879
+          "shares_after": 1744.8998,
+          "avg_cost_after": 22.924
         },
         {
           "date": "2015-03-11",
@@ -73,8 +73,8 @@
           "price": 22.6,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2632.6047,
-          "avg_cost_after": 22.7911
+          "shares_after": 2628.5962,
+          "avg_cost_after": 22.8259
         },
         {
           "date": "2015-04-02",
@@ -83,16 +83,16 @@
           "price": 22.85,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3507.8782,
-          "avg_cost_after": 22.8058
+          "shares_after": 3502.6243,
+          "avg_cost_after": 22.84
         },
         {
           "date": "2015-05-08",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 23.35,
-          "invested_amount": -81908.96,
-          "capital_after": 101908.96,
+          "invested_amount": -81587.95,
+          "capital_after": 101587.95,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -101,20 +101,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 23.34,
-          "invested_amount": 50954.48,
-          "capital_after": 50954.48,
-          "shares_after": 2183.1396,
-          "avg_cost_after": 23.34
+          "invested_amount": 50793.97,
+          "capital_after": 50793.97,
+          "shares_after": 2173.166,
+          "avg_cost_after": 23.3733
         },
         {
           "date": "2015-05-12",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 23.36,
-          "invested_amount": 50954.48,
+          "invested_amount": 50793.97,
           "capital_after": 0.0,
-          "shares_after": 4364.41,
-          "avg_cost_after": 23.35
+          "shares_after": 4344.4714,
+          "avg_cost_after": 23.3833
         },
         {
           "date": "2015-06-02",
@@ -123,8 +123,8 @@
           "price": 22.95,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 5235.8697,
-          "avg_cost_after": 23.2834
+          "shares_after": 5214.691,
+          "avg_cost_after": 23.3164
         },
         {
           "date": "2015-07-09",
@@ -133,8 +133,8 @@
           "price": 20.4,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 6216.2619,
-          "avg_cost_after": 22.8287
+          "shares_after": 6193.6881,
+          "avg_cost_after": 22.86
         },
         {
           "date": "2015-08-04",
@@ -143,8 +143,8 @@
           "price": 19.11,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 7262.8344,
-          "avg_cost_after": 22.2928
+          "shares_after": 7238.7713,
+          "avg_cost_after": 22.3226
         },
         {
           "date": "2015-09-02",
@@ -153,8 +153,8 @@
           "price": 17.01,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 8438.6133,
-          "avg_cost_after": 21.5567
+          "shares_after": 8412.8772,
+          "avg_cost_after": 21.5845
         },
         {
           "date": "2015-10-30",
@@ -163,8 +163,8 @@
           "price": 19.46,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 9466.3625,
-          "avg_cost_after": 21.3291
+          "shares_after": 9439.164,
+          "avg_cost_after": 21.3565
         },
         {
           "date": "2015-11-10",
@@ -173,8 +173,8 @@
           "price": 19.27,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 10504.2453,
-          "avg_cost_after": 21.1256
+          "shares_after": 10475.5698,
+          "avg_cost_after": 21.1528
         },
         {
           "date": "2015-12-02",
@@ -183,8 +183,8 @@
           "price": 18.84,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 11565.8164,
-          "avg_cost_after": 20.9159
+          "shares_after": 11535.6303,
+          "avg_cost_after": 20.9428
         }
       ],
       "rounds": [
@@ -194,11 +194,11 @@
           "days_held": 98,
           "initial_capital": 20000.0,
           "total_invested": 80000.0,
-          "total_proceeds": 81908.96,
-          "entry_avg_price": 22.8058,
+          "total_proceeds": 81587.95,
+          "entry_avg_price": 22.84,
           "exit_price": 23.35,
-          "pnl": 1908.96,
-          "pnl_pct": 2.39,
+          "pnl": 1587.95,
+          "pnl_pct": 1.98,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -214,14 +214,14 @@
       "total_deposits": 240000.0,
       "end_close": 25.01,
       "end_capital_pool": 0.0,
-      "end_shares": 11481.3736,
-      "end_avg_cost": 24.6443,
-      "end_market_value": 287149.15,
-      "end_total_assets": 287149.15,
-      "realized_pnl": 42950.65,
-      "unrealized_pnl": 4198.51,
-      "year_gain": 47149.15,
-      "return_pct": 19.65,
+      "end_shares": 11376.4982,
+      "end_avg_cost": 24.6797,
+      "end_market_value": 284526.22,
+      "end_total_assets": 284526.22,
+      "realized_pnl": 40768.21,
+      "unrealized_pnl": 3758.01,
+      "year_gain": 44526.22,
+      "return_pct": 18.55,
       "trades": [
         {
           "date": "2016-01-05",
@@ -230,8 +230,8 @@
           "price": 16.94,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 590.3188,
-          "avg_cost_after": 16.94
+          "shares_after": 589.1381,
+          "avg_cost_after": 16.9739
         },
         {
           "date": "2016-01-06",
@@ -240,16 +240,16 @@
           "price": 16.63,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 1191.6417,
-          "avg_cost_after": 16.7836
+          "shares_after": 1189.2584,
+          "avg_cost_after": 16.8172
         },
         {
           "date": "2016-04-07",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 18.83,
-          "invested_amount": -22438.61,
-          "capital_after": 82438.61,
+          "invested_amount": -22339.43,
+          "capital_after": 82339.43,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -258,20 +258,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 19.05,
-          "invested_amount": 41219.31,
-          "capital_after": 41219.31,
-          "shares_after": 2163.7431,
-          "avg_cost_after": 19.05
+          "invested_amount": 41169.72,
+          "capital_after": 41169.72,
+          "shares_after": 2158.0647,
+          "avg_cost_after": 19.0771
         },
         {
           "date": "2016-04-11",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 19.26,
-          "invested_amount": 41219.31,
+          "invested_amount": 41169.72,
           "capital_after": 0.0,
-          "shares_after": 4303.894,
-          "avg_cost_after": 19.1544
+          "shares_after": 4292.599,
+          "avg_cost_after": 19.1817
         },
         {
           "date": "2016-05-04",
@@ -280,16 +280,16 @@
           "price": 17.6,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 5440.2577,
-          "avg_cost_after": 18.8297
+          "shares_after": 5427.3457,
+          "avg_cost_after": 18.8563
         },
         {
           "date": "2016-06-17",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 19.61,
-          "invested_amount": -106683.45,
-          "capital_after": 126683.45,
+          "invested_amount": -106172.16,
+          "capital_after": 126172.16,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -298,20 +298,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 19.34,
-          "invested_amount": 63341.73,
-          "capital_after": 63341.73,
-          "shares_after": 3275.1668,
-          "avg_cost_after": 19.34
+          "invested_amount": 63086.08,
+          "capital_after": 63086.08,
+          "shares_after": 3257.3065,
+          "avg_cost_after": 19.3676
         },
         {
           "date": "2016-06-28",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 19.54,
-          "invested_amount": 63341.73,
+          "invested_amount": 63086.08,
           "capital_after": 0.0,
-          "shares_after": 6516.811,
-          "avg_cost_after": 19.4395
+          "shares_after": 6481.2731,
+          "avg_cost_after": 19.4672
         },
         {
           "date": "2016-07-07",
@@ -320,16 +320,16 @@
           "price": 20.41,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 7496.7228,
-          "avg_cost_after": 19.5663
+          "shares_after": 7459.7906,
+          "avg_cost_after": 19.5947
         },
         {
           "date": "2016-08-23",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 23.44,
-          "invested_amount": -175723.18,
-          "capital_after": 195723.18,
+          "invested_amount": -174433.46,
+          "capital_after": 194433.46,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -338,20 +338,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 23.86,
-          "invested_amount": 97861.59,
-          "capital_after": 97861.59,
-          "shares_after": 4101.4917,
-          "avg_cost_after": 23.86
+          "invested_amount": 97216.73,
+          "capital_after": 97216.73,
+          "shares_after": 4068.667,
+          "avg_cost_after": 23.894
         },
         {
           "date": "2016-08-31",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 23.47,
-          "invested_amount": 97861.59,
+          "invested_amount": 97216.73,
           "capital_after": 0.0,
-          "shares_after": 8271.1376,
-          "avg_cost_after": 23.6634
+          "shares_after": 8204.9428,
+          "avg_cost_after": 23.6971
         },
         {
           "date": "2016-09-02",
@@ -360,16 +360,16 @@
           "price": 23.19,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 9133.5783,
-          "avg_cost_after": 23.6187
+          "shares_after": 9066.1563,
+          "avg_cost_after": 23.6521
         },
         {
           "date": "2016-11-03",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 24.41,
-          "invested_amount": -222950.65,
-          "capital_after": 262950.65,
+          "invested_amount": -220768.21,
+          "capital_after": 260768.21,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -378,20 +378,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 24.26,
-          "invested_amount": 131475.32,
-          "capital_after": 131475.32,
-          "shares_after": 5419.428,
-          "avg_cost_after": 24.26
+          "invested_amount": 130384.11,
+          "capital_after": 130384.11,
+          "shares_after": 5366.8002,
+          "avg_cost_after": 24.2946
         },
         {
           "date": "2016-11-07",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 24.98,
-          "invested_amount": 131475.32,
+          "invested_amount": 130384.11,
           "capital_after": 0.0,
-          "shares_after": 10682.6515,
-          "avg_cost_after": 24.6147
+          "shares_after": 10578.9128,
+          "avg_cost_after": 24.6498
         },
         {
           "date": "2016-12-20",
@@ -400,8 +400,8 @@
           "price": 25.04,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 11481.3736,
-          "avg_cost_after": 24.6443
+          "shares_after": 11376.4982,
+          "avg_cost_after": 24.6797
         }
       ],
       "rounds": [
@@ -411,11 +411,11 @@
           "days_held": 93,
           "initial_capital": 20000.0,
           "total_invested": 20000.0,
-          "total_proceeds": 22438.61,
-          "entry_avg_price": 16.7836,
+          "total_proceeds": 22339.43,
+          "entry_avg_price": 16.8172,
           "exit_price": 18.83,
-          "pnl": 2438.61,
-          "pnl_pct": 12.19,
+          "pnl": 2339.43,
+          "pnl_pct": 11.7,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -423,13 +423,13 @@
           "entry_date": "2016-04-08",
           "exit_date": "2016-06-17",
           "days_held": 70,
-          "initial_capital": 82438.61,
-          "total_invested": 102438.61,
-          "total_proceeds": 106683.45,
-          "entry_avg_price": 18.8297,
+          "initial_capital": 82339.43,
+          "total_invested": 102339.43,
+          "total_proceeds": 106172.16,
+          "entry_avg_price": 18.8563,
           "exit_price": 19.61,
-          "pnl": 4244.84,
-          "pnl_pct": 4.14,
+          "pnl": 3832.72,
+          "pnl_pct": 3.75,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -437,13 +437,13 @@
           "entry_date": "2016-06-27",
           "exit_date": "2016-08-23",
           "days_held": 57,
-          "initial_capital": 126683.45,
-          "total_invested": 146683.45,
-          "total_proceeds": 175723.18,
-          "entry_avg_price": 19.5663,
+          "initial_capital": 126172.16,
+          "total_invested": 146172.16,
+          "total_proceeds": 174433.46,
+          "entry_avg_price": 19.5947,
           "exit_price": 23.44,
-          "pnl": 29039.73,
-          "pnl_pct": 19.8,
+          "pnl": 28261.31,
+          "pnl_pct": 19.33,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -451,13 +451,13 @@
           "entry_date": "2016-08-25",
           "exit_date": "2016-11-03",
           "days_held": 70,
-          "initial_capital": 195723.18,
-          "total_invested": 215723.18,
-          "total_proceeds": 222950.65,
-          "entry_avg_price": 23.6187,
+          "initial_capital": 194433.46,
+          "total_invested": 214433.46,
+          "total_proceeds": 220768.21,
+          "entry_avg_price": 23.6521,
           "exit_price": 24.41,
-          "pnl": 7227.47,
-          "pnl_pct": 3.35,
+          "pnl": 6334.75,
+          "pnl_pct": 2.95,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -473,14 +473,14 @@
       "total_deposits": 240000.0,
       "end_close": 34.97,
       "end_capital_pool": 0.0,
-      "end_shares": 7595.6926,
-      "end_avg_cost": 35.1381,
-      "end_market_value": 265621.37,
-      "end_total_assets": 265621.37,
-      "realized_pnl": 26898.03,
-      "unrealized_pnl": -1276.66,
-      "year_gain": 25621.37,
-      "return_pct": 10.68,
+      "end_shares": 7548.4207,
+      "end_avg_cost": 35.1881,
+      "end_market_value": 263968.27,
+      "end_total_assets": 263968.27,
+      "realized_pnl": 25614.94,
+      "unrealized_pnl": -1646.67,
+      "year_gain": 23968.27,
+      "return_pct": 9.99,
       "trades": [
         {
           "date": "2017-01-12",
@@ -489,8 +489,8 @@
           "price": 25.9,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 386.1004,
-          "avg_cost_after": 25.9
+          "shares_after": 385.3282,
+          "avg_cost_after": 25.9519
         },
         {
           "date": "2017-01-24",
@@ -499,8 +499,8 @@
           "price": 26.05,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 769.9775,
-          "avg_cost_after": 25.9748
+          "shares_after": 768.4376,
+          "avg_cost_after": 26.0268
         },
         {
           "date": "2017-02-24",
@@ -509,8 +509,8 @@
           "price": 27.54,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1496.194,
-          "avg_cost_after": 26.7345
+          "shares_after": 1493.6206,
+          "avg_cost_after": 26.7806
         },
         {
           "date": "2017-03-06",
@@ -519,8 +519,8 @@
           "price": 26.94,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2238.5845,
-          "avg_cost_after": 26.8027
+          "shares_after": 2234.9547,
+          "avg_cost_after": 26.8462
         },
         {
           "date": "2017-04-12",
@@ -529,16 +529,16 @@
           "price": 27.98,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2953.3807,
-          "avg_cost_after": 27.0876
+          "shares_after": 2948.7339,
+          "avg_cost_after": 27.1303
         },
         {
           "date": "2017-08-15",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 33.56,
-          "invested_amount": -99115.46,
-          "capital_after": 179115.46,
+          "invested_amount": -98719.53,
+          "capital_after": 178719.53,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -547,20 +547,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 33.4,
-          "invested_amount": 89557.73,
-          "capital_after": 89557.73,
-          "shares_after": 2681.3691,
-          "avg_cost_after": 33.4
+          "invested_amount": 89359.77,
+          "capital_after": 89359.77,
+          "shares_after": 2671.635,
+          "avg_cost_after": 33.4476
         },
         {
           "date": "2017-08-17",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 33.95,
-          "invested_amount": 89557.73,
+          "invested_amount": 89359.77,
           "capital_after": 0.0,
-          "shares_after": 5319.2993,
-          "avg_cost_after": 33.6728
+          "shares_after": 5299.9887,
+          "avg_cost_after": 33.7207
         },
         {
           "date": "2017-09-21",
@@ -569,8 +569,8 @@
           "price": 35.16,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 5888.1275,
-          "avg_cost_after": 33.8164
+          "shares_after": 5868.0075,
+          "avg_cost_after": 33.8649
         },
         {
           "date": "2017-10-03",
@@ -579,16 +579,16 @@
           "price": 34.38,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 6469.8611,
-          "avg_cost_after": 33.8671
+          "shares_after": 6448.9133,
+          "avg_cost_after": 33.9157
         },
         {
           "date": "2017-12-01",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 35.07,
-          "invested_amount": -226898.03,
-          "capital_after": 266898.03,
+          "invested_amount": -225614.94,
+          "capital_after": 265614.94,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -597,20 +597,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 35.4,
-          "invested_amount": 133449.01,
-          "capital_after": 133449.01,
-          "shares_after": 3769.7461,
-          "avg_cost_after": 35.4
+          "invested_amount": 132807.47,
+          "capital_after": 132807.47,
+          "shares_after": 3746.285,
+          "avg_cost_after": 35.4504
         },
         {
           "date": "2017-12-05",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 34.88,
-          "invested_amount": 133449.01,
+          "invested_amount": 132807.47,
           "capital_after": 0.0,
-          "shares_after": 7595.6926,
-          "avg_cost_after": 35.1381
+          "shares_after": 7548.4207,
+          "avg_cost_after": 35.1881
         }
       ],
       "rounds": [
@@ -620,11 +620,11 @@
           "days_held": 215,
           "initial_capital": 20000.0,
           "total_invested": 80000.0,
-          "total_proceeds": 99115.46,
-          "entry_avg_price": 27.0876,
+          "total_proceeds": 98719.53,
+          "entry_avg_price": 27.1303,
           "exit_price": 33.56,
-          "pnl": 19115.46,
-          "pnl_pct": 23.89,
+          "pnl": 18719.53,
+          "pnl_pct": 23.4,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -632,13 +632,13 @@
           "entry_date": "2017-08-16",
           "exit_date": "2017-12-01",
           "days_held": 107,
-          "initial_capital": 179115.46,
-          "total_invested": 219115.46,
-          "total_proceeds": 226898.03,
-          "entry_avg_price": 33.8671,
+          "initial_capital": 178719.53,
+          "total_invested": 218719.53,
+          "total_proceeds": 225614.94,
+          "entry_avg_price": 33.9157,
           "exit_price": 35.07,
-          "pnl": 7782.57,
-          "pnl_pct": 3.55,
+          "pnl": 6895.41,
+          "pnl_pct": 3.15,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -654,14 +654,14 @@
       "total_deposits": 240000.0,
       "end_close": 31.34,
       "end_capital_pool": 0.0,
-      "end_shares": 6729.4744,
-      "end_avg_cost": 37.477,
-      "end_market_value": 210901.73,
-      "end_total_assets": 210901.73,
-      "realized_pnl": 12200.58,
-      "unrealized_pnl": -41298.85,
-      "year_gain": -29098.27,
-      "return_pct": -12.12,
+      "end_shares": 6696.8051,
+      "end_avg_cost": 37.5272,
+      "end_market_value": 209877.87,
+      "end_total_assets": 209877.87,
+      "realized_pnl": 11312.42,
+      "unrealized_pnl": -41434.55,
+      "year_gain": -30122.13,
+      "return_pct": -12.55,
       "trades": [
         {
           "date": "2018-01-11",
@@ -670,16 +670,16 @@
           "price": 35.99,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 277.855,
-          "avg_cost_after": 35.99
+          "shares_after": 277.2992,
+          "avg_cost_after": 36.0621
         },
         {
           "date": "2018-02-06",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 33.6,
-          "invested_amount": -9335.93,
-          "capital_after": 39335.93,
+          "invested_amount": -9287.94,
+          "capital_after": 39287.94,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -688,20 +688,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 34.7,
-          "invested_amount": 19667.96,
-          "capital_after": 19667.96,
-          "shares_after": 566.8001,
-          "avg_cost_after": 34.7
+          "invested_amount": 19643.97,
+          "capital_after": 19643.97,
+          "shares_after": 565.3031,
+          "avg_cost_after": 34.7494
         },
         {
           "date": "2018-02-08",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 34.78,
-          "invested_amount": 19667.96,
+          "invested_amount": 19643.97,
           "capital_after": 0.0,
-          "shares_after": 1132.2965,
-          "avg_cost_after": 34.74
+          "shares_after": 1129.3058,
+          "avg_cost_after": 34.7895
         },
         {
           "date": "2018-03-02",
@@ -710,16 +710,16 @@
           "price": 35.55,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1694.8844,
-          "avg_cost_after": 35.0088
+          "shares_after": 1691.0932,
+          "avg_cost_after": 35.0589
         },
         {
           "date": "2018-03-26",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 36.61,
-          "invested_amount": -62049.72,
-          "capital_after": 62049.72,
+          "invested_amount": -61760.79,
+          "capital_after": 61760.79,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -728,20 +728,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 37.61,
-          "invested_amount": 31024.86,
-          "capital_after": 31024.86,
-          "shares_after": 824.9098,
-          "avg_cost_after": 37.61
+          "invested_amount": 30880.39,
+          "capital_after": 30880.39,
+          "shares_after": 819.9003,
+          "avg_cost_after": 37.6636
         },
         {
           "date": "2018-03-29",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 36.53,
-          "invested_amount": 31024.86,
+          "invested_amount": 30880.39,
           "capital_after": 0.0,
-          "shares_after": 1674.2079,
-          "avg_cost_after": 37.0621
+          "shares_after": 1664.0408,
+          "avg_cost_after": 37.1149
         },
         {
           "date": "2018-04-03",
@@ -750,8 +750,8 @@
           "price": 36.25,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2225.932,
-          "avg_cost_after": 36.8608
+          "shares_after": 2214.9799,
+          "avg_cost_after": 36.9127
         },
         {
           "date": "2018-05-03",
@@ -760,8 +760,8 @@
           "price": 34.04,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2813.4761,
-          "avg_cost_after": 36.2718
+          "shares_after": 2801.6879,
+          "avg_cost_after": 36.3212
         },
         {
           "date": "2018-06-15",
@@ -770,8 +770,8 @@
           "price": 37.41,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3348.0925,
-          "avg_cost_after": 36.4535
+          "shares_after": 3335.5435,
+          "avg_cost_after": 36.504
         },
         {
           "date": "2018-07-03",
@@ -780,16 +780,16 @@
           "price": 36.2,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3900.5787,
-          "avg_cost_after": 36.4176
+          "shares_after": 3887.2435,
+          "avg_cost_after": 36.4682
         },
         {
           "date": "2018-08-14",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 39.02,
-          "invested_amount": -152200.58,
-          "capital_after": 172200.58,
+          "invested_amount": -151312.42,
+          "capital_after": 171312.42,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -798,20 +798,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 38.33,
-          "invested_amount": 86100.29,
-          "capital_after": 86100.29,
-          "shares_after": 2246.2899,
-          "avg_cost_after": 38.33
+          "invested_amount": 85656.21,
+          "capital_after": 85656.21,
+          "shares_after": 2231.5242,
+          "avg_cost_after": 38.3846
         },
         {
           "date": "2018-08-16",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 38.48,
-          "invested_amount": 86100.29,
+          "invested_amount": 85656.21,
           "capital_after": 0.0,
-          "shares_after": 4483.8234,
-          "avg_cost_after": 38.4049
+          "shares_after": 4454.3496,
+          "avg_cost_after": 38.4596
         },
         {
           "date": "2018-09-11",
@@ -820,8 +820,8 @@
           "price": 39.49,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 4990.2807,
-          "avg_cost_after": 38.515
+          "shares_after": 4960.0863,
+          "avg_cost_after": 38.5704
         },
         {
           "date": "2018-10-03",
@@ -830,8 +830,8 @@
           "price": 40.01,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 5490.1557,
-          "avg_cost_after": 38.6511
+          "shares_after": 5459.25,
+          "avg_cost_after": 38.7072
         },
         {
           "date": "2018-11-02",
@@ -840,8 +840,8 @@
           "price": 32.83,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 6099.3546,
-          "avg_cost_after": 38.0697
+          "shares_after": 6067.5821,
+          "avg_cost_after": 38.1227
         },
         {
           "date": "2018-12-07",
@@ -850,8 +850,8 @@
           "price": 31.74,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 6729.4744,
-          "avg_cost_after": 37.477
+          "shares_after": 6696.8051,
+          "avg_cost_after": 37.5272
         }
       ],
       "rounds": [
@@ -861,11 +861,11 @@
           "days_held": 26,
           "initial_capital": 20000.0,
           "total_invested": 10000.0,
-          "total_proceeds": 9335.93,
-          "entry_avg_price": 35.99,
+          "total_proceeds": 9287.94,
+          "entry_avg_price": 36.0621,
           "exit_price": 33.6,
-          "pnl": -664.07,
-          "pnl_pct": -6.64,
+          "pnl": -712.06,
+          "pnl_pct": -7.12,
           "position_taken": "HALF",
           "ma60_alerted": false
         },
@@ -873,13 +873,13 @@
           "entry_date": "2018-02-07",
           "exit_date": "2018-03-26",
           "days_held": 47,
-          "initial_capital": 39335.93,
-          "total_invested": 59335.93,
-          "total_proceeds": 62049.72,
-          "entry_avg_price": 35.0088,
+          "initial_capital": 39287.94,
+          "total_invested": 59287.94,
+          "total_proceeds": 61760.79,
+          "entry_avg_price": 35.0589,
           "exit_price": 36.61,
-          "pnl": 2713.79,
-          "pnl_pct": 4.57,
+          "pnl": 2472.85,
+          "pnl_pct": 4.17,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -887,13 +887,13 @@
           "entry_date": "2018-03-27",
           "exit_date": "2018-08-14",
           "days_held": 140,
-          "initial_capital": 62049.72,
-          "total_invested": 142049.72,
-          "total_proceeds": 152200.58,
-          "entry_avg_price": 36.4176,
+          "initial_capital": 61760.79,
+          "total_invested": 141760.79,
+          "total_proceeds": 151312.42,
+          "entry_avg_price": 36.4682,
           "exit_price": 39.02,
-          "pnl": 10150.86,
-          "pnl_pct": 7.15,
+          "pnl": 9551.63,
+          "pnl_pct": 6.74,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -909,14 +909,14 @@
       "total_deposits": 240000.0,
       "end_close": 53.55,
       "end_capital_pool": 80000.0,
-      "end_shares": 4438.6821,
-      "end_avg_cost": 38.2096,
-      "end_market_value": 237691.42,
-      "end_total_assets": 317691.42,
-      "realized_pnl": 9600.08,
-      "unrealized_pnl": 68091.35,
-      "year_gain": 77691.42,
-      "return_pct": 32.37,
+      "end_shares": 4416.2728,
+      "end_avg_cost": 38.264,
+      "end_market_value": 236491.41,
+      "end_total_assets": 316491.41,
+      "realized_pnl": 8984.29,
+      "unrealized_pnl": 67507.12,
+      "year_gain": 76491.41,
+      "return_pct": 31.87,
       "trades": [
         {
           "date": "2019-01-03",
@@ -925,8 +925,8 @@
           "price": 30.04,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 332.8895,
-          "avg_cost_after": 30.04
+          "shares_after": 332.2237,
+          "avg_cost_after": 30.1002
         },
         {
           "date": "2019-01-04",
@@ -935,16 +935,16 @@
           "price": 29.37,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 673.373,
-          "avg_cost_after": 29.7012
+          "shares_after": 672.0262,
+          "avg_cost_after": 29.7607
         },
         {
           "date": "2019-05-10",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 38.81,
-          "invested_amount": -26133.6,
-          "capital_after": 106133.6,
+          "invested_amount": -26018.09,
+          "capital_after": 106018.09,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -953,20 +953,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 37.75,
-          "invested_amount": 53066.8,
-          "capital_after": 53066.8,
-          "shares_after": 1405.7431,
-          "avg_cost_after": 37.75
+          "invested_amount": 53009.05,
+          "capital_after": 53009.05,
+          "shares_after": 1402.215,
+          "avg_cost_after": 37.8038
         },
         {
           "date": "2019-05-14",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 37.44,
-          "invested_amount": 53066.8,
+          "invested_amount": 53009.05,
           "capital_after": 0.0,
-          "shares_after": 2823.1257,
-          "avg_cost_after": 37.5944
+          "shares_after": 2816.0401,
+          "avg_cost_after": 37.6479
         },
         {
           "date": "2019-06-04",
@@ -975,16 +975,16 @@
           "price": 36.24,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3375.002,
-          "avg_cost_after": 37.3729
+          "shares_after": 3367.1312,
+          "avg_cost_after": 37.426
         },
         {
           "date": "2019-08-05",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 38.4,
-          "invested_amount": -129600.08,
-          "capital_after": 169600.08,
+          "invested_amount": -128984.29,
+          "capital_after": 168984.29,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -993,20 +993,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 38.34,
-          "invested_amount": 84800.04,
-          "capital_after": 84800.04,
-          "shares_after": 2211.7903,
-          "avg_cost_after": 38.34
+          "invested_amount": 84492.15,
+          "capital_after": 84492.15,
+          "shares_after": 2200.6238,
+          "avg_cost_after": 38.3946
         },
         {
           "date": "2019-08-07",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 38.08,
-          "invested_amount": 84800.04,
+          "invested_amount": 84492.15,
           "capital_after": 0.0,
-          "shares_after": 4438.6821,
-          "avg_cost_after": 38.2096
+          "shares_after": 4416.2728,
+          "avg_cost_after": 38.264
         }
       ],
       "rounds": [
@@ -1016,11 +1016,11 @@
           "days_held": 127,
           "initial_capital": 20000.0,
           "total_invested": 20000.0,
-          "total_proceeds": 26133.6,
-          "entry_avg_price": 29.7012,
+          "total_proceeds": 26018.09,
+          "entry_avg_price": 29.7607,
           "exit_price": 38.81,
-          "pnl": 6133.6,
-          "pnl_pct": 30.67,
+          "pnl": 6018.09,
+          "pnl_pct": 30.09,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -1028,13 +1028,13 @@
           "entry_date": "2019-05-13",
           "exit_date": "2019-08-05",
           "days_held": 84,
-          "initial_capital": 106133.6,
-          "total_invested": 126133.6,
-          "total_proceeds": 129600.08,
-          "entry_avg_price": 37.3729,
+          "initial_capital": 106018.09,
+          "total_invested": 126018.09,
+          "total_proceeds": 128984.29,
+          "entry_avg_price": 37.426,
           "exit_price": 38.4,
-          "pnl": 3466.47,
-          "pnl_pct": 2.75,
+          "pnl": 2966.2,
+          "pnl_pct": 2.35,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -1050,14 +1050,14 @@
       "total_deposits": 240000.0,
       "end_close": 90.0,
       "end_capital_pool": 0.0,
-      "end_shares": 4112.5052,
-      "end_avg_cost": 86.7894,
-      "end_market_value": 370125.47,
-      "end_total_assets": 370125.47,
-      "realized_pnl": 116921.91,
-      "unrealized_pnl": 13203.56,
-      "year_gain": 130125.47,
-      "return_pct": 54.22,
+      "end_shares": 4074.7809,
+      "end_avg_cost": 86.9131,
+      "end_market_value": 366730.28,
+      "end_total_assets": 366730.28,
+      "realized_pnl": 114151.79,
+      "unrealized_pnl": 12578.49,
+      "year_gain": 126730.28,
+      "return_pct": 52.8,
       "trades": [
         {
           "date": "2020-01-07",
@@ -1066,8 +1066,8 @@
           "price": 52.4,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 190.8397,
-          "avg_cost_after": 52.4
+          "shares_after": 190.458,
+          "avg_cost_after": 52.505
         },
         {
           "date": "2020-01-08",
@@ -1076,8 +1076,8 @@
           "price": 51.9,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 383.5179,
-          "avg_cost_after": 52.1488
+          "shares_after": 382.7509,
+          "avg_cost_after": 52.2533
         },
         {
           "date": "2020-02-04",
@@ -1086,8 +1086,8 @@
           "price": 49.38,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 788.5402,
-          "avg_cost_after": 50.7266
+          "shares_after": 787.1968,
+          "avg_cost_after": 50.8132
         },
         {
           "date": "2020-03-03",
@@ -1096,8 +1096,8 @@
           "price": 47.49,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1209.6815,
-          "avg_cost_after": 49.5998
+          "shares_after": 1207.7388,
+          "avg_cost_after": 49.6796
         },
         {
           "date": "2020-04-06",
@@ -1106,8 +1106,8 @@
           "price": 35.31,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1776.0933,
-          "avg_cost_after": 45.0427
+          "shares_after": 1773.3446,
+          "avg_cost_after": 45.1125
         },
         {
           "date": "2020-05-25",
@@ -1116,16 +1116,16 @@
           "price": 43.85,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2232.1936,
-          "avg_cost_after": 44.799
+          "shares_after": 2228.796,
+          "avg_cost_after": 44.8673
         },
         {
           "date": "2020-06-15",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 47.23,
-          "invested_amount": -105426.5,
-          "capital_after": 125426.5,
+          "invested_amount": -105010.76,
+          "capital_after": 125010.76,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1134,28 +1134,28 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 49.52,
-          "invested_amount": 62713.25,
-          "capital_after": 62713.25,
-          "shares_after": 1266.4227,
-          "avg_cost_after": 49.52
+          "invested_amount": 62505.38,
+          "capital_after": 62505.38,
+          "shares_after": 1260.4289,
+          "avg_cost_after": 49.5906
         },
         {
           "date": "2020-06-30",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 50.8,
-          "invested_amount": 62713.25,
+          "invested_amount": 62505.38,
           "capital_after": 0.0,
-          "shares_after": 2500.9355,
-          "avg_cost_after": 50.1518
+          "shares_after": 2489.0989,
+          "avg_cost_after": 50.2233
         },
         {
           "date": "2020-08-21",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 63.4,
-          "invested_amount": -158559.31,
-          "capital_after": 198559.31,
+          "invested_amount": -157426.19,
+          "capital_after": 197426.19,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1164,20 +1164,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 63.8,
-          "invested_amount": 99279.66,
-          "capital_after": 99279.66,
-          "shares_after": 1556.1075,
-          "avg_cost_after": 63.8
+          "invested_amount": 98713.09,
+          "capital_after": 98713.09,
+          "shares_after": 1545.0255,
+          "avg_cost_after": 63.8909
         },
         {
           "date": "2020-08-25",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 65.1,
-          "invested_amount": 99279.66,
+          "invested_amount": 98713.09,
           "capital_after": 0.0,
-          "shares_after": 3081.1406,
-          "avg_cost_after": 64.4434
+          "shares_after": 3059.1979,
+          "avg_cost_after": 64.5353
         },
         {
           "date": "2020-09-02",
@@ -1186,8 +1186,8 @@
           "price": 64.6,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3390.7381,
-          "avg_cost_after": 64.4577
+          "shares_after": 3368.3549,
+          "avg_cost_after": 64.5497
         },
         {
           "date": "2020-10-06",
@@ -1196,8 +1196,8 @@
           "price": 65.1,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3697.9578,
-          "avg_cost_after": 64.5111
+          "shares_after": 3675.1374,
+          "avg_cost_after": 64.6033
         },
         {
           "date": "2020-11-03",
@@ -1206,16 +1206,16 @@
           "price": 65.9,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 4001.4479,
-          "avg_cost_after": 64.6164
+          "shares_after": 3978.1957,
+          "avg_cost_after": 64.7093
         },
         {
           "date": "2020-12-16",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 84.2,
-          "invested_amount": -336921.91,
-          "capital_after": 356921.91,
+          "invested_amount": -334151.79,
+          "capital_after": 354151.79,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1224,20 +1224,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 83.8,
-          "invested_amount": 178460.96,
-          "capital_after": 178460.96,
-          "shares_after": 2129.6057,
-          "avg_cost_after": 83.8
+          "invested_amount": 177075.89,
+          "capital_after": 177075.89,
+          "shares_after": 2110.0707,
+          "avg_cost_after": 83.9194
         },
         {
           "date": "2020-12-31",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 90.0,
-          "invested_amount": 178460.96,
+          "invested_amount": 177075.89,
           "capital_after": 0.0,
-          "shares_after": 4112.5052,
-          "avg_cost_after": 86.7894
+          "shares_after": 4074.7809,
+          "avg_cost_after": 86.9131
         }
       ],
       "rounds": [
@@ -1247,11 +1247,11 @@
           "days_held": 160,
           "initial_capital": 20000.0,
           "total_invested": 100000.0,
-          "total_proceeds": 105426.5,
-          "entry_avg_price": 44.799,
+          "total_proceeds": 105010.76,
+          "entry_avg_price": 44.8673,
           "exit_price": 47.23,
-          "pnl": 5426.5,
-          "pnl_pct": 5.43,
+          "pnl": 5010.76,
+          "pnl_pct": 5.01,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -1259,13 +1259,13 @@
           "entry_date": "2020-06-16",
           "exit_date": "2020-08-21",
           "days_held": 66,
-          "initial_capital": 125426.5,
-          "total_invested": 125426.5,
-          "total_proceeds": 158559.31,
-          "entry_avg_price": 50.1518,
+          "initial_capital": 125010.76,
+          "total_invested": 125010.76,
+          "total_proceeds": 157426.19,
+          "entry_avg_price": 50.2233,
           "exit_price": 63.4,
-          "pnl": 33132.81,
-          "pnl_pct": 26.42,
+          "pnl": 32415.42,
+          "pnl_pct": 25.93,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -1273,13 +1273,13 @@
           "entry_date": "2020-08-24",
           "exit_date": "2020-12-16",
           "days_held": 114,
-          "initial_capital": 198559.31,
-          "total_invested": 258559.31,
-          "total_proceeds": 336921.91,
-          "entry_avg_price": 64.6164,
+          "initial_capital": 197426.19,
+          "total_invested": 257426.19,
+          "total_proceeds": 334151.79,
+          "entry_avg_price": 64.7093,
           "exit_price": 84.2,
-          "pnl": 78362.6,
-          "pnl_pct": 30.31,
+          "pnl": 76725.6,
+          "pnl_pct": 29.8,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -1295,14 +1295,14 @@
       "total_deposits": 240000.0,
       "end_close": 146.0,
       "end_capital_pool": 0.0,
-      "end_shares": 1906.7346,
-      "end_avg_cost": 133.6697,
-      "end_market_value": 278383.25,
-      "end_total_assets": 278383.25,
-      "realized_pnl": 14872.59,
-      "unrealized_pnl": 23510.66,
-      "year_gain": 38383.25,
-      "return_pct": 15.99,
+      "end_shares": 1890.6117,
+      "end_avg_cost": 133.8612,
+      "end_market_value": 276029.3,
+      "end_total_assets": 276029.3,
+      "realized_pnl": 13079.52,
+      "unrealized_pnl": 22949.79,
+      "year_gain": 36029.3,
+      "return_pct": 15.01,
       "trades": [
         {
           "date": "2021-01-19",
@@ -1311,8 +1311,8 @@
           "price": 107.3,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 93.1966,
-          "avg_cost_after": 107.3
+          "shares_after": 93.0103,
+          "avg_cost_after": 107.515
         },
         {
           "date": "2021-01-29",
@@ -1321,8 +1321,8 @@
           "price": 97.1,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 196.1833,
-          "avg_cost_after": 101.9455
+          "shares_after": 195.7909,
+          "avg_cost_after": 102.1498
         },
         {
           "date": "2021-02-02",
@@ -1331,16 +1331,16 @@
           "price": 105.3,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 386.1168,
-          "avg_cost_after": 103.5956
+          "shares_after": 385.4541,
+          "avg_cost_after": 103.7737
         },
         {
           "date": "2021-03-02",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 107.25,
-          "invested_amount": -41411.02,
-          "capital_after": 61411.02,
+          "invested_amount": -41239.71,
+          "capital_after": 61239.71,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1349,28 +1349,28 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 111.3,
-          "invested_amount": 30705.51,
-          "capital_after": 30705.51,
-          "shares_after": 275.8806,
-          "avg_cost_after": 111.3
+          "invested_amount": 30619.85,
+          "capital_after": 30619.85,
+          "shares_after": 274.7195,
+          "avg_cost_after": 111.4586
         },
         {
           "date": "2021-03-05",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 106.25,
-          "invested_amount": 30705.51,
+          "invested_amount": 30619.85,
           "capital_after": 0.0,
-          "shares_after": 564.8737,
-          "avg_cost_after": 108.7164
+          "shares_after": 562.4963,
+          "avg_cost_after": 108.8713
         },
         {
           "date": "2021-05-05",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 119.35,
-          "invested_amount": -67417.67,
-          "capital_after": 107417.67,
+          "invested_amount": -66971.13,
+          "capital_after": 106971.13,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1379,20 +1379,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 121.7,
-          "invested_amount": 53708.84,
-          "capital_after": 53708.84,
-          "shares_after": 441.3216,
-          "avg_cost_after": 121.7
+          "invested_amount": 53485.57,
+          "capital_after": 53485.57,
+          "shares_after": 438.8616,
+          "avg_cost_after": 121.8734
         },
         {
           "date": "2021-05-07",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 126.45,
-          "invested_amount": 53708.84,
+          "invested_amount": 53485.57,
           "capital_after": 0.0,
-          "shares_after": 866.0652,
-          "avg_cost_after": 124.0295
+          "shares_after": 861.2377,
+          "avg_cost_after": 124.2063
         },
         {
           "date": "2021-06-22",
@@ -1401,16 +1401,16 @@
           "price": 122.75,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1028.998,
-          "avg_cost_after": 123.8269
+          "shares_after": 1023.9387,
+          "avg_cost_after": 124.0027
         },
         {
           "date": "2021-07-21",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 128.75,
-          "invested_amount": -132483.5,
-          "capital_after": 152483.5,
+          "invested_amount": -131512.41,
+          "capital_after": 151512.41,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1419,20 +1419,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 131.1,
-          "invested_amount": 76241.75,
-          "capital_after": 76241.75,
-          "shares_after": 581.5541,
-          "avg_cost_after": 131.1
+          "invested_amount": 75756.2,
+          "capital_after": 75756.2,
+          "shares_after": 577.0283,
+          "avg_cost_after": 131.2868
         },
         {
           "date": "2021-07-23",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 131.2,
-          "invested_amount": 76241.75,
+          "invested_amount": 75756.2,
           "capital_after": 0.0,
-          "shares_after": 1162.665,
-          "avg_cost_after": 131.15
+          "shares_after": 1153.6167,
+          "avg_cost_after": 131.3369
         },
         {
           "date": "2021-08-03",
@@ -1441,8 +1441,8 @@
           "price": 132.3,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1313.8366,
-          "avg_cost_after": 131.2823
+          "shares_after": 1304.5732,
+          "avg_cost_after": 131.4701
         },
         {
           "date": "2021-09-23",
@@ -1451,8 +1451,8 @@
           "price": 128.3,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1469.7213,
-          "avg_cost_after": 130.966
+          "shares_after": 1460.236,
+          "avg_cost_after": 131.1517
         },
         {
           "date": "2021-10-04",
@@ -1461,16 +1461,16 @@
           "price": 118.15,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1638.9976,
-          "avg_cost_after": 129.6423
+          "shares_after": 1629.2715,
+          "avg_cost_after": 129.8202
         },
         {
           "date": "2021-11-29",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 131.1,
-          "invested_amount": -214872.59,
-          "capital_after": 234872.59,
+          "invested_amount": -213079.52,
+          "capital_after": 233079.52,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1479,20 +1479,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 131.7,
-          "invested_amount": 117436.29,
-          "capital_after": 117436.29,
-          "shares_after": 891.6955,
-          "avg_cost_after": 131.7
+          "invested_amount": 116539.76,
+          "capital_after": 116539.76,
+          "shares_after": 883.6289,
+          "avg_cost_after": 131.8877
         },
         {
           "date": "2021-12-01",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 135.4,
-          "invested_amount": 137436.29,
+          "invested_amount": 136539.76,
           "capital_after": 0.0,
-          "shares_after": 1906.7346,
-          "avg_cost_after": 133.6697
+          "shares_after": 1890.6117,
+          "avg_cost_after": 133.8612
         }
       ],
       "rounds": [
@@ -1502,11 +1502,11 @@
           "days_held": 42,
           "initial_capital": 20000.0,
           "total_invested": 40000.0,
-          "total_proceeds": 41411.02,
-          "entry_avg_price": 103.5956,
+          "total_proceeds": 41239.71,
+          "entry_avg_price": 103.7737,
           "exit_price": 107.25,
-          "pnl": 1411.02,
-          "pnl_pct": 3.53,
+          "pnl": 1239.71,
+          "pnl_pct": 3.1,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -1514,13 +1514,13 @@
           "entry_date": "2021-03-03",
           "exit_date": "2021-05-05",
           "days_held": 63,
-          "initial_capital": 61411.02,
-          "total_invested": 61411.02,
-          "total_proceeds": 67417.67,
-          "entry_avg_price": 108.7164,
+          "initial_capital": 61239.71,
+          "total_invested": 61239.71,
+          "total_proceeds": 66971.13,
+          "entry_avg_price": 108.8713,
           "exit_price": 119.35,
-          "pnl": 6006.65,
-          "pnl_pct": 9.78,
+          "pnl": 5731.43,
+          "pnl_pct": 9.36,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -1528,13 +1528,13 @@
           "entry_date": "2021-05-06",
           "exit_date": "2021-07-21",
           "days_held": 76,
-          "initial_capital": 107417.67,
-          "total_invested": 127417.67,
-          "total_proceeds": 132483.5,
-          "entry_avg_price": 123.8269,
+          "initial_capital": 106971.13,
+          "total_invested": 126971.13,
+          "total_proceeds": 131512.41,
+          "entry_avg_price": 124.0027,
           "exit_price": 128.75,
-          "pnl": 5065.82,
-          "pnl_pct": 3.98,
+          "pnl": 4541.28,
+          "pnl_pct": 3.58,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -1542,13 +1542,13 @@
           "entry_date": "2021-07-22",
           "exit_date": "2021-11-29",
           "days_held": 130,
-          "initial_capital": 152483.5,
-          "total_invested": 212483.5,
-          "total_proceeds": 214872.59,
-          "entry_avg_price": 129.6423,
+          "initial_capital": 151512.41,
+          "total_invested": 211512.41,
+          "total_proceeds": 213079.52,
+          "entry_avg_price": 129.8202,
           "exit_price": 131.1,
-          "pnl": 2389.09,
-          "pnl_pct": 1.12,
+          "pnl": 1567.11,
+          "pnl_pct": 0.74,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -1564,14 +1564,14 @@
       "total_deposits": 240000.0,
       "end_close": 92.8,
       "end_capital_pool": 0.0,
-      "end_shares": 2210.042,
-      "end_avg_cost": 108.5952,
-      "end_market_value": 205091.9,
-      "end_total_assets": 205091.9,
+      "end_shares": 2206.8183,
+      "end_avg_cost": 108.7539,
+      "end_market_value": 204792.74,
+      "end_total_assets": 204792.74,
       "realized_pnl": 0,
-      "unrealized_pnl": -34908.1,
-      "year_gain": -34908.1,
-      "return_pct": -14.55,
+      "unrealized_pnl": -35207.26,
+      "year_gain": -35207.26,
+      "return_pct": -14.67,
       "trades": [
         {
           "date": "2022-01-07",
@@ -1580,8 +1580,8 @@
           "price": 145.25,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 68.8468,
-          "avg_cost_after": 145.25
+          "shares_after": 68.7091,
+          "avg_cost_after": 145.5411
         },
         {
           "date": "2022-01-20",
@@ -1590,8 +1590,8 @@
           "price": 147.5,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 136.6434,
-          "avg_cost_after": 146.3664
+          "shares_after": 136.3701,
+          "avg_cost_after": 146.6597
         },
         {
           "date": "2022-02-08",
@@ -1600,8 +1600,8 @@
           "price": 142.9,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 276.6014,
-          "avg_cost_after": 144.6124
+          "shares_after": 276.129,
+          "avg_cost_after": 144.8598
         },
         {
           "date": "2022-03-02",
@@ -1610,8 +1610,8 @@
           "price": 140.45,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 419.0009,
-          "avg_cost_after": 143.1978
+          "shares_after": 418.3258,
+          "avg_cost_after": 143.4289
         },
         {
           "date": "2022-04-08",
@@ -1620,8 +1620,8 @@
           "price": 130.95,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 571.7309,
-          "avg_cost_after": 139.926
+          "shares_after": 570.8385,
+          "avg_cost_after": 140.1447
         },
         {
           "date": "2022-05-04",
@@ -1630,8 +1630,8 @@
           "price": 119.65,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 738.8851,
-          "avg_cost_after": 135.339
+          "shares_after": 737.7549,
+          "avg_cost_after": 135.5464
         },
         {
           "date": "2022-06-14",
@@ -1640,8 +1640,8 @@
           "price": 112.2,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 917.1382,
-          "avg_cost_after": 130.8418
+          "shares_after": 915.7543,
+          "avg_cost_after": 131.0395
         },
         {
           "date": "2022-07-04",
@@ -1650,8 +1650,8 @@
           "price": 91.5,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1135.7175,
-          "avg_cost_after": 123.2701
+          "shares_after": 1134.0225,
+          "avg_cost_after": 123.4543
         },
         {
           "date": "2022-08-25",
@@ -1660,8 +1660,8 @@
           "price": 107.8,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1321.2462,
-          "avg_cost_after": 121.0978
+          "shares_after": 1319.2873,
+          "avg_cost_after": 121.2776
         },
         {
           "date": "2022-09-02",
@@ -1670,8 +1670,8 @@
           "price": 99.4,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1522.4535,
-          "avg_cost_after": 118.2302
+          "shares_after": 1520.2082,
+          "avg_cost_after": 118.4048
         },
         {
           "date": "2022-10-04",
@@ -1680,8 +1680,8 @@
           "price": 85.55,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1756.2349,
-          "avg_cost_after": 113.88
+          "shares_after": 1753.657,
+          "avg_cost_after": 114.0474
         },
         {
           "date": "2022-11-02",
@@ -1690,8 +1690,8 @@
           "price": 78.8,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2010.042,
-          "avg_cost_after": 109.4504
+          "shares_after": 2007.1029,
+          "avg_cost_after": 109.6107
         },
         {
           "date": "2022-12-09",
@@ -1700,8 +1700,8 @@
           "price": 100.0,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2210.042,
-          "avg_cost_after": 108.5952
+          "shares_after": 2206.8183,
+          "avg_cost_after": 108.7539
         }
       ],
       "rounds": []
@@ -1716,14 +1716,14 @@
       "total_deposits": 240000.0,
       "end_close": 151.2,
       "end_capital_pool": 20000.0,
-      "end_shares": 1791.2729,
-      "end_avg_cost": 132.4612,
-      "end_market_value": 270840.46,
-      "end_total_assets": 290840.46,
-      "realized_pnl": 17274.17,
-      "unrealized_pnl": 33566.29,
-      "year_gain": 50840.46,
-      "return_pct": 21.18,
+      "end_shares": 1785.3539,
+      "end_avg_cost": 132.6478,
+      "end_market_value": 269945.51,
+      "end_total_assets": 289945.51,
+      "realized_pnl": 16823.31,
+      "unrealized_pnl": 33122.2,
+      "year_gain": 49945.51,
+      "return_pct": 20.81,
       "trades": [
         {
           "date": "2023-02-07",
@@ -1732,8 +1732,8 @@
           "price": 110.7,
           "invested_amount": 20000.0,
           "capital_after": 20000.0,
-          "shares_after": 180.6685,
-          "avg_cost_after": 110.7
+          "shares_after": 180.4114,
+          "avg_cost_after": 110.8577
         },
         {
           "date": "2023-02-23",
@@ -1742,8 +1742,8 @@
           "price": 113.1,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 357.5031,
-          "avg_cost_after": 111.8871
+          "shares_after": 356.9944,
+          "avg_cost_after": 112.0466
         },
         {
           "date": "2023-03-13",
@@ -1752,8 +1752,8 @@
           "price": 111.85,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 536.314,
-          "avg_cost_after": 111.8748
+          "shares_after": 535.5509,
+          "avg_cost_after": 112.0342
         },
         {
           "date": "2023-04-20",
@@ -1762,8 +1762,8 @@
           "price": 115.0,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 710.2271,
-          "avg_cost_after": 112.64
+          "shares_after": 709.2165,
+          "avg_cost_after": 112.8005
         },
         {
           "date": "2023-05-03",
@@ -1772,16 +1772,16 @@
           "price": 112.65,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 887.7681,
-          "avg_cost_after": 112.642
+          "shares_after": 886.5049,
+          "avg_cost_after": 112.8025
         },
         {
           "date": "2023-07-07",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 132.1,
-          "invested_amount": -117274.17,
-          "capital_after": 157274.17,
+          "invested_amount": -116823.31,
+          "capital_after": 156823.31,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1790,20 +1790,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 131.6,
-          "invested_amount": 78637.09,
-          "capital_after": 78637.09,
-          "shares_after": 597.5462,
-          "avg_cost_after": 131.6
+          "invested_amount": 78411.65,
+          "capital_after": 78411.65,
+          "shares_after": 594.9854,
+          "avg_cost_after": 131.7875
         },
         {
           "date": "2023-07-11",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 135.65,
-          "invested_amount": 78637.09,
+          "invested_amount": 78411.65,
           "capital_after": 0.0,
-          "shares_after": 1177.252,
-          "avg_cost_after": 133.5943
+          "shares_after": 1172.2067,
+          "avg_cost_after": 133.7847
         },
         {
           "date": "2023-08-04",
@@ -1812,8 +1812,8 @@
           "price": 135.75,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1324.5816,
-          "avg_cost_after": 133.8341
+          "shares_after": 1319.3267,
+          "avg_cost_after": 134.0254
         },
         {
           "date": "2023-09-11",
@@ -1822,8 +1822,8 @@
           "price": 128.9,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1479.7407,
-          "avg_cost_after": 133.3167
+          "shares_after": 1474.265,
+          "avg_cost_after": 133.5061
         },
         {
           "date": "2023-10-03",
@@ -1832,8 +1832,8 @@
           "price": 128.95,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1634.8396,
-          "avg_cost_after": 132.9024
+          "shares_after": 1629.1432,
+          "avg_cost_after": 133.0904
         },
         {
           "date": "2023-11-02",
@@ -1842,8 +1842,8 @@
           "price": 127.85,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1791.2729,
-          "avg_cost_after": 132.4612
+          "shares_after": 1785.3539,
+          "avg_cost_after": 132.6478
         }
       ],
       "rounds": [
@@ -1853,11 +1853,11 @@
           "days_held": 150,
           "initial_capital": 40000.0,
           "total_invested": 100000.0,
-          "total_proceeds": 117274.17,
-          "entry_avg_price": 112.642,
+          "total_proceeds": 116823.31,
+          "entry_avg_price": 112.8025,
           "exit_price": 132.1,
-          "pnl": 17274.17,
-          "pnl_pct": 17.27,
+          "pnl": 16823.31,
+          "pnl_pct": 16.82,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -1873,14 +1873,14 @@
       "total_deposits": 240000.0,
       "end_close": 240.35,
       "end_capital_pool": 0.0,
-      "end_shares": 1170.7306,
-      "end_avg_cost": 239.4038,
-      "end_market_value": 281385.11,
-      "end_total_assets": 281385.11,
-      "realized_pnl": 40277.35,
-      "unrealized_pnl": 1107.76,
-      "year_gain": 41385.11,
-      "return_pct": 17.24,
+      "end_shares": 1157.8534,
+      "end_avg_cost": 239.7462,
+      "end_market_value": 278290.07,
+      "end_total_assets": 278290.07,
+      "realized_pnl": 37591.0,
+      "unrealized_pnl": 699.08,
+      "year_gain": 38290.07,
+      "return_pct": 15.95,
       "trades": [
         {
           "date": "2024-01-03",
@@ -1889,8 +1889,8 @@
           "price": 145.9,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 68.5401,
-          "avg_cost_after": 145.9
+          "shares_after": 68.403,
+          "avg_cost_after": 146.1924
         },
         {
           "date": "2024-01-04",
@@ -1899,16 +1899,16 @@
           "price": 145.7,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 137.1743,
-          "avg_cost_after": 145.7999
+          "shares_after": 136.8999,
+          "avg_cost_after": 146.0921
         },
         {
           "date": "2024-04-17",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 192.1,
-          "invested_amount": -26351.18,
-          "capital_after": 86351.18,
+          "invested_amount": -26234.7,
+          "capital_after": 86234.7,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1917,20 +1917,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 194.35,
-          "invested_amount": 43175.59,
-          "capital_after": 43175.59,
-          "shares_after": 222.1538,
-          "avg_cost_after": 194.35
+          "invested_amount": 43117.35,
+          "capital_after": 43117.35,
+          "shares_after": 221.5384,
+          "avg_cost_after": 194.6269
         },
         {
           "date": "2024-04-19",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 179.0,
-          "invested_amount": 43175.59,
+          "invested_amount": 43117.35,
           "capital_after": 0.0,
-          "shares_after": 463.3582,
-          "avg_cost_after": 186.3594
+          "shares_after": 462.0747,
+          "avg_cost_after": 186.625
         },
         {
           "date": "2024-05-03",
@@ -1939,16 +1939,16 @@
           "price": 194.0,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 566.451,
-          "avg_cost_after": 187.75
+          "shares_after": 565.0208,
+          "avg_cost_after": 188.0191
         },
         {
           "date": "2024-05-31",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 212.1,
-          "invested_amount": -120144.25,
-          "capital_after": 120144.25,
+          "invested_amount": -119550.3,
+          "capital_after": 119550.3,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1957,28 +1957,28 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 219.55,
-          "invested_amount": 70072.13,
-          "capital_after": 70072.13,
-          "shares_after": 319.1625,
-          "avg_cost_after": 219.55
+          "invested_amount": 69775.15,
+          "capital_after": 69775.15,
+          "shares_after": 317.3576,
+          "avg_cost_after": 219.8629
         },
         {
           "date": "2024-06-05",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 215.5,
-          "invested_amount": 70072.13,
+          "invested_amount": 69775.15,
           "capital_after": 0.0,
-          "shares_after": 644.3232,
-          "avg_cost_after": 217.5061
+          "shares_after": 640.6795,
+          "avg_cost_after": 217.8161
         },
         {
           "date": "2024-06-25",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 245.45,
-          "invested_amount": -158149.12,
-          "capital_after": 158149.12,
+          "invested_amount": -156873.43,
+          "capital_after": 156873.43,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -1987,28 +1987,28 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 248.3,
-          "invested_amount": 79074.56,
-          "capital_after": 79074.56,
-          "shares_after": 318.4638,
-          "avg_cost_after": 248.3
+          "invested_amount": 78436.72,
+          "capital_after": 78436.72,
+          "shares_after": 315.4454,
+          "avg_cost_after": 248.6538
         },
         {
           "date": "2024-06-28",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 250.8,
-          "invested_amount": 79074.56,
+          "invested_amount": 78436.72,
           "capital_after": 0.0,
-          "shares_after": 633.7531,
-          "avg_cost_after": 249.5437
+          "shares_after": 627.7465,
+          "avg_cost_after": 249.8993
         },
         {
           "date": "2024-07-19",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 248.25,
-          "invested_amount": -157329.21,
-          "capital_after": 177329.21,
+          "invested_amount": -155460.16,
+          "capital_after": 175460.16,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2017,20 +2017,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 236.75,
-          "invested_amount": 88664.61,
-          "capital_after": 88664.61,
-          "shares_after": 374.5073,
-          "avg_cost_after": 236.75
+          "invested_amount": 87730.08,
+          "capital_after": 87730.08,
+          "shares_after": 370.0327,
+          "avg_cost_after": 237.0874
         },
         {
           "date": "2024-07-23",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 247.4,
-          "invested_amount": 88664.61,
+          "invested_amount": 87730.08,
           "capital_after": 0.0,
-          "shares_after": 732.893,
-          "avg_cost_after": 241.9579
+          "shares_after": 724.1364,
+          "avg_cost_after": 242.3027
         },
         {
           "date": "2024-08-02",
@@ -2039,8 +2039,8 @@
           "price": 219.0,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 824.2172,
-          "avg_cost_after": 239.4141
+          "shares_after": 815.3306,
+          "avg_cost_after": 239.7312
         },
         {
           "date": "2024-09-05",
@@ -2049,16 +2049,16 @@
           "price": 205.65,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 921.4698,
-          "avg_cost_after": 235.8506
+          "shares_after": 912.4448,
+          "avg_cost_after": 236.135
         },
         {
           "date": "2024-10-30",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 239.05,
-          "invested_amount": -220277.35,
-          "capital_after": 240277.35,
+          "invested_amount": -217591.0,
+          "capital_after": 237591.0,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2067,20 +2067,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 236.65,
-          "invested_amount": 130138.67,
-          "capital_after": 130138.67,
-          "shares_after": 549.9204,
-          "avg_cost_after": 236.65
+          "invested_amount": 128795.5,
+          "capital_after": 128795.5,
+          "shares_after": 543.4702,
+          "avg_cost_after": 236.9872
         },
         {
           "date": "2024-11-04",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 241.95,
-          "invested_amount": 130138.67,
+          "invested_amount": 128795.5,
           "capital_after": 0.0,
-          "shares_after": 1087.7947,
-          "avg_cost_after": 239.2707
+          "shares_after": 1075.0355,
+          "avg_cost_after": 239.6116
         },
         {
           "date": "2024-12-03",
@@ -2089,8 +2089,8 @@
           "price": 241.15,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 1170.7306,
-          "avg_cost_after": 239.4038
+          "shares_after": 1157.8534,
+          "avg_cost_after": 239.7462
         }
       ],
       "rounds": [
@@ -2100,11 +2100,11 @@
           "days_held": 105,
           "initial_capital": 20000.0,
           "total_invested": 20000.0,
-          "total_proceeds": 26351.18,
-          "entry_avg_price": 145.7999,
+          "total_proceeds": 26234.7,
+          "entry_avg_price": 146.0921,
           "exit_price": 192.1,
-          "pnl": 6351.18,
-          "pnl_pct": 31.76,
+          "pnl": 6234.7,
+          "pnl_pct": 31.17,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -2112,13 +2112,13 @@
           "entry_date": "2024-04-18",
           "exit_date": "2024-05-31",
           "days_held": 43,
-          "initial_capital": 86351.18,
-          "total_invested": 106351.18,
-          "total_proceeds": 120144.25,
-          "entry_avg_price": 187.75,
+          "initial_capital": 86234.7,
+          "total_invested": 106234.7,
+          "total_proceeds": 119550.3,
+          "entry_avg_price": 188.0191,
           "exit_price": 212.1,
-          "pnl": 13793.08,
-          "pnl_pct": 12.97,
+          "pnl": 13315.6,
+          "pnl_pct": 12.53,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -2126,13 +2126,13 @@
           "entry_date": "2024-06-03",
           "exit_date": "2024-06-25",
           "days_held": 22,
-          "initial_capital": 140144.25,
-          "total_invested": 140144.25,
-          "total_proceeds": 158149.12,
-          "entry_avg_price": 217.5061,
+          "initial_capital": 139550.3,
+          "total_invested": 139550.3,
+          "total_proceeds": 156873.43,
+          "entry_avg_price": 217.8161,
           "exit_price": 245.45,
-          "pnl": 18004.87,
-          "pnl_pct": 12.85,
+          "pnl": 17323.13,
+          "pnl_pct": 12.41,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -2140,13 +2140,13 @@
           "entry_date": "2024-06-26",
           "exit_date": "2024-07-19",
           "days_held": 23,
-          "initial_capital": 158149.12,
-          "total_invested": 158149.12,
-          "total_proceeds": 157329.21,
-          "entry_avg_price": 249.5437,
+          "initial_capital": 156873.43,
+          "total_invested": 156873.43,
+          "total_proceeds": 155460.16,
+          "entry_avg_price": 249.8993,
           "exit_price": 248.25,
-          "pnl": -819.91,
-          "pnl_pct": -0.52,
+          "pnl": -1413.27,
+          "pnl_pct": -0.9,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -2154,13 +2154,13 @@
           "entry_date": "2024-07-22",
           "exit_date": "2024-10-30",
           "days_held": 100,
-          "initial_capital": 177329.21,
-          "total_invested": 217329.21,
-          "total_proceeds": 220277.35,
-          "entry_avg_price": 235.8506,
+          "initial_capital": 175460.16,
+          "total_invested": 215460.16,
+          "total_proceeds": 217591.0,
+          "entry_avg_price": 236.135,
           "exit_price": 239.05,
-          "pnl": 2948.13,
-          "pnl_pct": 1.36,
+          "pnl": 2130.83,
+          "pnl_pct": 0.99,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -2176,14 +2176,14 @@
       "total_deposits": 240000.0,
       "end_close": 362.9,
       "end_capital_pool": 0.0,
-      "end_shares": 995.8342,
-      "end_avg_cost": 335.2941,
-      "end_market_value": 361388.24,
-      "end_total_assets": 361388.24,
-      "realized_pnl": 93897.35,
-      "unrealized_pnl": 27490.89,
-      "year_gain": 121388.24,
-      "return_pct": 50.58,
+      "end_shares": 989.0407,
+      "end_avg_cost": 335.7702,
+      "end_market_value": 358922.86,
+      "end_total_assets": 358922.86,
+      "realized_pnl": 92090.35,
+      "unrealized_pnl": 26832.51,
+      "year_gain": 118922.86,
+      "return_pct": 49.55,
       "trades": [
         {
           "date": "2025-01-03",
@@ -2192,8 +2192,8 @@
           "price": 238.1,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 41.9992,
-          "avg_cost_after": 238.1
+          "shares_after": 41.9152,
+          "avg_cost_after": 238.5772
         },
         {
           "date": "2025-01-06",
@@ -2202,8 +2202,8 @@
           "price": 251.15,
           "invested_amount": 10000.0,
           "capital_after": 0.0,
-          "shares_after": 81.816,
-          "avg_cost_after": 244.451
+          "shares_after": 81.6524,
+          "avg_cost_after": 244.9408
         },
         {
           "date": "2025-02-04",
@@ -2212,8 +2212,8 @@
           "price": 230.65,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 168.5275,
-          "avg_cost_after": 237.35
+          "shares_after": 168.2405,
+          "avg_cost_after": 237.755
         },
         {
           "date": "2025-03-04",
@@ -2222,8 +2222,8 @@
           "price": 226.95,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 256.6526,
-          "avg_cost_after": 233.779
+          "shares_after": 256.2402,
+          "avg_cost_after": 234.1553
         },
         {
           "date": "2025-04-02",
@@ -2232,8 +2232,8 @@
           "price": 200.3,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 356.5028,
-          "avg_cost_after": 224.4021
+          "shares_after": 355.9483,
+          "avg_cost_after": 224.7517
         },
         {
           "date": "2025-05-29",
@@ -2242,8 +2242,8 @@
           "price": 191.95,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 460.6966,
-          "avg_cost_after": 217.0626
+          "shares_after": 459.9939,
+          "avg_cost_after": 217.3942
         },
         {
           "date": "2025-06-03",
@@ -2252,16 +2252,16 @@
           "price": 186.15,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 568.1369,
-          "avg_cost_after": 211.2167
+          "shares_after": 567.2812,
+          "avg_cost_after": 211.5353
         },
         {
           "date": "2025-08-21",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 251.1,
-          "invested_amount": -142659.17,
-          "capital_after": 182659.17,
+          "invested_amount": -142098.89,
+          "capital_after": 182098.89,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2270,20 +2270,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 248.9,
-          "invested_amount": 91329.58,
-          "capital_after": 91329.58,
-          "shares_after": 366.9328,
-          "avg_cost_after": 248.9
+          "invested_amount": 91049.44,
+          "capital_after": 91049.44,
+          "shares_after": 365.2868,
+          "avg_cost_after": 249.2547
         },
         {
           "date": "2025-08-25",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 259.1,
-          "invested_amount": 91329.58,
+          "invested_amount": 91049.44,
           "capital_after": 0.0,
-          "shares_after": 719.4206,
-          "avg_cost_after": 253.8976
+          "shares_after": 716.1933,
+          "avg_cost_after": 254.2594
         },
         {
           "date": "2025-09-02",
@@ -2292,16 +2292,16 @@
           "price": 252.8,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 798.5345,
-          "avg_cost_after": 253.7889
+          "shares_after": 795.1947,
+          "avg_cost_after": 254.1502
         },
         {
           "date": "2025-11-10",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 343.0,
-          "invested_amount": -273897.35,
-          "capital_after": 313897.35,
+          "invested_amount": -272090.35,
+          "capital_after": 312090.35,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2310,20 +2310,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 343.7,
-          "invested_amount": 156948.67,
-          "capital_after": 156948.67,
-          "shares_after": 456.6444,
-          "avg_cost_after": 343.7
+          "invested_amount": 156045.17,
+          "capital_after": 156045.17,
+          "shares_after": 453.3696,
+          "avg_cost_after": 344.1898
         },
         {
           "date": "2025-11-14",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 327.9,
-          "invested_amount": 156948.67,
+          "invested_amount": 156045.17,
           "capital_after": 0.0,
-          "shares_after": 935.2924,
-          "avg_cost_after": 335.6141
+          "shares_after": 928.585,
+          "avg_cost_after": 336.0924
         },
         {
           "date": "2025-12-02",
@@ -2332,8 +2332,8 @@
           "price": 330.35,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 995.8342,
-          "avg_cost_after": 335.2941
+          "shares_after": 989.0407,
+          "avg_cost_after": 335.7702
         }
       ],
       "rounds": [
@@ -2343,11 +2343,11 @@
           "days_held": 230,
           "initial_capital": 20000.0,
           "total_invested": 120000.0,
-          "total_proceeds": 142659.17,
-          "entry_avg_price": 211.2167,
+          "total_proceeds": 142098.89,
+          "entry_avg_price": 211.5353,
           "exit_price": 251.1,
-          "pnl": 22659.17,
-          "pnl_pct": 18.88,
+          "pnl": 22098.89,
+          "pnl_pct": 18.42,
           "position_taken": "FULL",
           "ma60_alerted": false
         },
@@ -2355,13 +2355,13 @@
           "entry_date": "2025-08-22",
           "exit_date": "2025-11-10",
           "days_held": 80,
-          "initial_capital": 182659.17,
-          "total_invested": 202659.17,
-          "total_proceeds": 273897.35,
-          "entry_avg_price": 253.7889,
+          "initial_capital": 182098.89,
+          "total_invested": 202098.89,
+          "total_proceeds": 272090.35,
+          "entry_avg_price": 254.1502,
           "exit_price": 343.0,
-          "pnl": 71238.18,
-          "pnl_pct": 35.15,
+          "pnl": 69991.46,
+          "pnl_pct": 34.63,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -2377,14 +2377,14 @@
       "total_deposits": 60000.0,
       "end_close": 443.15,
       "end_capital_pool": 0.0,
-      "end_shares": 131.9631,
-      "end_avg_cost": 463.8738,
-      "end_market_value": 58479.47,
-      "end_total_assets": 58479.47,
-      "realized_pnl": 1214.24,
-      "unrealized_pnl": -2734.77,
-      "year_gain": -1520.53,
-      "return_pct": -2.53,
+      "end_shares": 131.3203,
+      "end_avg_cost": 464.5348,
+      "end_market_value": 58194.58,
+      "end_total_assets": 58194.58,
+      "realized_pnl": 1002.84,
+      "unrealized_pnl": -2808.25,
+      "year_gain": -1805.42,
+      "return_pct": -3.01,
       "trades": [
         {
           "date": "2026-01-12",
@@ -2393,16 +2393,16 @@
           "price": 406.05,
           "invested_amount": 10000.0,
           "capital_after": 10000.0,
-          "shares_after": 24.6275,
-          "avg_cost_after": 406.05
+          "shares_after": 24.5783,
+          "avg_cost_after": 406.8637
         },
         {
           "date": "2026-02-03",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 444.35,
-          "invested_amount": -10943.23,
-          "capital_after": 40943.23,
+          "invested_amount": -10890.43,
+          "capital_after": 40890.43,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2411,28 +2411,28 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 449.05,
-          "invested_amount": 20471.62,
-          "capital_after": 20471.62,
-          "shares_after": 45.5887,
-          "avg_cost_after": 449.05
+          "invested_amount": 20445.21,
+          "capital_after": 20445.21,
+          "shares_after": 45.4651,
+          "avg_cost_after": 449.6899
         },
         {
           "date": "2026-02-09",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 454.0,
-          "invested_amount": 20471.62,
+          "invested_amount": 20445.21,
           "capital_after": 0.0,
-          "shares_after": 90.6804,
-          "avg_cost_after": 451.5114
+          "shares_after": 90.4346,
+          "avg_cost_after": 452.1548
         },
         {
           "date": "2026-03-04",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 454.5,
-          "invested_amount": -41214.24,
-          "capital_after": 61214.24,
+          "invested_amount": -41002.84,
+          "capital_after": 61002.84,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2441,20 +2441,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 478.8,
-          "invested_amount": 30607.12,
-          "capital_after": 30607.12,
-          "shares_after": 63.9246,
-          "avg_cost_after": 478.8
+          "invested_amount": 30501.42,
+          "capital_after": 30501.42,
+          "shares_after": 63.6132,
+          "avg_cost_after": 479.4823
         },
         {
           "date": "2026-03-10",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 449.85,
-          "invested_amount": 30607.12,
+          "invested_amount": 30501.42,
           "capital_after": 0.0,
-          "shares_after": 131.9631,
-          "avg_cost_after": 463.8738
+          "shares_after": 131.3203,
+          "avg_cost_after": 464.5348
         }
       ],
       "rounds": [
@@ -2464,11 +2464,11 @@
           "days_held": 22,
           "initial_capital": 20000.0,
           "total_invested": 10000.0,
-          "total_proceeds": 10943.23,
-          "entry_avg_price": 406.05,
+          "total_proceeds": 10890.43,
+          "entry_avg_price": 406.8637,
           "exit_price": 444.35,
-          "pnl": 943.23,
-          "pnl_pct": 9.43,
+          "pnl": 890.43,
+          "pnl_pct": 8.9,
           "position_taken": "HALF",
           "ma60_alerted": false
         },
@@ -2476,13 +2476,13 @@
           "entry_date": "2026-02-04",
           "exit_date": "2026-03-04",
           "days_held": 28,
-          "initial_capital": 40943.23,
-          "total_invested": 40943.23,
-          "total_proceeds": 41214.24,
-          "entry_avg_price": 451.5114,
+          "initial_capital": 40890.43,
+          "total_invested": 40890.43,
+          "total_proceeds": 41002.84,
+          "entry_avg_price": 452.1548,
           "exit_price": 454.5,
-          "pnl": 271.0,
-          "pnl_pct": 0.66,
+          "pnl": 112.41,
+          "pnl_pct": 0.27,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
@@ -2498,14 +2498,14 @@
       "total_deposits": 200000.0,
       "end_close": 24.16,
       "end_capital_pool": 0.0,
-      "end_shares": 6133.167,
-      "end_avg_cost": 34.9112,
-      "end_market_value": 148177.32,
-      "end_total_assets": 148177.32,
-      "realized_pnl": 14116.08,
-      "unrealized_pnl": -65938.76,
-      "year_gain": -51822.68,
-      "return_pct": -25.91,
+      "end_shares": 6108.5113,
+      "end_avg_cost": 34.9551,
+      "end_market_value": 147581.63,
+      "end_total_assets": 147581.63,
+      "realized_pnl": 13523.58,
+      "unrealized_pnl": -65941.94,
+      "year_gain": -52418.37,
+      "return_pct": -26.21,
       "trades": [
         {
           "date": "2026-06-29",
@@ -2514,8 +2514,8 @@
           "price": 36.28,
           "invested_amount": 40000.0,
           "capital_after": 40000.0,
-          "shares_after": 1102.5358,
-          "avg_cost_after": 36.28
+          "shares_after": 1100.967,
+          "avg_cost_after": 36.3317
         },
         {
           "date": "2026-06-30",
@@ -2524,8 +2524,8 @@
           "price": 38.42,
           "invested_amount": 40000.0,
           "capital_after": 0.0,
-          "shares_after": 2143.6602,
-          "avg_cost_after": 37.3193
+          "shares_after": 2140.6099,
+          "avg_cost_after": 37.3725
         },
         {
           "date": "2026-07-08",
@@ -2534,8 +2534,8 @@
           "price": 37.14,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 2682.1632,
-          "avg_cost_after": 37.2833
+          "shares_after": 2678.3466,
+          "avg_cost_after": 37.3365
         },
         {
           "date": "2026-08-04",
@@ -2544,8 +2544,8 @@
           "price": 32.15,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3304.2472,
-          "avg_cost_after": 36.3169
+          "shares_after": 3299.5453,
+          "avg_cost_after": 36.3686
         },
         {
           "date": "2026-09-15",
@@ -2554,16 +2554,16 @@
           "price": 35.09,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 3874.2101,
-          "avg_cost_after": 36.1364
+          "shares_after": 3868.6972,
+          "avg_cost_after": 36.1879
         },
         {
           "date": "2026-10-14",
           "action": "SELL_ALL",
           "action_zh": "移動停利出場",
           "price": 39.78,
-          "invested_amount": -154116.08,
-          "capital_after": 174116.08,
+          "invested_amount": -153523.58,
+          "capital_after": 173523.58,
           "shares_after": 0.0,
           "avg_cost_after": 0.0
         },
@@ -2572,20 +2572,20 @@
           "action": "BUY_TRANCHE_1",
           "action_zh": "第一批買進",
           "price": 37.14,
-          "invested_amount": 87058.04,
-          "capital_after": 87058.04,
-          "shares_after": 2344.0506,
-          "avg_cost_after": 37.14
+          "invested_amount": 86761.79,
+          "capital_after": 86761.79,
+          "shares_after": 2332.7498,
+          "avg_cost_after": 37.1929
         },
         {
           "date": "2026-10-16",
           "action": "BUY_TRANCHE_2",
           "action_zh": "加碼買進",
           "price": 37.15,
-          "invested_amount": 87058.04,
+          "invested_amount": 86761.79,
           "capital_after": 0.0,
-          "shares_after": 4687.4703,
-          "avg_cost_after": 37.145
+          "shares_after": 4664.8717,
+          "avg_cost_after": 37.1979
         },
         {
           "date": "2026-11-03",
@@ -2594,8 +2594,8 @@
           "price": 31.48,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 5322.7943,
-          "avg_cost_after": 36.4688
+          "shares_after": 5299.2917,
+          "avg_cost_after": 36.5188
         },
         {
           "date": "2026-12-08",
@@ -2604,8 +2604,8 @@
           "price": 24.68,
           "invested_amount": 20000.0,
           "capital_after": 0.0,
-          "shares_after": 6133.167,
-          "avg_cost_after": 34.9112
+          "shares_after": 6108.5113,
+          "avg_cost_after": 34.9551
         }
       ],
       "rounds": [
@@ -2615,16 +2615,16 @@
           "days_held": 107,
           "initial_capital": 80000.0,
           "total_invested": 140000.0,
-          "total_proceeds": 154116.08,
-          "entry_avg_price": 36.1364,
+          "total_proceeds": 153523.58,
+          "entry_avg_price": 36.1879,
           "exit_price": 39.78,
-          "pnl": 14116.08,
-          "pnl_pct": 10.08,
+          "pnl": 13523.58,
+          "pnl_pct": 9.66,
           "position_taken": "FULL",
           "ma60_alerted": false
         }
       ]
     }
   ],
-  "updated_at": "2026-12-22T13:01:13Z"
+  "updated_at": "2026-12-22T16:10:41Z"
 }

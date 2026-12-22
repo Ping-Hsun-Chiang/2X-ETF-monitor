@@ -14,12 +14,12 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, ".")
+from src.costs import buy_shares  # noqa: E402
 from src.strategy_vii import run_backtest_vii  # noqa: E402
 from src.targets import load_targets  # noqa: E402
 
 ACTS = (0.05, 0.075, 0.10)
 DROPS = (0.03, 0.04, 0.05, 0.06, 0.07, 0.08)
-BUY_FEE = 0.001425
 SPLITS = [("2021-01-01", "訓練 ~2020 → 測試 2021~今"), ("2024-01-01", "訓練 ~2023 → 測試 2024~今")]
 
 
@@ -29,7 +29,7 @@ def dca_return(df: pd.DataFrame, start: str, end: str | None = None) -> float:
         d = d[d["date"] <= pd.Timestamp(end)]
     ym = d["date"].dt.year * 100 + d["date"].dt.month
     first = d[ym != ym.shift()]
-    shares = (20000 * (1 - BUY_FEE) / first["close"]).sum()
+    shares = sum(buy_shares(20000, c) for c in first["close"])
     return shares * d["close"].iloc[-1] / (20000 * len(first)) - 1
 
 

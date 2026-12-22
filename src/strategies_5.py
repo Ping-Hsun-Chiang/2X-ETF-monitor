@@ -11,6 +11,7 @@ from typing import Any
 
 import pandas as pd
 
+from .costs import buy_shares, sell_proceeds
 from .backtest import run_backtest
 from .strategy_vii import run_backtest_vii
 from .strategy import MONTHLY_DEPOSIT, add_moving_averages
@@ -214,7 +215,7 @@ def _run_daily_drop(year_df: pd.DataFrame, drop1: float, drop2: float,
         exited_today = False
         if position != "CASH" and avg_cost > 0:
             if (close / avg_cost - 1) * 100 > exit_pct:
-                proceeds = shares * close
+                proceeds = sell_proceeds(shares, close)
                 capital_pool += proceeds
                 pnl = proceeds - round_total_invested
                 pnl_pct = pnl / round_total_invested if round_total_invested else 0.0
@@ -246,7 +247,7 @@ def _run_daily_drop(year_df: pd.DataFrame, drop1: float, drop2: float,
         if not exited_today:
             if position == "HALF" and drop > drop2 and capital_pool > 0:
                 invest = capital_pool
-                new_shares = invest / close
+                new_shares = buy_shares(invest, close)
                 cost_pool = avg_cost * shares + invest
                 shares += new_shares
                 avg_cost = cost_pool / shares
@@ -263,9 +264,9 @@ def _run_daily_drop(year_df: pd.DataFrame, drop1: float, drop2: float,
 
             if position == "CASH" and drop > drop1 and capital_pool > 0:
                 invest = capital_pool * 0.5
-                new_shares = invest / close
+                new_shares = buy_shares(invest, close)
                 shares += new_shares
-                avg_cost = close
+                avg_cost = invest / new_shares
                 capital_pool -= invest
                 round_entry_date = date
                 round_total_invested = invest
@@ -280,7 +281,7 @@ def _run_daily_drop(year_df: pd.DataFrame, drop1: float, drop2: float,
 
                 if drop > drop2 and capital_pool > 0:
                     invest = capital_pool
-                    new_shares = invest / close
+                    new_shares = buy_shares(invest, close)
                     cost_pool = avg_cost * shares + invest
                     shares += new_shares
                     avg_cost = cost_pool / shares

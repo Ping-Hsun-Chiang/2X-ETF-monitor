@@ -10,13 +10,13 @@
   "signal": "NONE",
   "signal_zh": "無訊號",
   "live_start_date": "2026-07-13",
-  "shares": 6350.3153,
-  "avg_cost": 12.8637,
+  "shares": 6333.837,
+  "avg_cost": 12.8821,
   "capital_pool": 40000.0,
-  "total_assets": 89468.96,
-  "current_pnl": -32219.79,
-  "current_pnl_pct": -39.44,
+  "total_assets": 89340.59,
+  "current_pnl": -32252.28,
+  "current_pnl_pct": -39.53,
   "ma60_alerted_this_round": true,
   "next_actions": [],
-  "updated_at": "2026-12-22T13:01:16Z"
+  "updated_at": "2026-12-22T16:10:45Z"
 }

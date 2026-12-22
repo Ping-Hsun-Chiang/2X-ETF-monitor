@@ -27,6 +27,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
+from .costs import buy_shares, sell_proceeds
 from .backtest import BacktestResult, Deposit, Round, Trade, compute_stats
 from .calendar_tw import next_two_trading_days
 from .strategy import (
@@ -41,8 +42,6 @@ TRAIL_ACTIVATE = 0.075   # 累積損益達 +7.5% 啟動移動停利
 TRAIL_DROP = 0.05        # 自啟動後最高收盤回落 5% → 隔日全數出場
 ENTRY_FRACTION = 0.5     # 空手進場投入資本池比例
 
-BUY_FEE_RATE = 0.001425              # 手續費（未折扣）
-SELL_FEE_RATE = 0.001425 + 0.001     # 手續費 + ETF 證交稅 0.1%
 
 
 @dataclass
@@ -91,7 +90,7 @@ def run_backtest_vii(
     trail_activate: float = TRAIL_ACTIVATE,
     trail_drop: float = TRAIL_DROP,
     month_end_deploy: bool = True,
-    with_fees: bool = False,
+    with_fees: bool = True,
     lag: int = 1,
     calendar: Optional[pd.DatetimeIndex] = None,
 ) -> BacktestResultVII:
@@ -109,8 +108,6 @@ def run_backtest_vii(
     ma20 = work["ma20"].to_numpy(dtype=float)
     ma60 = work["ma60"].to_numpy(dtype=float)
     month_end = _is_last_trading_day_flags(dates, calendar)
-    buy_mult = 1 - BUY_FEE_RATE if with_fees else 1.0
-    sell_mult = 1 - SELL_FEE_RATE if with_fees else 1.0
 
     capital_pool = initial_capital
     shares = 0.0
@@ -140,7 +137,7 @@ def run_backtest_vii(
         if action is Action.SELL_ALL:
             if shares <= 0:
                 return
-            proceeds = shares * price * sell_mult
+            proceeds = sell_proceeds(shares, price) if with_fees else shares * price
             capital_pool += proceeds
             pnl = proceeds - round_total_invested
             rounds.append(Round(
@@ -184,7 +181,7 @@ def run_backtest_vii(
                 invest = capital_pool
                 position = Position.FULL
                 round_position_max = Position.FULL
-            new_shares = invest * buy_mult / price
+            new_shares = buy_shares(invest, price) if with_fees else invest / price
             avg_cost = (avg_cost * shares + invest) / (shares + new_shares)
             shares += new_shares
             capital_pool -= invest

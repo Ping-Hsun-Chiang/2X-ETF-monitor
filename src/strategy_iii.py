@@ -15,6 +15,7 @@ from typing import Optional
 
 import pandas as pd
 
+from .costs import buy_shares, sell_proceeds
 from .backtest import BacktestResult, Deposit, Round, Trade, compute_stats
 from .strategy import (
     Action,
@@ -177,9 +178,9 @@ def run_backtest_iii(
 
             if action is Action.BUY_TRANCHE_1:
                 invest = capital_pool * 0.5
-                new_shares = invest / close
+                new_shares = buy_shares(invest, close)
                 shares += new_shares
-                avg_cost = close
+                avg_cost = invest / new_shares
                 capital_pool -= invest
                 invested_amount = invest
                 round_entry_date = date
@@ -189,7 +190,7 @@ def run_backtest_iii(
 
             elif action is Action.BUY_TRANCHE_2:
                 invest = capital_pool
-                new_shares = invest / close
+                new_shares = buy_shares(invest, close)
                 cost_pool = avg_cost * shares + invest
                 shares += new_shares
                 avg_cost = cost_pool / shares
@@ -199,7 +200,7 @@ def run_backtest_iii(
                 round_position_max = Position.FULL
 
             elif action is Action.SELL_ALL:
-                proceeds = shares * close
+                proceeds = sell_proceeds(shares, close)
                 capital_pool += proceeds
                 pnl = proceeds - round_total_invested
                 pnl_pct = pnl / round_total_invested if round_total_invested else 0.0
