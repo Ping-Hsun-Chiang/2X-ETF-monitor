@@ -102,7 +102,9 @@ class Account:
         return sum(d.amount for d in self.deposits)
 
     def market_value(self, price: float) -> float:
-        return self.shares * price
+        """What selling the holding now would actually return (commission and tax deducted),
+        so open and closed positions are valued on the same basis."""
+        return sell_proceeds(self.shares, price)
 
     def total_assets(self, price: float) -> float:
         return self.cash + self.market_value(price)

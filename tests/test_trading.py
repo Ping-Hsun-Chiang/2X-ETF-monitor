@@ -26,6 +26,12 @@ class CostTests(unittest.TestCase):
 
 
 class StrategyTests(unittest.TestCase):
+    def test_open_holding_is_valued_net_of_selling_costs(self):
+        result = MonthlyDca().run(prices([100.0]))
+        shares = result.account.shares
+        self.assertAlmostEqual(result.end_total_assets, sell_proceeds(shares, 100.0))
+        self.assertLess(result.return_pct, -0.2)   # buy fee + sell fee + tax, price unchanged
+
     def test_dca_invests_every_deposit(self):
         result = MonthlyDca().run(prices([100.0] * 45))
         self.assertEqual(result.account.cash, 0)

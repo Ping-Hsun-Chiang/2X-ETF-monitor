@@ -8,9 +8,9 @@
     "total_realized_pnl": 0,
     "total_deposits": 120000.0,
     "capital_pool": 0.0,
-    "market_value": 82435.97,
-    "total_assets": 82435.97,
-    "current_open_pnl": -37564.03
+    "market_value": 82236.06,
+    "total_assets": 82236.06,
+    "current_open_pnl": -37763.94
   },
   "trades": [
     {
@@ -62,10 +62,10 @@
     "shares": 1220.3697,
     "avg_cost": 98.3309,
     "total_invested": 120000.0,
-    "market_value": 82435.97,
-    "current_pnl": -37564.03,
-    "current_pnl_pct": -31.3,
+    "market_value": 82236.06,
+    "current_pnl": -37763.94,
+    "current_pnl_pct": -31.47,
     "position_taken": "FULL"
   },
-  "updated_at": "2026-12-22T17:12:54Z"
+  "updated_at": "2026-12-22T17:20:10Z"
 }

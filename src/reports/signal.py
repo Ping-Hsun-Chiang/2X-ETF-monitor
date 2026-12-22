@@ -45,7 +45,7 @@ class StatusReport(Report):
             "capital_pool": round(account.cash, 2),
             "total_assets": round(result.end_total_assets, 2),
             "current_pnl": round(pnl, 2),
-            "current_pnl_pct": round((close / account.avg_cost - 1) * 100, 2) if account.shares > 0 else 0.0,
+            "current_pnl_pct": round(pnl / (account.avg_cost * account.shares) * 100, 2) if account.shares > 0 else 0.0,
             "next_actions": strategy.next_actions(result),
             "live_start_date": day(LIVE_START_DATE),
         }
@@ -105,7 +105,7 @@ class LiveTradesReport(Report):
                 "total_invested": round(account.round_invested, 2),
                 "market_value": round(account.market_value(close), 2),
                 "current_pnl": round(pnl, 2),
-                "current_pnl_pct": round((close / avg_cost - 1) * 100, 2),
+                "current_pnl_pct": round(pnl / (avg_cost * account.shares) * 100, 2),
                 "position_taken": account.position.value,
             }
         return {
