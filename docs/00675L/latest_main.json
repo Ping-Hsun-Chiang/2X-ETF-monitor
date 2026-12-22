@@ -18,13 +18,13 @@
   "current_pnl_pct": -30.45,
   "ma60_alerted_this_round": false,
   "next_actions": [],
-  "updated_at": "2026-12-22T16:40:22Z",
+  "updated_at": "2026-12-22T17:06:38Z",
   "pending_note": "",
   "pending_order": null,
   "executed_today": [],
   "trail_status_zh": "移動停利未啟動：收盤達 313.40（均價 +7.5%）後開始追蹤",
   "trail_active": false,
   "trail_peak": 0.0,
-  "strategy": "CT",
+  "strategy": "Main",
   "execution": "next_day_close"
 }

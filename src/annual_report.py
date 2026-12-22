@@ -1,6 +1,5 @@
-"""Per-segment backtest: each segment starts with an empty capital pool, receives 20K on
-the first traded day of every month within the segment, and operates the strategy. Uses
-raw (un-adjusted) prices; the split year (if any) is split into pre / post split segments."""
+"""Per-year backtest: each year starts with an empty capital pool, receives 20K on the
+first traded day of every month, and operates the strategy on split-adjusted prices."""
 from __future__ import annotations
 
 from typing import Any, Optional
@@ -19,81 +18,26 @@ ACTION_SHORT_ZH = {
 
 
 def compute_annual_reports(
-    raw_df: pd.DataFrame,
-    split_date: Optional[pd.Timestamp] = None,
+    adjusted_df: pd.DataFrame,
     backtest_fn=None,
     action_zh: Optional[dict] = None,
 ) -> list[dict[str, Any]]:
-    """Per-year independent backtest, each segment starts with 20K, uses raw prices.
-
-    Pre-split (year < split_date.year) and post-split are grouped so the rolling
-    MA window doesn't span the split boundary (where raw prices are discontinuous).
-    If `split_date` is None (target never split), the whole history is one group.
-    Within each group, each year is a separate backtest run with 20K seed capital
-    and no monthly deposit.
-    """
-    df = raw_df.copy().reset_index(drop=True)
-
-    if split_date is None:
-        reports: list[dict[str, Any]] = []
-        for year in sorted(df["date"].dt.year.unique()):
-            year_df = df[df["date"].dt.year == year]
-            if len(year_df) == 0:
-                continue
-            reports.append(_run_year_segment(
-                df,
-                start_date=year_df["date"].iloc[0],
-                end_date=year_df["date"].iloc[-1],
-                key=str(year),
-                label=str(year),
-                backtest_fn=backtest_fn,
-                action_zh=action_zh,
-            ))
-        return reports
-
-    pre_group = df[df["date"] < split_date].reset_index(drop=True)
-    post_group = df[df["date"] >= split_date].reset_index(drop=True)
-
-    reports: list[dict[str, Any]] = []
-    all_years = sorted(df["date"].dt.year.unique())
-    for year in all_years:
-        if year == split_date.year:
-            pre_year = pre_group[pre_group["date"].dt.year == year]
-            if len(pre_year) > 0:
-                reports.append(_run_year_segment(
-                    pre_group,
-                    start_date=pre_year["date"].iloc[0],
-                    end_date=pre_year["date"].iloc[-1],
-                    key=f"{year}_pre_split",
-                    label=f"{year} 分割前",
-                    backtest_fn=backtest_fn,
-                    action_zh=action_zh,
-                ))
-            post_year = post_group[post_group["date"].dt.year == year]
-            if len(post_year) > 0:
-                reports.append(_run_year_segment(
-                    post_group,
-                    start_date=post_year["date"].iloc[0],
-                    end_date=post_year["date"].iloc[-1],
-                    key=f"{year}_post_split",
-                    label=f"{year} 分割後",
-                    backtest_fn=backtest_fn,
-                    action_zh=action_zh,
-                ))
-        else:
-            year_df = pre_group[pre_group["date"].dt.year == year]
-            if len(year_df) == 0:
-                continue
-            reports.append(_run_year_segment(
-                pre_group,
-                start_date=year_df["date"].iloc[0],
-                end_date=year_df["date"].iloc[-1],
-                key=str(year),
-                label=str(year),
-                backtest_fn=backtest_fn,
-                action_zh=action_zh,
-            ))
-    return reports
+    """Independent backtest per calendar year on split-adjusted prices: each year starts
+    with an empty capital pool and receives 20K every month. Adjusted prices keep the
+    moving averages continuous across a split, so no year is cut in two."""
+    df = adjusted_df.reset_index(drop=True)
+    return [
+        _run_year_segment(
+            df,
+            start_date=year_df["date"].iloc[0],
+            end_date=year_df["date"].iloc[-1],
+            key=str(year),
+            label=str(year),
+            backtest_fn=backtest_fn,
+            action_zh=action_zh,
+        )
+        for year, year_df in df.groupby(df["date"].dt.year)
+    ]
 
 
 def _run_year_segment(

@@ -14,96 +14,77 @@ import pandas as pd
 from .costs import buy_shares, sell_proceeds
 from .backtest import run_backtest
 from .strategy_i_plus import run_backtest_i_plus
-from .strategy_ct import run_backtest_ct
+from .strategy_main import run_backtest_main
 from .strategy import MONTHLY_DEPOSIT, add_moving_averages
+
+FIRST_YEAR = 2021
 
 STRATEGIES_META = [
     {
-        "key": "I", "name": "策略 I", "subtitle": "MA5 / MA20 · 出場 +7.5%",
-        "kind": "MA",
-        "params": {"exit_pct": 7.5},
-        "description": [
-            "空手時，若收盤跌破 MA5 → 第一批進場（投資本池 × 0.5）",
-            "半倉時，若收盤跌破 MA20 → 第二批加碼（投剩餘資本池）",
-            "有部位時，若 close/avg_cost - 1 ≥ +7.5% → 全數出場",
-        ],
-    },
-    {
-        "key": "CT", "name": "策略 CT", "subtitle": "Continuous Trailing · 月底投入 · 移動停利 · 隔天成交",
-        "kind": "CT",
+        "key": "Main", "name": "策略 Main", "kind": "Main", "family": "均線類",
         "params": {"trail_activate_pct": 7.5, "trail_drop_pct": 5.0},
-        "description": [
-            "空手時，收盤跌破 MA5 → 隔天第一批進場（投資本池 × 0.5）",
-            "有部位時，收盤跌破 MA20 或下一個交易日為月底 → 隔天投入全部資本池",
-            "損益 ≥ +7.5% 後啟動移動停利；收盤自最高點回落 5% → 隔天全數出場（移動停利期間不加碼）",
-            "訊號收盤判定、隔天收盤價成交（其餘策略為當天收盤成交）",
-        ],
+        "entry": "收盤 < MA5，投入一半",
+        "add": "收盤 < MA20，或月底，投入全部資本池",
+        "exit": "獲利 +7.5% 後追蹤高點，回落 5% 全賣",
+        "fill": "隔天收盤",
     },
     {
-        "key": "II", "name": "策略 II", "subtitle": "單日跌 1% / 3% · 出場 +2%",
-        "kind": "DAILY_DROP",
-        "params": {"drop1": 1.0, "drop2": 3.0, "exit_pct": 2.0},
-        "description": [
-            "空手時，若今日跌幅 > 1% → 第一批（投池 × 0.5）",
-            "半倉時，若今日跌幅 > 3% → 第二批（投剩餘全部）",
-            "有部位時，若 close/avg_cost - 1 ≥ +2% → 全數出場",
-        ],
-    },
-    {
-        "key": "III", "name": "策略 III", "subtitle": "單日跌 1% / 3% · 出場 +3%",
-        "kind": "DAILY_DROP",
-        "params": {"drop1": 1.0, "drop2": 3.0, "exit_pct": 3.0},
-        "description": [
-            "空手時，若今日跌幅 > 1% → 第一批（投池 × 0.5）",
-            "半倉時，若今日跌幅 > 3% → 第二批（投剩餘全部）",
-            "有部位時，若 close/avg_cost - 1 ≥ +3% → 全數出場",
-        ],
-    },
-    {
-        "key": "IV", "name": "策略 IV", "subtitle": "單日跌 1.5% / 3.5% · 出場 +2%",
-        "kind": "DAILY_DROP",
-        "params": {"drop1": 1.5, "drop2": 3.5, "exit_pct": 2.0},
-        "description": [
-            "空手時，若今日跌幅 > 1.5% → 第一批（投池 × 0.5）",
-            "半倉時，若今日跌幅 > 3.5% → 第二批（投剩餘全部）",
-            "有部位時，若 close/avg_cost - 1 ≥ +2% → 全數出場",
-        ],
-    },
-    {
-        "key": "V", "name": "策略 V", "subtitle": "單日跌 1.5% / 3.5% · 出場 +3%",
-        "kind": "DAILY_DROP",
-        "params": {"drop1": 1.5, "drop2": 3.5, "exit_pct": 3.0},
-        "description": [
-            "空手時，若今日跌幅 > 1.5% → 第一批（投池 × 0.5）",
-            "半倉時，若今日跌幅 > 3.5% → 第二批（投剩餘全部）",
-            "有部位時，若 close/avg_cost - 1 ≥ +3% → 全數出場",
-        ],
-    },
-]
-
-STRATEGIES_META += [
-    {
-        "key": "I+", "name": "策略 I+", "subtitle": "同策略 I · 滿倉後新資金照樣加碼",
-        "kind": "I_PLUS",
+        "key": "I", "name": "策略 I", "kind": "MA", "family": "均線類",
         "params": {"exit_pct": 7.5},
-        "description": [
-            "進出場同策略 I",
-            "滿倉後資本池又有新入金時，收盤跌破 MA20 → 全部投入",
-        ],
+        "entry": "收盤 < MA5，投入一半",
+        "add": "收盤 < MA20，投入剩餘（一輪一次）",
+        "exit": "獲利 +7.5% 全賣",
+        "fill": "當天收盤",
     },
     {
-        "key": "III+", "name": "策略 III+", "subtitle": "同策略 III · 滿倉後新資金照樣加碼",
-        "kind": "DAILY_DROP_PLUS",
+        "key": "I+", "name": "策略 I+", "kind": "I_PLUS", "family": "均線類",
+        "params": {"exit_pct": 7.5},
+        "entry": "同策略 I",
+        "add": "收盤 < MA20 就投入，滿倉後仍可加碼",
+        "exit": "獲利 +7.5% 全賣",
+        "fill": "當天收盤",
+    },
+    {
+        "key": "II", "name": "策略 II", "kind": "DAILY_DROP", "family": "單日跌幅類",
+        "params": {"drop1": 1.0, "drop2": 3.0, "exit_pct": 2.0},
+        "entry": "單日跌 > 1%，投入一半",
+        "add": "單日跌 > 3%，投入剩餘（一輪一次）",
+        "exit": "獲利 +2% 全賣",
+        "fill": "當天收盤",
+    },
+    {
+        "key": "III", "name": "策略 III", "kind": "DAILY_DROP", "family": "單日跌幅類",
         "params": {"drop1": 1.0, "drop2": 3.0, "exit_pct": 3.0},
-        "description": [
-            "進出場同策略 III",
-            "滿倉後資本池又有新入金時，單日跌幅 > 3% → 全部投入",
-        ],
+        "entry": "單日跌 > 1%，投入一半",
+        "add": "單日跌 > 3%，投入剩餘（一輪一次）",
+        "exit": "獲利 +3% 全賣",
+        "fill": "當天收盤",
+    },
+    {
+        "key": "III+", "name": "策略 III+", "kind": "DAILY_DROP_PLUS", "family": "單日跌幅類",
+        "params": {"drop1": 1.0, "drop2": 3.0, "exit_pct": 3.0},
+        "entry": "單日跌 > 1%，投入一半",
+        "add": "單日跌 > 3% 就投入，滿倉後仍可加碼",
+        "exit": "獲利 +3% 全賣",
+        "fill": "當天收盤",
+    },
+    {
+        "key": "IV", "name": "策略 IV", "kind": "DAILY_DROP", "family": "單日跌幅類",
+        "params": {"drop1": 1.5, "drop2": 3.5, "exit_pct": 2.0},
+        "entry": "單日跌 > 1.5%，投入一半",
+        "add": "單日跌 > 3.5%，投入剩餘（一輪一次）",
+        "exit": "獲利 +2% 全賣",
+        "fill": "當天收盤",
+    },
+    {
+        "key": "V", "name": "策略 V", "kind": "DAILY_DROP", "family": "單日跌幅類",
+        "params": {"drop1": 1.5, "drop2": 3.5, "exit_pct": 3.0},
+        "entry": "單日跌 > 1.5%，投入一半",
+        "add": "單日跌 > 3.5%，投入剩餘（一輪一次）",
+        "exit": "獲利 +3% 全賣",
+        "fill": "當天收盤",
     },
 ]
-STRATEGIES_META.sort(key=lambda m: ["I", "I+", "II", "III", "III+", "IV", "V", "CT"].index(m["key"]))
-
-YEARS = [2021, 2022, 2023, 2024, 2025, 2026]
 
 
 def _run_strategy_i(df_ma_full: pd.DataFrame, year_df: pd.DataFrame,
@@ -369,10 +350,9 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
     results: dict[str, dict] = {}
     pivot: dict[str, dict[str, float]] = {}
 
-    for year in YEARS:
+    years = sorted(y for y in adjusted_df["date"].dt.year.unique() if y >= FIRST_YEAR)
+    for year in years:
         year_df = adjusted_df[adjusted_df["date"].dt.year == year].reset_index(drop=True)
-        if len(year_df) == 0:
-            continue
         year_results: dict[str, Any] = {}
         year_pivot: dict[str, float] = {}
         for meta in STRATEGIES_META:
@@ -380,8 +360,8 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
                 r = _run_strategy_i(df_ma, year_df)
             elif meta["kind"] == "I_PLUS":
                 r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_i_plus)
-            elif meta["kind"] == "CT":
-                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_ct)
+            elif meta["kind"] == "Main":
+                r = _run_strategy_i(df_ma, year_df, backtest_fn=run_backtest_main)
             else:
                 p = meta["params"]
                 r = _run_daily_drop(year_df, p["drop1"], p["drop2"], p["exit_pct"],
@@ -393,17 +373,9 @@ def compute_5_strategies(adjusted_df: pd.DataFrame, target_id: str) -> dict:
 
     return {
         "stock_id": target_id,
-        "years": YEARS,
-        "strategies": [
-            {
-                "key": m["key"],
-                "name": m["name"],
-                "subtitle": m["subtitle"],
-                "params": m["params"],
-                "description": m["description"],
-            }
-            for m in STRATEGIES_META
-        ],
+        "as_of_date": adjusted_df["date"].iloc[-1].strftime("%Y-%m-%d"),
+        "years": [int(y) for y in years],
+        "strategies": [{k: v for k, v in m.items() if k != "kind"} for m in STRATEGIES_META],
         "pivot": pivot,
         "results": results,
     }

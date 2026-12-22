@@ -1,148 +1,72 @@
-const SIGNAL_CLASS = {
-  NONE: 'none',
-  BUY_TRANCHE_1: 'buy',
-  BUY_TRANCHE_2: 'buy',
-  ALERT_MA60: 'alert',
-  SELL_ALL: 'sell',
-};
-
-function fmt(n) {
-  return typeof n === 'number' ? n.toFixed(2) : '-';
-}
-
-function fmtCurrency(n) {
-  if (typeof n !== 'number') return '-';
-  const abs = Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
-  if (n > 0) return `+${abs}`;
-  if (n < 0) return `-${abs}`;
-  return `${abs}`;
-}
-
-function fmtPct(n) {
-  if (typeof n !== 'number') return '-';
-  const sign = n > 0 ? '+' : '';
-  return `${sign}${n.toFixed(2)}%`;
-}
-
-async function loadAnnualBacktest(url = './annual_backtest.json', suffix = '') {
-  try {
-    const resp = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
-    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    const data = await resp.json();
-    renderAnnualBacktest(data, suffix);
-  } catch (err) {
-    console.error(`Failed to load ${url}:`, err);
-  }
-}
-
-function renderAnnualBacktest(data, suffix = '') {
-  const segments = data.segments || data.years || [];
-  if (!segments.length) return;
-
-  const gid = (id) => document.getElementById(id + suffix);
-
-  const returns = segments.map((s) => s.return_pct);
-  const avg = returns.reduce((a, b) => a + b, 0) / returns.length;
-  const positive = segments.filter((s) => s.return_pct > 0);
-  const negative = segments.filter((s) => s.return_pct < 0);
-  const best = segments.reduce((a, b) => (a.return_pct > b.return_pct ? a : b));
-  const worst = segments.reduce((a, b) => (a.return_pct < b.return_pct ? a : b));
-  const summaryCard = gid('annual-summary-card');
-  if (summaryCard) summaryCard.hidden = false;
-  const summaryEl = gid('annual-summary');
-  if (summaryEl) {
-    summaryEl.innerHTML = `
-      <div><span class="k">段數</span><span class="v">${segments.length}</span></div>
-      <div><span class="k">平均報酬率</span><span class="v">${fmtPct(avg)}</span></div>
-      <div><span class="k">正報酬 / 負報酬</span><span class="v">${positive.length} / ${negative.length}</span></div>
-      <div><span class="k">勝率</span><span class="v">${((positive.length / segments.length) * 100).toFixed(1)}%</span></div>
-      <div><span class="k">最佳一段</span><span class="v">${best.label} ${fmtPct(best.return_pct)}</span></div>
-      <div><span class="k">最差一段</span><span class="v">${worst.label} ${fmtPct(worst.return_pct)}</span></div>
-      <div><span class="k">回測起</span><span class="v">${data.start_date}</span></div>
-      <div><span class="k">至</span><span class="v">${data.end_date}</span></div>
-    `;
+/* Annual backtest page: strategy Main vs monthly DCA, one independent run per year. */
+class AnnualPage extends Page {
+  async load() {
+    const data = await this.fetchJSON('./annual.json');
+    this.stamp(data);
+    const dca = new Map(data.strategies.DCA.map((s) => [s.key, s]));
+    const years = data.strategies.Main.map((main) => ({ main, dca: dca.get(main.key) }));
+    this.renderOverview(years);
+    this.html('annual-list', [...years].reverse().map((y) => this.yearCard(y, data.as_of_date)).join(''));
   }
 
-  const listEl = gid('annual-list');
-  if (!listEl) return;
-  listEl.innerHTML = segments.map((s) => renderYearCard(s)).join('');
-}
+  renderOverview(years) {
+    const average = (side) => years.reduce((sum, y) => sum + y[side].return_pct, 0) / years.length;
+    const positive = (side) => years.filter((y) => y[side].return_pct > 0).length;
+    const extreme = (side, pick) => {
+      const y = years.reduce((a, b) => (pick(b[side].return_pct, a[side].return_pct) ? b : a));
+      return `${y[side].label} ${Format.pct(y[side].return_pct)}`;
+    };
+    const row = (title, f) => `<tr><th>${title}</th><td>${f('main')}</td><td>${f('dca')}</td></tr>`;
+    this.html('annual-overview', this.table(['指標', '策略 Main', '定期定額'], [
+      row('平均年報酬率', (s) => Format.pct(average(s))),
+      row('正報酬年數', (s) => `${positive(s)} / ${years.length}`),
+      row('最佳年度', (s) => extreme(s, (a, b) => a > b)),
+      row('最差年度', (s) => extreme(s, (a, b) => a < b)),
+    ]));
+    const wins = years.filter((y) => y.main.return_pct > y.dca.return_pct).length;
+    this.text('annual-verdict', `${years.length} 個年度中，策略 Main 有 ${wins} 年報酬率高於定期定額。`);
+  }
 
-function renderYearCard(s) {
-  const retClass = s.return_pct > 0 ? 'pos' : s.return_pct < 0 ? 'neg' : 'zero';
-  const retSign = s.return_pct >= 0 ? '+' : '';
-  const gainClass = s.year_gain > 0 ? 'pos' : s.year_gain < 0 ? 'neg' : '';
-  const trades = (s.trades || [])
-    .map(
-      (t) => `
-    <li class="${SIGNAL_CLASS[t.action] || 'none'}">
-      <span class="td-date">${t.date}</span>
-      <span>${t.action_zh} @ ${fmt(t.price)}${t.invested_amount > 0 ? '｜投入 ' + fmtCurrency(t.invested_amount) : ''}</span>
-      <span class="td-price">資本池 → ${fmtCurrency(t.capital_after)}</span>
-    </li>
-  `,
-    )
-    .join('');
-  const rounds = (s.rounds || [])
-    .map(
-      (r) => `
-    <li class="${r.pnl > 0 ? 'win' : 'loss'}">
-      <div><strong>${r.entry_date} → ${r.exit_date}</strong>（${r.days_held} 天，${r.position_taken}）</div>
-      <div>投入 ${fmtCurrency(r.total_invested)}｜出場 ${fmtCurrency(r.total_proceeds)}｜損益 <strong>${fmtCurrency(r.pnl)}（${fmtPct(r.pnl_pct)}）</strong></div>
-    </li>
-  `,
-    )
-    .join('');
-
-  return `
-    <details class="annual-card">
+  yearCard({ main, dca }, asOf) {
+    const diff = main.return_pct - dca.return_pct;
+    const ongoing = main.key === asOf.slice(0, 4) ? '（進行中）' : '';
+    const value = (label, n, suffix = '') =>
+      `<span class="year-value"><span class="k">${label}</span><span class="${Format.tone(n)}">${Format.pct(n)}${suffix}</span></span>`;
+    return `<details class="annual-card">
       <summary>
         <span class="disclosure">▸</span>
         <div class="annual-label-block">
-          <span class="annual-year">${s.label}</span>
-          <span class="annual-sublabel">期末總資產 ${fmtCurrency(s.end_total_assets)}</span>
+          <span class="annual-year">${main.label}</span>
+          <span class="annual-sublabel">${main.start_date.slice(5)} ~ ${main.end_date.slice(5)}${ongoing}</span>
         </div>
-        <span class="annual-return ${retClass}">${retSign}${s.return_pct.toFixed(2)}%</span>
+        ${value('Main', main.return_pct)}
+        ${value('定期定額', dca.return_pct)}
+        ${value('差距', Math.round(diff * 100) / 100)}
       </summary>
-      <div class="annual-detail">
-        <div class="metric-block">
-          <h5>段內回顧</h5>
-          <dl class="metric-list">
-            <div><dt>回測期間</dt><dd>${s.start_date} ~ ${s.end_date}</dd></div>
-            <div><dt>本段入金</dt><dd>${fmtCurrency(s.total_deposits)} <span class="muted">（${s.months_deposited} 個月）</span></dd></div>
-            <div><dt>段末總資產</dt><dd>${fmtCurrency(s.end_total_assets)}</dd></div>
-            <div><dt>段獲利</dt><dd class="${gainClass}">${fmtCurrency(s.year_gain)}</dd></div>
-            <div><dt>報酬率</dt><dd class="${retClass}">${retSign}${s.return_pct.toFixed(2)}%</dd></div>
-          </dl>
-        </div>
-        <div class="metric-block">
-          <h5>期末部位快照</h5>
-          <dl class="metric-list">
-            <div><dt>期末收盤價</dt><dd>${fmt(s.end_close)}</dd></div>
-            <div><dt>資本池</dt><dd>${fmtCurrency(s.end_capital_pool)}</dd></div>
-            <div><dt>持股數</dt><dd>${s.end_shares.toFixed(2)}</dd></div>
-            <div><dt>成本均價</dt><dd>${s.end_avg_cost ? fmt(s.end_avg_cost) : '-'}</dd></div>
-            <div><dt>持股市值</dt><dd>${fmtCurrency(s.end_market_value)}</dd></div>
-          </dl>
-        </div>
-        <div class="metric-block">
-          <h5>當段操作（${s.trades.length} 筆進出 · ${s.rounds.length} 輪完成）</h5>
-          ${trades ? `<ul class="year-trades">${trades}</ul>` : '<p class="muted small">本段無訊號觸發（MA60 熱身期或無破線）。</p>'}
-          ${rounds ? `<h6>完成輪次</h6><ul class="year-rounds">${rounds}</ul>` : ''}
-        </div>
+      <div class="annual-detail two-col-panel">
+        <div>${this.detail('策略 Main', main)}</div>
+        <div>${this.detail('定期定額', dca)}</div>
       </div>
-    </details>
-  `;
+    </details>`;
+  }
+
+  detail(title, s) {
+    const trades = s.trades.map((t) => `
+      <li class="${SIGNAL_CLASS[t.action] || 'none'}">
+        <span class="td-date">${t.date}</span>
+        <span>${t.action_zh} @ ${Format.price(t.price)}${t.invested_amount > 0 ? `｜投入 ${Format.number(t.invested_amount)}` : ''}</span>
+      </li>`).join('');
+    return `${this.metrics(title, [
+      ['本年入金', `${Format.number(s.total_deposits)}（${s.months_deposited} 個月）`],
+      ['期末總資產', Format.number(s.end_total_assets)],
+      ['本年損益', Format.currency(s.year_gain), Format.tone(s.year_gain)],
+      ['期末資本池', Format.number(s.end_capital_pool)],
+      ['期末持股市值', Format.number(s.end_market_value)],
+      ['成本均價（還原）', s.end_avg_cost ? Format.price(s.end_avg_cost) : '-'],
+    ])}
+    <div class="metric-block"><h5>交易紀錄（${s.trades.length} 筆）</h5>
+      ${trades ? `<ul class="year-trades">${trades}</ul>` : '<p class="muted small">本年沒有觸發交易。</p>'}</div>`;
+  }
 }
 
-function boot() {
-  loadAnnualBacktest('./annual_backtest.json', '');
-  loadAnnualBacktest('./annual_backtest_iii.json', '-iii');
-  loadAnnualBacktest('./annual_backtest_ct.json', '-ct');
-}
-
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', boot);
-} else {
-  boot();
-}
+new AnnualPage().start();

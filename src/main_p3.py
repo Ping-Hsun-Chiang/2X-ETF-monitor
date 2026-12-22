@@ -17,10 +17,9 @@ import pandas as pd
 
 from .annual_report import compute_annual_reports
 from .calendar_tw import load_calendar
-from .comparison_report import compute_comparison
 from .dca_report import compute_dca_comparison, compute_dca_live, fetch_0050_dividends
 from .strategies_5 import compute_5_strategies
-from .backtest import BacktestResult, run_backtest
+from .backtest import BacktestResult, run_backtest, run_backtest_dca
 from .fetch_data import fetch_daily_close
 from .split_adjust import adjust_for_split
 from .state import LatestState, build_latest_state
@@ -34,13 +33,13 @@ from .strategy import (
 )
 from .strategy_iii import describe_next_actions_iii, run_backtest_iii
 from .strategy_i_plus import describe_next_actions_i_plus, run_backtest_i_plus
-from .strategy_ct import (
+from .strategy_main import (
     TRAIL_ACTIVATE,
     TRAIL_DROP,
-    BacktestResultCT,
-    describe_next_actions_ct,
+    BacktestResultMain,
+    describe_next_actions_main,
     describe_pending_order,
-    run_backtest_ct,
+    run_backtest_main,
 )
 from .targets import BENCHMARK_RAW_CSV, Target, get_target
 
@@ -63,7 +62,7 @@ SIGNAL_ZH_III = {
     Action.SELL_ALL: "獲利出場（累積損益達 +3%）",
 }
 
-ACTION_SHORT_ZH_CT = {
+ACTION_SHORT_ZH_MAIN = {
     Action.BUY_TRANCHE_1: "第一批買進",
     Action.BUY_TRANCHE_2: "加碼買進",
     Action.SELL_ALL: "移動停利出場",
@@ -135,11 +134,11 @@ def write_json(payload: dict, path: Path) -> None:
         f.write("\n")
 
 
-def build_status_payload_ct(result: BacktestResultCT, stock_id: str) -> dict:
-    """Strategy CT status: the 'signal' is the order to place on the NEXT trading day
+def build_status_payload_main(result: BacktestResultMain, stock_id: str) -> dict:
+    """Strategy Main status: the 'signal' is the order to place on the NEXT trading day
     (decided on today's close), not something already executed today."""
     state = build_latest_state(result)
-    payload = build_status_payload(state, stock_id, next_actions=describe_next_actions_ct(result))
+    payload = build_status_payload(state, stock_id, next_actions=describe_next_actions_main(result))
     order = describe_pending_order(result)
     if order:
         amount = f" · 約 {order['amount']:,.0f} 元" if order.get("amount") else ""
@@ -152,7 +151,7 @@ def build_status_payload_ct(result: BacktestResultCT, stock_id: str) -> dict:
         payload["pending_note"] = ""
     payload["pending_order"] = order
     executed = [
-        f"{ACTION_SHORT_ZH_CT[t.action]} @ {t.price:.2f}"
+        f"{ACTION_SHORT_ZH_MAIN[t.action]} @ {t.price:.2f}"
         for t in result.trades if t.date == state.date
     ]
     payload["executed_today"] = executed
@@ -172,7 +171,7 @@ def build_status_payload_ct(result: BacktestResultCT, stock_id: str) -> dict:
                                       + payload["trail_status_zh"])
     payload["trail_active"] = result.trailing_active
     payload["trail_peak"] = round(result.trail_peak, 4)
-    payload["strategy"] = "CT"
+    payload["strategy"] = "Main"
     payload["execution"] = "next_day_close"
     return payload
 
@@ -185,9 +184,9 @@ ACTION_SHORT_ZH_PLUS = {
 }
 
 
-def _write_plus_outputs(adjusted: pd.DataFrame, raw: pd.DataFrame, target: Target) -> None:
+def _write_plus_outputs(adjusted: pd.DataFrame, target: Target) -> None:
     """Strategies I+ / III+: like I / III, but a FULL position keeps investing new deposits
-    whenever the add-on condition fires again. Writes latest / live_trades / annual JSON."""
+    whenever the add-on condition fires again. Writes latest / live_trades JSON."""
     for key, suffix, fn, signal_map in (
         ("I+", "i_plus", run_backtest_i_plus, SIGNAL_ZH),
         ("III+", "iii_plus", partial(run_backtest_iii, refire=True), SIGNAL_ZH_III),
@@ -213,17 +212,6 @@ def _write_plus_outputs(adjusted: pd.DataFrame, raw: pd.DataFrame, target: Targe
         live["strategy"] = key
         write_json(live, target.docs_dir / f"live_trades_{suffix}.json")
 
-        segments = compute_annual_reports(
-            raw, split_date=target.split_date_ts, backtest_fn=fn, action_zh=ACTION_SHORT_ZH_PLUS)
-        write_json({
-            "stock_id": target.id,
-            "strategy": key,
-            "monthly_deposit": MONTHLY_DEPOSIT,
-            "start_date": segments[0]["start_date"] if segments else None,
-            "end_date": segments[-1]["end_date"] if segments else None,
-            "segments": segments,
-            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        }, target.docs_dir / f"annual_backtest_{suffix}.json")
 
 
 def _num_or_none(v) -> Optional[float]:
@@ -455,10 +443,10 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     payload_iii["strategy"] = "III"
     write_json(payload_iii, docs_dir / "latest_iii.json")
 
-    # 策略 CT：今日收盤判定訊號 → 明日下單（隔日成交）
-    result_ct = run_backtest_ct(adjusted, start_date=LIVE_START_DATE, calendar=load_calendar())
-    payload_ct = build_status_payload_ct(result_ct, target.id)
-    write_json(payload_ct, docs_dir / "latest_ct.json")
+    # 策略 Main：今日收盤判定訊號 → 明日下單（隔日成交）
+    result_main = run_backtest_main(adjusted, start_date=LIVE_START_DATE, calendar=load_calendar())
+    payload_main = build_status_payload_main(result_main, target.id)
+    write_json(payload_main, docs_dir / "latest_main.json")
 
     # 圖表顯示用原始未還原價格（策略仍用還原後的 adjusted 資料）
     history = build_history_payload(raw, target.id, target.split_date_ts)
@@ -470,58 +458,32 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     live_iii = build_live_trades_payload(result_iii, state_iii.date, target.id)
     write_json(live_iii, docs_dir / "live_trades_iii.json")
 
-    live_ct = build_live_trades_payload(
-        result_ct, result_ct.df["date"].iloc[-1], target.id, action_zh=ACTION_SHORT_ZH_CT)
-    for item, sig in zip(live_ct["trades"], result_ct.signals or []):
+    live_main = build_live_trades_payload(
+        result_main, result_main.df["date"].iloc[-1], target.id, action_zh=ACTION_SHORT_ZH_MAIN)
+    for item, sig in zip(live_main["trades"], result_main.signals or []):
         item["signal_date"] = sig.signal_date.strftime("%Y-%m-%d")
         item["reason"] = sig.reason
         item["action_zh"] = f"{item['action_zh']}（{sig.signal_date.strftime('%m/%d')} 訊號）"
-    live_ct["strategy"] = "CT"
-    live_ct["execution"] = "next_day_close"
-    write_json(live_ct, docs_dir / "live_trades_ct.json")
+    live_main["strategy"] = "Main"
+    live_main["execution"] = "next_day_close"
+    write_json(live_main, docs_dir / "live_trades_main.json")
 
-    # 年度回測：策略 I
-    annual_segments = compute_annual_reports(raw, split_date=target.split_date_ts)
-    annual_payload = {
-        "stock_id": target.id,
-        "strategy": "I",
-        "monthly_deposit": MONTHLY_DEPOSIT,
-        "start_date": annual_segments[0]["start_date"] if annual_segments else None,
-        "end_date": annual_segments[-1]["end_date"] if annual_segments else None,
-        "segments": annual_segments,
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    # 年度回測：策略 Main vs 定期定額（頁面只比較這兩者）
+    annual = {
+        "Main": compute_annual_reports(adjusted, backtest_fn=run_backtest_main,
+                                       action_zh=ACTION_SHORT_ZH_MAIN),
+        "DCA": compute_annual_reports(adjusted, backtest_fn=run_backtest_dca,
+                                      action_zh={Action.BUY_TRANCHE_2: "每月投入"}),
     }
-    write_json(annual_payload, docs_dir / "annual_backtest.json")
-
-    # 年度回測：策略 III
-    annual_iii_segments = compute_annual_reports(raw, split_date=target.split_date_ts, backtest_fn=run_backtest_iii)
-    annual_iii_payload = {
+    write_json({
         "stock_id": target.id,
-        "strategy": "III",
         "monthly_deposit": MONTHLY_DEPOSIT,
-        "start_date": annual_iii_segments[0]["start_date"] if annual_iii_segments else None,
-        "end_date": annual_iii_segments[-1]["end_date"] if annual_iii_segments else None,
-        "segments": annual_iii_segments,
+        "as_of_date": adjusted["date"].iloc[-1].strftime("%Y-%m-%d"),
+        "strategies": annual,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
-    write_json(annual_iii_payload, docs_dir / "annual_backtest_iii.json")
+    }, docs_dir / "annual.json")
 
-    # 年度回測：策略 CT（隔日成交）
-    annual_ct_segments = compute_annual_reports(
-        raw, split_date=target.split_date_ts, backtest_fn=run_backtest_ct, action_zh=ACTION_SHORT_ZH_CT)
-    annual_ct_payload = {
-        "stock_id": target.id,
-        "strategy": "CT",
-        "execution": "next_day_close",
-        "monthly_deposit": MONTHLY_DEPOSIT,
-        "start_date": annual_ct_segments[0]["start_date"] if annual_ct_segments else None,
-        "end_date": annual_ct_segments[-1]["end_date"] if annual_ct_segments else None,
-        "segments": annual_ct_segments,
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
-    write_json(annual_ct_payload, docs_dir / "annual_backtest_ct.json")
-
-    _write_plus_outputs(adjusted, raw, target)
+    _write_plus_outputs(adjusted, target)
 
     # 定期定額（與實盤模擬同一起算日），供首頁成效表比較
     write_json(compute_dca_live(adjusted, target.id), docs_dir / "live_trades_dca.json")
@@ -532,40 +494,22 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     dca_payload["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     write_json(dca_payload, docs_dir / "dca_comparison.json")
 
-    # 策略對照：I vs II~V 於 2021 ~ 2026
-    comparison_reports = compute_comparison(adjusted)
-    comparison_payload = {
-        "stock_id": target.id,
-        "years": comparison_reports,
-        "note": "兩策略內部皆用 adjusted (還原後) 價位計算。策略 B 的 baseline = 該年第一個交易日 adjusted close。",
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
-    write_json(comparison_payload, docs_dir / "comparison.json")
-
-    # 5 策略對照（I / II / III / IV / V）於 2021 ~ 2026
-    strategies_5_payload = compute_5_strategies(adjusted, target.id)
-    strategies_5_payload["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    write_json(strategies_5_payload, docs_dir / "strategies_5.json")
+    # 各策略回測對照
+    comparison = compute_5_strategies(adjusted, target.id)
+    comparison["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    write_json(comparison, docs_dir / "comparison.json")
 
     print_summary(payload, prev_date, latest_json)
-    print(f"\n策略 CT    : {payload_ct['position_zh']}｜均價 {payload_ct['avg_cost']}｜"
-          f"資本池 {payload_ct['capital_pool']:,.0f}｜{payload_ct['signal_zh']}")
-    if payload_ct.get("trail_status_zh"):
-        print(f"              {payload_ct['trail_status_zh']}")
+    print(f"\n策略 Main    : {payload_main['position_zh']}｜均價 {payload_main['avg_cost']}｜"
+          f"資本池 {payload_main['capital_pool']:,.0f}｜{payload_main['signal_zh']}")
+    if payload_main.get("trail_status_zh"):
+        print(f"              {payload_main['trail_status_zh']}")
     print(f"歷史序列    : {docs_dir / 'history.json'}（{len(history['segments'])} 段）")
     for seg in history["segments"]:
         print(f"  {seg['label']:16s}: {seg['count']:>4} 天（{seg['start_date']} ~ {seg['end_date']}）")
     print(f"實盤紀錄    : {docs_dir / 'live_trades.json'}（{len(live_trades_payload['trades'])} 筆交易 / {len(live_trades_payload['rounds'])} 輪完成）")
-    print(f"年度回測    : {docs_dir / 'annual_backtest.json'}（{len(annual_segments)} 段，每段月入金 20K）")
-    for s in annual_segments:
-        print(f"  {s['label']:14s}: 入金 {s['total_deposits']:>7,.0f} ({s['months_deposited']:>2}月) | 期末總資產 {s['end_total_assets']:>9,.0f} TWD | 報酬率 {s['return_pct']:>+7.2f}% | 交易 {len(s['trades']):>2} / 完成輪 {len(s['rounds']):>2}")
-
-    print(f"\n策略對照    : {docs_dir / 'comparison.json'}（{len(comparison_reports)} 年）")
-    for c in comparison_reports:
-        a, b = c['strategy_a'], c['strategy_b']
-        print(f"  {c['year']} (baseline adj={c['baseline_adjusted']}):")
-        print(f"    A (MA)      : 期末 {a['end_total_assets']:>9,.0f} 報酬 {a['return_pct']:>+7.2f}% 交易{a['num_trades']:>3} 完成{a['num_completed_rounds']:>2}")
-        print(f"    B (drop 5%) : 期末 {b['end_total_assets']:>9,.0f} 報酬 {b['return_pct']:>+7.2f}% 交易{b['num_trades']:>3} 完成{b['num_completed_rounds']:>2}")
+    print(f"年度回測    : {docs_dir / 'annual.json'}（Main / 定期定額，{len(annual['Main'])} 年）")
+    print(f"策略對照    : {docs_dir / 'comparison.json'}（{len(comparison['years'])} 年）")
 
 
 def fetch_benchmark_standalone() -> tuple[pd.DataFrame, list[dict]]:

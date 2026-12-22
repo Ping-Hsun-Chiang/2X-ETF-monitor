@@ -6,60 +6,60 @@
   <meta name="color-scheme" content="light dark">
   <title data-template="持續投入 · 大盤比較 · {id}">持續投入 · 大盤比較 · 00631L</title>
   <link rel="stylesheet" href="../style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 </head>
 <body>
   <script>window.TARGET_ID = "00631L";</script>
   <button id="hamburger" class="hamburger" type="button" aria-label="選單" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
-  <nav id="menu" class="menu" hidden aria-label="主選單">
-    <a href="../index.html" class="menu-item">⇦ 切換標的物</a>
-    <a href="./" class="menu-item">首頁 · 訊號監控</a>
-    <a href="./annual.html" class="menu-item">主策略年度回測投報率</a>
-    <a href="./comparison.html" class="menu-item">各策略回測對照</a>
-    <a href="./dca.html" class="menu-item">持續投入 · 大盤比較</a>
-  </nav>
+  <nav id="menu" class="menu" hidden aria-label="主選單"></nav>
 
   <main class="container container-wide">
     <header>
       <h1>持續投入 · 大盤比較</h1>
-      <p class="subtitle" id="dca-subtitle">從 2021-01 起、每月月初可用 20,000 · 各種投入方式的長期報酬對照</p>
+      <p class="subtitle" id="dca-subtitle">-</p>
+      <p class="as-of" id="as-of-line"></p>
     </header>
-
+    <div id="error-banner" class="card error-card" hidden></div>
+    <section class="section-header">
+      <h2>1. 比較哪些投入方式</h2>
+      <p class="subtitle">以下每一段都依 A → G 的順序排列</p>
+    </section>
+    <div id="dca-cards"></div>
+    <section class="section-header">
+      <h2>2. 期末結果</h2>
+    </section>
     <section class="card">
-      <div class="label">投入方式簡述</div>
-      <div id="dca-cards" class="dca-cards"></div>
+      <div class="label">報酬總表</div>
+      <div id="dca-results" class="pivot-wrapper"></div>
     </section>
-
+    <section class="section-header">
+      <h2>3. 走勢</h2>
+      <p class="subtitle">點圖例可以隱藏或顯示單一方案</p>
+    </section>
     <section class="card">
-      <div class="label">年度報酬率總表</div>
-      <div id="dca-table" class="pivot-wrapper"></div>
+      <div class="label">資本淨值走勢</div>
+      <div class="chart-container-large"><canvas id="dca-chart"></canvas></div>
     </section>
-
+    <section class="section-header">
+      <h2>4. 期末部位與交易活動</h2>
+    </section>
     <section class="card">
-      <div class="label">資本淨值走勢對照（2021 到現在）</div>
-      <div class="chart-container-large">
-        <canvas id="dca-chart"></canvas>
-      </div>
+      <div class="label">部位明細</div>
+      <div id="dca-positions" class="pivot-wrapper"></div>
+      <p class="muted small">0050 已還原配息與分割；<span id="dca-split-note"></span></p>
     </section>
-
-    <section class="card">
-      <div class="label">各方案期末結算</div>
-      <div id="dca-summary-wrapper" class="pivot-wrapper"></div>
-      <p class="muted small" style="margin-top: 0.7rem;">
-        ✓ 0050 (方案 A) 已還原<strong>配息</strong>（除息日累積 pending_cash、下月月初一起投入）
-        與<strong>分割</strong>（2025-06-18 1:4 分割，shares 自動 × 4）。<br>
-        ✓ <span id="dca-split-note">00631L 分割還原後價位；槓桿型 ETF 一般不配息。</span>
-      </p>
+    <section class="section-header">
+      <h2>5. 附錄：0050 配息與分割紀錄</h2>
     </section>
-
-    <section id="dca-events-card" class="card" hidden>
-      <div class="label">A 方案（0050）除息 / 分割紀錄</div>
-      <div id="dca-events-body"></div>
-    </section>
+    <details class="card">
+      <summary>展開紀錄</summary>
+      <div id="dca-events"></div>
+    </details>
 
     <footer>
+      <div id="date-line" class="date-line"></div>
       <div id="updated-line" class="updated-line"></div>
       <div class="disclaimer">本頁面僅為個人策略回測顯示用途，非投資建議。回測已扣手續費 0.1425%（最低 20 元）與賣出證交稅 0.1%，未含滑價。</div>
     </footer>
@@ -67,6 +67,7 @@
 
   <script src="../meta.js"></script>
   <script src="../nav.js"></script>
+  <script src="../common.js"></script>
   <script src="../dca.js"></script>
 </body>
 </html>

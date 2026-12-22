@@ -286,3 +286,40 @@ def run_backtest(
         round_total_invested=round_total_invested,
         round_position_max=round_position_max,
     )
+
+
+def run_backtest_dca(
+    df: pd.DataFrame,
+    start_date: Optional[pd.Timestamp] = None,
+    initial_capital: float = 0.0,
+    monthly_deposit: float = MONTHLY_DEPOSIT,
+) -> BacktestResult:
+    """Monthly DCA: every deposit is invested in full on the day it arrives, never sold."""
+    if start_date is not None:
+        df = df[df["date"] >= pd.Timestamp(start_date)]
+    df = df.reset_index(drop=True)
+
+    shares = avg_cost = 0.0
+    pool = initial_capital
+    trades: list[Trade] = []
+    deposits: list[Deposit] = []
+    month = None
+    for date, close in zip(df["date"], df["close"]):
+        if (date.year, date.month) == month:
+            continue
+        month = (date.year, date.month)
+        pool += monthly_deposit
+        deposits.append(Deposit(date, date.year, date.month, monthly_deposit, pool))
+        new_shares = buy_shares(pool, close)
+        total = shares + new_shares
+        new_avg = (avg_cost * shares + pool) / total
+        trades.append(Trade(date, Action.BUY_TRANCHE_2, close, pool, 0.0,
+                            shares, total, avg_cost, new_avg, pool))
+        shares, avg_cost, pool = total, new_avg, 0.0
+
+    return BacktestResult(
+        df=df, trades=trades, rounds=[], deposits=deposits, stats=compute_stats([]),
+        final_position=Position.FULL if shares > 0 else Position.CASH,
+        final_shares=shares, final_avg_cost=avg_cost, final_capital_pool=pool,
+        final_ma60_alerted_this_round=False,
+    )

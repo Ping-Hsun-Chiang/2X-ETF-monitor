@@ -1,48 +1,28 @@
+/* Builds the hamburger menu shared by every per-target page. */
 (function () {
+  const PAGES = [
+    ['../index.html', '⇦ 切換標的物'],
+    ['./index.html', '首頁 · 訊號監控'],
+    ['./annual.html', '主策略年度回測投報率'],
+    ['./comparison.html', '各策略回測對照'],
+    ['./dca.html', '持續投入 · 大盤比較'],
+  ];
   const btn = document.getElementById('hamburger');
   const menu = document.getElementById('menu');
   if (!btn || !menu) return;
 
-  // 標記當前頁面
-  const path = window.location.pathname;
-  const items = menu.querySelectorAll('.menu-item');
-  items.forEach((a) => {
-    const href = a.getAttribute('href');
-    const target = href.replace('./', '');
-    const isHome = target === '' || target === 'index.html';
-    if (isHome) {
-      const bareDirMatch = window.TARGET_ID && path.endsWith('/' + window.TARGET_ID);
-      if (path.endsWith('/') || path.endsWith('/index.html') || bareDirMatch) {
-        a.classList.add('current');
-      }
-    } else if (path.endsWith('/' + target)) {
-      a.classList.add('current');
-    }
-  });
+  const current = window.location.pathname.split('/').pop() || 'index.html';
+  const here = current.endsWith('.html') ? current : 'index.html';
+  menu.innerHTML = PAGES.map(([href, title]) =>
+    `<a href="${href}" class="menu-item${href === `./${here}` ? ' current' : ''}">${title}</a>`).join('');
 
-  function open() {
-    menu.hidden = false;
-    btn.classList.add('open');
-    btn.setAttribute('aria-expanded', 'true');
-  }
-  function close() {
-    menu.hidden = true;
-    btn.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-
-  btn.setAttribute('aria-expanded', 'false');
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    if (menu.hidden) open();
-    else close();
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close();
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
+  const toggle = (open) => {
+    menu.hidden = !open;
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  };
+  toggle(false);
+  btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(menu.hidden); });
+  document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) toggle(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
 })();

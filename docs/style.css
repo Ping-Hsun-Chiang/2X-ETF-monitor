@@ -893,8 +893,8 @@ h1 {
 .col.col-i .col-header h2 { color: #2563eb; }
 .col.col-iii .col-header { border-top-color: #ea580c; }
 .col.col-iii .col-header h2 { color: #ea580c; }
-.col.col-ct .col-header { border-top-color: #059669; }
-.col.col-ct .col-header h2 { color: #059669; }
+.col.col-main .col-header { border-top-color: #059669; }
+.col.col-main .col-header h2 { color: #059669; }
 
 /* 三欄 (策略 I / III / CT) */
 .two-col-panel.three-col-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1101,4 +1101,25 @@ footer {
   .stat-value { font-size: 1.1rem; }
   .stat-label { font-size: 0.7rem; }
   .stat { padding: 0.75rem 0.3rem; }
+}
+
+/* ---------- 共用補充 ---------- */
+.as-of { font-weight: 600; font-size: 0.9rem; margin-top: 0.3rem; }
+.error-card { border-color: var(--signal-sell); color: var(--signal-sell); }
+.strategy-tag { font-weight: 800; }
+.group-title { font-size: 0.95rem; color: var(--text-muted); margin: 1rem 0 0.4rem; }
+.pivot-table tr.group-row th { text-align: left; color: var(--text-muted); font-size: 0.8rem; }
+.pivot-table tr.main-row > * { background: rgba(5, 150, 105, 0.12); }
+.rules-table td { text-align: left; white-space: normal; min-width: 8rem; }
+.year-value { display: flex; flex-direction: column; align-items: flex-end; min-width: 5.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.year-value .k { font-size: 0.72rem; font-weight: 400; color: var(--text-muted); }
+.year-value .pos { color: var(--signal-buy); }
+.year-value .neg { color: var(--signal-sell); }
+.annual-detail.two-col-panel { margin-bottom: 0; }
+.target-card { display: block; text-decoration: none; color: inherit; border-top: 4px solid var(--signal-buy); }
+.metric-list dd.zero { color: var(--text-muted); }
+@media (max-width: 560px) {
+  .annual-card summary { flex-wrap: wrap; }
+  .annual-card .annual-label-block { flex-basis: 80%; }
+  .year-value { flex: 1; align-items: flex-start; }
 }

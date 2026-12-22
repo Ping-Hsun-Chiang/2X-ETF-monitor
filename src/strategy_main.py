@@ -1,4 +1,4 @@
-"""Strategy CT (Continuous Trailing): strategy I+'s entry/add rules + month-end deployment + trailing-stop
+"""Strategy Main: strategy I+'s entry/add rules + month-end deployment + trailing-stop
 exit, backtested with NEXT-DAY execution (no look-ahead).
 
 Why: the user can only act the trading day *after* the daily update (which runs after
@@ -52,7 +52,7 @@ class PendingOrder:
 
 
 @dataclass
-class BacktestResultCT(BacktestResult):
+class BacktestResultMain(BacktestResult):
     pending: Optional[PendingOrder] = None       # 今日收盤後產生、明日要執行的委託
     trailing_active: bool = False
     trail_peak: float = 0.0
@@ -82,7 +82,7 @@ def next_trading_day_is_month_end(last_date: pd.Timestamp,
     return after.month != nxt.month
 
 
-def run_backtest_ct(
+def run_backtest_main(
     df: pd.DataFrame,
     start_date: Optional[pd.Timestamp] = None,
     initial_capital: float = 0.0,
@@ -93,8 +93,8 @@ def run_backtest_ct(
     with_fees: bool = True,
     lag: int = 1,
     calendar: Optional[pd.DatetimeIndex] = None,
-) -> BacktestResultCT:
-    """Strategy CT backtest. `lag=1` (default) = signal on today's close, fill at the
+) -> BacktestResultMain:
+    """Strategy Main backtest. `lag=1` (default) = signal on today's close, fill at the
     next trading day's close. `lag=0` is only for research comparisons (look-ahead)."""
     df = add_moving_averages(df).reset_index(drop=True)
     if start_date is not None:
@@ -252,7 +252,7 @@ def run_backtest_ct(
             and next_trading_day_is_month_end(dates.iloc[-1], calendar)):
         pending = PendingOrder(Action.BUY_TRANCHE_2, "MONTH_END", dates.iloc[-1])
 
-    return BacktestResultCT(
+    return BacktestResultMain(
         df=work if start_date is not None else df,
         trades=trades,
         rounds=rounds,
@@ -274,13 +274,13 @@ def run_backtest_ct(
     )
 
 
-ACTION_ZH_CT = {
+ACTION_ZH_MAIN = {
     Action.BUY_TRANCHE_1: "第一批買進",
     Action.BUY_TRANCHE_2: "加碼買進",
     Action.SELL_ALL: "移動停利出場",
 }
 
-REASON_ZH_CT = {
+REASON_ZH_MAIN = {
     "MA5": "收盤跌破週線 MA5 · 投入資本池 × 0.5",
     "MA20": "收盤跌破月線 MA20 · 投入資本池全部",
     "MONTH_END": "月底資金不閒置 · 投入資本池全部",
@@ -288,7 +288,7 @@ REASON_ZH_CT = {
 }
 
 
-def describe_pending_order(result: BacktestResultCT) -> Optional[dict]:
+def describe_pending_order(result: BacktestResultMain) -> Optional[dict]:
     """The order the user should place on the next trading day, if any."""
     p = result.pending
     if p is None:
@@ -301,9 +301,9 @@ def describe_pending_order(result: BacktestResultCT) -> Optional[dict]:
         amount = result.final_capital_pool
     return {
         "action": p.action.value,
-        "action_zh": ACTION_ZH_CT[p.action],
+        "action_zh": ACTION_ZH_MAIN[p.action],
         "reason": p.reason,
-        "reason_zh": REASON_ZH_CT[p.reason],
+        "reason_zh": REASON_ZH_MAIN[p.reason],
         "signal_date": p.signal_date.strftime("%Y-%m-%d"),
         "amount": round(amount, 2) if amount is not None else None,
         "shares": round(result.final_shares, 4) if p.action is Action.SELL_ALL else None,
@@ -312,7 +312,7 @@ def describe_pending_order(result: BacktestResultCT) -> Optional[dict]:
     }
 
 
-def describe_next_actions_ct(result: BacktestResultCT) -> list[dict]:
+def describe_next_actions_main(result: BacktestResultMain) -> list[dict]:
     """Price levels that would create an order at a future close (display only)."""
     hints: list[dict] = []
     last = result.df.iloc[-1]

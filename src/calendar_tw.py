@@ -1,7 +1,7 @@
 """Taiwan stock-market trading calendar (from FinMind `TaiwanStockTradingDate`).
 
 Used to decide whether the next trading day is the last one of its month, so the
-month-end deployment of strategy CT is correct around holidays (e.g. Lunar New Year).
+month-end deployment of strategy Main is correct around holidays (e.g. Lunar New Year).
 The calendar is cached in data/_shared/trading_calendar.csv; if FinMind is unreachable the
 cached copy is used, and if there is none the weekday (Mon-Fri) calendar is the fallback.
 """
