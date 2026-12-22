@@ -1,0 +1,60 @@
+{
+  "stock_id": "00685L",
+  "strategy": "DCA",
+  "live_start_date": "2026-07-13",
+  "as_of_date": "2026-12-22",
+  "trades": [
+    {
+      "date": "2026-07-13",
+      "invested": 20000.0,
+      "price": 12.08,
+      "shares_bought": 1653.2732,
+      "total_shares_after": 1653.2732
+    },
+    {
+      "date": "2026-08-03",
+      "invested": 20000.0,
+      "price": 10.56,
+      "shares_bought": 1891.2444,
+      "total_shares_after": 3544.5176
+    },
+    {
+      "date": "2026-09-01",
+      "invested": 20000.0,
+      "price": 12.31,
+      "shares_bought": 1622.3835,
+      "total_shares_after": 5166.9011
+    },
+    {
+      "date": "2026-10-01",
+      "invested": 20000.0,
+      "price": 13.1,
+      "shares_bought": 1524.5451,
+      "total_shares_after": 6691.4461
+    },
+    {
+      "date": "2026-11-02",
+      "invested": 20000.0,
+      "price": 11.17,
+      "shares_bought": 1787.9624,
+      "total_shares_after": 8479.4086
+    },
+    {
+      "date": "2026-12-01",
+      "invested": 20000.0,
+      "price": 9.15,
+      "shares_bought": 2182.682,
+      "total_shares_after": 10662.0906
+    }
+  ],
+  "current_round": {
+    "position_taken": "FULL",
+    "shares": 10662.0906,
+    "avg_cost": 11.2548
+  },
+  "summary": {
+    "total_deposits": 120000.0,
+    "market_value": 83057.69,
+    "total_assets": 83057.69
+  }
+}

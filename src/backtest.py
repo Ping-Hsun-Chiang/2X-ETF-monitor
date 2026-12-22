@@ -110,7 +110,7 @@ def run_backtest(
     initial_capital: float = 0.0,
     monthly_deposit: float = MONTHLY_DEPOSIT,
     lag: int = 0,
-    refire: bool = False,
+    next_action_fn=next_action,
 ) -> BacktestResult:
     """Iterate df day-by-day and apply the capital-pool strategy.
 
@@ -127,16 +127,11 @@ def run_backtest(
     df = add_moving_averages(df)
 
     def decide(close, ma5, ma20, ma60):
-        action = next_action(
+        return next_action_fn(
             position, close, ma5, ma20, ma60,
             avg_cost, capital_pool,
             ma60_already_alerted=ma60_alerted_this_round,
         )
-        # I+：滿倉後資本池又有錢且再次跌破 MA20 → 照加碼條件投入
-        if (refire and position is Position.FULL and close < ma20 and capital_pool > 0
-                and action in (None, Action.ALERT_MA60)):
-            return Action.BUY_TRANCHE_2
-        return action
 
     start_ts = pd.Timestamp(start_date) if start_date is not None else None
 

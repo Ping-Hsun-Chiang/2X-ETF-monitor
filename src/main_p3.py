@@ -18,7 +18,7 @@ import pandas as pd
 from .annual_report import compute_annual_reports
 from .calendar_tw import load_calendar
 from .comparison_report import compute_comparison
-from .dca_report import compute_dca_comparison, fetch_0050_dividends
+from .dca_report import compute_dca_comparison, compute_dca_live, fetch_0050_dividends
 from .strategies_5 import compute_5_strategies
 from .backtest import BacktestResult, run_backtest
 from .fetch_data import fetch_daily_close
@@ -33,6 +33,7 @@ from .strategy import (
     describe_next_actions,
 )
 from .strategy_iii import describe_next_actions_iii, run_backtest_iii
+from .strategy_vi import describe_next_actions_vi, run_backtest_vi
 from .strategy_vii import (
     TRAIL_ACTIVATE,
     TRAIL_DROP,
@@ -185,24 +186,23 @@ ACTION_SHORT_ZH_PLUS = {
 
 
 def _write_plus_outputs(adjusted: pd.DataFrame, raw: pd.DataFrame, target: Target) -> None:
-    """Strategies I+ / III+: like I / III, but a FULL position keeps investing new deposits
+    """Strategies VI / III+: like I / III, but a FULL position keeps investing new deposits
     whenever the add-on condition fires again. Writes latest / live_trades / annual JSON."""
-    for key, suffix, base_fn, signal_map in (
-        ("I+", "i_plus", run_backtest, SIGNAL_ZH),
-        ("III+", "iii_plus", run_backtest_iii, SIGNAL_ZH_III),
+    for key, suffix, fn, signal_map in (
+        ("VI", "vi", run_backtest_vi, SIGNAL_ZH),
+        ("III+", "iii_plus", partial(run_backtest_iii, refire=True), SIGNAL_ZH_III),
     ):
-        fn = partial(base_fn, refire=True)
         result = fn(adjusted, start_date=LIVE_START_DATE)
         state = build_latest_state(result)
-        # 提示沿用原策略；滿倉且資本池有錢時，仍會顯示加碼條件
-        hint_position = state.position
-        if hint_position is Position.FULL and state.capital_pool > 0:
-            hint_position = Position.HALF
-        if key == "I+":
-            hints = describe_next_actions(
-                hint_position, state.close, state.ma5, state.ma20, state.ma60,
+        if key == "VI":
+            hints = describe_next_actions_vi(
+                state.position, state.close, state.ma5, state.ma20, state.ma60,
                 state.avg_cost, state.capital_pool, state.ma60_alerted_this_round)
         else:
+            # 滿倉且資本池有錢時，仍顯示加碼條件
+            hint_position = state.position
+            if hint_position is Position.FULL and state.capital_pool > 0:
+                hint_position = Position.HALF
             hints = describe_next_actions_iii(
                 hint_position, state.close, state.avg_cost, state.capital_pool)
         payload = build_status_payload(state, target.id, signal_zh_map=signal_map, next_actions=hints)
@@ -522,6 +522,9 @@ def run_pipeline(target: Target, raw_benchmark: pd.DataFrame, div_events_benchma
     write_json(annual_vii_payload, docs_dir / "annual_backtest_vii.json")
 
     _write_plus_outputs(adjusted, raw, target)
+
+    # 定期定額（與實盤模擬同一起算日），供首頁成效表比較
+    write_json(compute_dca_live(adjusted, target.id), docs_dir / "live_trades_dca.json")
 
     # DCA 對照（0050 vs 本標的），benchmark 資料由呼叫端注入、不重複抓取
     dca_payload = compute_dca_comparison(adjusted, raw_benchmark, target, div_events_benchmark)
