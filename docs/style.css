@@ -921,7 +921,8 @@ footer {
 
 .rules-table td.differs { background: rgba(245, 158, 11, 0.18); font-weight: 600; }
 .diff-badge { display: block; font-size: 0.7rem; color: var(--signal-alert); }
-.col.col-dca .col-header { border-top-color: #64748b; }
-.col.col-dca .col-header h2 { color: #64748b; }
+.col-title { font-size: 1.25rem; margin-bottom: 0.6rem; }
+.col-main .col-title { color: var(--signal-buy); }
+.col-dca .col-title { color: #64748b; }
 .summary-value.pos { color: var(--signal-buy); }
 .summary-value.neg { color: var(--signal-sell); }
