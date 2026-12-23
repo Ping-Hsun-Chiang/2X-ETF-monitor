@@ -35,7 +35,7 @@ class StrategyI(Strategy):
 class StrategyIPlus(StrategyI):
     """Strategy I, but a FULL position keeps investing later deposits below MA20."""
     key = "I+"
+    variant_of = "I"
     add_positions = (Position.HALF, Position.FULL)
-    entry_rule = "同策略 I"
     add_rule = "收盤 < MA20 就投入，滿倉後仍可加碼"
     action_names = {**StrategyI.action_names, Action.BUY_TRANCHE_2: "加碼買進"}

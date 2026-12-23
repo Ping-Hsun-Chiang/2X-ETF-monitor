@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title data-template="各策略回測對照 · {id}">各策略回測對照 · 00685L</title>
+  <title data-template="各策略年度回測對照 · {id}">各策略年度回測對照 · 00685L</title>
   <link rel="stylesheet" href="../style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 </head>
@@ -17,7 +17,7 @@
 
   <main class="container container-wide">
     <header>
-      <h1>各策略回測對照</h1>
+      <h1>各策略年度回測對照</h1>
       <p class="subtitle">每年獨立回測 · 每月月初入金 20,000 · 分割還原價</p>
       <p class="as-of" id="as-of-line"></p>
     </header>
@@ -27,8 +27,9 @@
       <p class="subtitle">「投入一半／全部」指投入當時資本池的比例；獲利以持股成本均價計算</p>
     </section>
     <section class="card">
-      <div class="label">八種策略一覽</div>
+      <div class="label">定期定額與八種策略一覽</div>
       <div id="rules" class="pivot-wrapper"></div>
+      <p class="muted small">I+ 與 III+ 只改了加碼規則（黃底標示）：滿倉後有新資金時照樣投入；I 與 III 每一輪只加碼一次。</p>
     </section>
     <section class="section-header">
       <h2>2. 年度報酬率</h2>

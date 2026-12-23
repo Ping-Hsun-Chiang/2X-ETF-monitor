@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title data-template="持續投入 · 大盤比較 · {id}">持續投入 · 大盤比較 · __TARGET_ID__</title>
+  <title data-template="持續投入比較 · {id}">持續投入比較 · __TARGET_ID__</title>
   <link rel="stylesheet" href="../style.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
 </head>
@@ -17,14 +17,14 @@
 
   <main class="container container-wide">
     <header>
-      <h1>持續投入 · 大盤比較</h1>
+      <h1>持續投入比較</h1>
       <p class="subtitle" id="dca-subtitle">-</p>
       <p class="as-of" id="as-of-line"></p>
     </header>
     <div id="error-banner" class="card error-card" hidden></div>
     <section class="section-header">
       <h2>1. 比較哪些投入方式</h2>
-      <p class="subtitle">以下每一段都依 A → G 的順序排列</p>
+      <p class="subtitle">以下每一段都依 A → F 的順序排列</p>
     </section>
     <div id="dca-cards"></div>
     <section class="section-header">
@@ -48,16 +48,7 @@
     <section class="card">
       <div class="label">部位明細</div>
       <div id="dca-positions" class="pivot-wrapper"></div>
-      <p class="muted small">0050 已還原配息與分割；<span id="dca-split-note"></span></p>
     </section>
-    <section class="section-header">
-      <h2>5. 附錄：0050 配息與分割紀錄</h2>
-    </section>
-    <details class="card">
-      <summary>展開紀錄</summary>
-      <div id="dca-events"></div>
-    </details>
-
     <footer>
       <div id="date-line" class="date-line"></div>
       <div id="updated-line" class="updated-line"></div>

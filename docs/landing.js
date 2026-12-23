@@ -33,11 +33,12 @@ class LandingPage extends Page {
     const asOf = rows.map((r) => r.data.as_of_date).sort().pop();
     this.text('live-summary-subtitle', `自 ${rows[0].data.live_start_date} 起，策略 Main 與定期定額的累積成效｜資料截至 ${asOf}`);
     const sorted = [...rows].sort((a, b) => a.target.id.localeCompare(b.target.id));
-    const body = sorted.map(({ target, label, data }) => {
+    const body = sorted.map(({ target, label, data }, i) => {
+      const startsGroup = i > 0 && sorted[i - 1].target.id !== target.id;
       const { total_deposits: deposits = 0, market_value: value = 0, total_assets: assets = 0 } = data.summary;
       const pnl = assets - deposits;
       const position = data.current_round ? data.current_round.position_taken : 'CASH';
-      return `<tr>
+      return `<tr class="${startsGroup ? 'target-start' : ''}">
         <td class="target-cell" data-label="標的物">${target.id}</td>
         <td data-label="策略">${label}</td>
         <td data-label="目前部位"><span class="pos-badge ${position.toLowerCase()}">${LandingPage.POSITIONS[position]}</span></td>

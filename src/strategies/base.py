@@ -79,6 +79,8 @@ class BacktestResult:
 
 class Strategy(ABC):
     key: str = ""
+    label: str = ""                  # 顯示名稱；空白時為「策略 {key}」
+    variant_of: str = ""             # 本策略是哪個策略的變形（頁面標出不同之處）
     lag: int = 0                     # 0 = fill on the signal close, 1 = on the next close
     ENTRY_FRACTION = 0.5             # 第一批投入資本池比例
     action_names = {
@@ -170,7 +172,3 @@ class Strategy(ABC):
         else:
             share = self.ENTRY_FRACTION if order.action is Action.BUY_TRANCHE_1 else 1.0
             account.buy(date, price, order.action, account.cash * share)
-
-    def average_cost(self, account: Account) -> float:
-        """Cost per share shown in reports."""
-        return account.avg_cost

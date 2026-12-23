@@ -905,3 +905,23 @@ footer {
   .annual-card .annual-label-block { flex-basis: 80%; }
   .year-value { flex: 1; align-items: flex-start; }
 }
+
+/* ---------- 表格對齊：表頭與同欄內容同方向 ---------- */
+.pivot-table thead th { text-align: right; }
+.pivot-table thead th:first-child { text-align: left; }
+.pivot-table.rules-table thead th, .dca-summary-table thead th:nth-child(2) { text-align: left; }
+.pivot-table td.activity-cell { text-align: right; }
+
+/* 首頁：不同標的之間粗線分隔 */
+.live-summary-table tr.target-start > td { border-top: 3px solid var(--text-muted); }
+@media (max-width: 560px) {
+  .live-summary-table tr.target-start { margin-top: 1.4rem; border-top: 4px solid var(--text-muted); }
+  .live-summary-table tr.target-start > td { border-top: none; }
+}
+
+.rules-table td.differs { background: rgba(245, 158, 11, 0.18); font-weight: 600; }
+.diff-badge { display: block; font-size: 0.7rem; color: var(--signal-alert); }
+.col.col-dca .col-header { border-top-color: #64748b; }
+.col.col-dca .col-header h2 { color: #64748b; }
+.summary-value.pos { color: var(--signal-buy); }
+.summary-value.neg { color: var(--signal-sell); }

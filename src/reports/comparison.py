@@ -33,7 +33,7 @@ class ComparisonReport(Report):
             history = prices[prices["date"] <= year_rows["date"].iloc[-1]]
             result = strategy.run(history, start_date=year_rows["date"].iloc[0])
         return {
-            **performance(strategy, result),
+            **performance(result),
             "trades": trade_rows(result, strategy.action_names),
             "rounds": round_rows(result),
             "daily": daily_rows(result),
@@ -42,7 +42,8 @@ class ComparisonReport(Report):
     @staticmethod
     def _rules(strategy) -> dict:
         return {
-            "key": strategy.key, "family": strategy.family,
+            "key": strategy.key, "family": strategy.family, "variant_of": strategy.variant_of,
+            "label": strategy.label or f"策略 {strategy.key}",
             "entry": strategy.entry_rule, "add": strategy.add_rule, "exit": strategy.exit_rule,
             "fill": "隔天收盤" if strategy.lag else "當天收盤",
         }

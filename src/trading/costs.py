@@ -5,7 +5,7 @@
 - Minimum commission per order: NT$20 is the common whole-lot minimum (many brokers
   charge as little as NT$1 for odd lots -- set MIN_COMMISSION).
 - Securities transaction tax on ETFs (incl. leveraged ETFs): 0.1%, sells only.
-- NHI supplementary premium: 2.11% of a single dividend payment of NT$20,000 or more.
+- Leveraged ETFs pay no dividends, so dividend premiums and income tax do not apply.
 
 ETF management / custody fees are already reflected in the fund's price, so they are
 not charged again here. Bid-ask spread and slippage are not modelled.
@@ -16,8 +16,6 @@ COMMISSION_RATE = 0.001425
 COMMISSION_DISCOUNT = 1.0      # 1.0 = no discount, 0.6 = 6 折
 MIN_COMMISSION = 20.0
 ETF_SELL_TAX_RATE = 0.001
-NHI_PREMIUM_RATE = 0.0211
-NHI_PREMIUM_THRESHOLD = 20000.0
 
 
 def commission(value: float) -> float:
@@ -42,9 +40,3 @@ def sell_proceeds(shares: float, price: float) -> float:
         return 0.0
     return max(value - commission(value) - value * ETF_SELL_TAX_RATE, 0.0)
 
-
-def net_dividend(amount: float) -> float:
-    """Cash dividend after the NHI supplementary premium (personal income tax excluded)."""
-    if amount >= NHI_PREMIUM_THRESHOLD:
-        return amount * (1 - NHI_PREMIUM_RATE)
-    return amount

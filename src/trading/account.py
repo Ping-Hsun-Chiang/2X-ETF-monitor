@@ -156,11 +156,6 @@ class Account:
         self.ma60_alerted = True
         self._record(date, price, Action.ALERT_MA60, (self.cash, self.shares, self.avg_cost), 0.0)
 
-    def split(self, ratio: float) -> None:
-        """A stock split multiplies the shares held."""
-        self.shares *= ratio
-        self.avg_cost /= ratio
-
     def _record(self, date, price, action, before, invested) -> None:
         cash, shares, avg_cost = before
         self.trades.append(Trade(

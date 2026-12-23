@@ -1,6 +1,6 @@
 {
   "stock_id": "00675L",
-  "as_of_date": "2026-12-22",
+  "as_of_date": "2026-12-23",
   "strategies": {
     "Main": [
       {
@@ -1158,16 +1158,16 @@
         "key": "2026",
         "label": "2026",
         "start_date": "2026-01-02",
-        "end_date": "2026-12-22",
+        "end_date": "2026-12-23",
         "total_deposits": 240000.0,
         "months_deposited": 12,
-        "end_close": 202.75,
+        "end_close": 186.95,
         "end_capital_pool": 0.0,
         "end_shares": 1125.1598,
         "end_avg_cost": 311.8136,
-        "end_market_value": 227572.94,
-        "end_total_assets": 227572.94,
-        "return_pct": -5.18,
+        "end_market_value": 209838.52,
+        "end_total_assets": 209838.52,
+        "return_pct": -12.57,
         "num_buys": 20,
         "num_sells": 7,
         "num_completed_rounds": 7,
@@ -2346,16 +2346,16 @@
         "key": "2026",
         "label": "2026",
         "start_date": "2026-01-02",
-        "end_date": "2026-12-22",
+        "end_date": "2026-12-23",
         "total_deposits": 240000.0,
         "months_deposited": 12,
-        "end_close": 202.75,
+        "end_close": 186.95,
         "end_capital_pool": 0.0,
         "end_shares": 990.1886,
         "end_avg_cost": 242.3781,
-        "end_market_value": 200273.89,
-        "end_total_assets": 200273.89,
-        "return_pct": -16.55,
+        "end_market_value": 184666.85,
+        "end_total_assets": 184666.85,
+        "return_pct": -23.06,
         "num_buys": 12,
         "num_sells": 0,
         "num_completed_rounds": 0,
@@ -2448,5 +2448,37 @@
       }
     ]
   },
-  "updated_at": "2026-12-22T17:21:58Z"
+  "cumulative": {
+    "Main": {
+      "start_date": "2016-10-05",
+      "total_deposits": 2460000.0,
+      "months_deposited": 123,
+      "end_close": 186.95,
+      "end_capital_pool": 0.0,
+      "end_shares": 89772.657,
+      "end_avg_cost": 325.141,
+      "end_market_value": 16742299.45,
+      "end_total_assets": 16742299.45,
+      "return_pct": 580.58,
+      "num_buys": 130,
+      "num_sells": 30,
+      "num_completed_rounds": 30
+    },
+    "DCA": {
+      "start_date": "2016-10-05",
+      "total_deposits": 2460000.0,
+      "months_deposited": 123,
+      "end_close": 186.95,
+      "end_capital_pool": 0.0,
+      "end_shares": 91307.2134,
+      "end_avg_cost": 26.942,
+      "end_market_value": 17028489.07,
+      "end_total_assets": 17028489.07,
+      "return_pct": 592.22,
+      "num_buys": 123,
+      "num_sells": 0,
+      "num_completed_rounds": 0
+    }
+  },
+  "updated_at": "2026-12-23T12:19:20Z"
 }

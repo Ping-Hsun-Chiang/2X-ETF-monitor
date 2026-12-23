@@ -9,8 +9,16 @@ class AnnualReport(Report):
     filename = "annual.json"
 
     def build(self, data: TargetData) -> dict:
-        return {"strategies": {s.key: self._years(s, data.adjusted)
-                               for s in (MainStrategy(), MonthlyDca())}}
+        strategies = (MainStrategy(), MonthlyDca())
+        return {
+            "strategies": {s.key: self._years(s, data.adjusted) for s in strategies},
+            "cumulative": {s.key: self._cumulative(s, data.adjusted) for s in strategies},
+        }
+
+    @staticmethod
+    def _cumulative(strategy, prices) -> dict:
+        """One uninterrupted run since listing (years are not reset)."""
+        return {"start_date": day(prices["date"].iloc[0]), **performance(strategy.run(prices))}
 
     @staticmethod
     def _years(strategy, prices) -> list[dict]:
@@ -21,7 +29,7 @@ class AnnualReport(Report):
             segments.append({
                 "key": str(year), "label": str(year),
                 "start_date": day(start), "end_date": day(end),
-                **performance(strategy, result),
+                **performance(result),
                 "trades": trade_rows(result, strategy.action_names),
             })
         return segments

@@ -20,12 +20,5 @@
       const tpl = el.getAttribute('data-template');
       el.textContent = tpl.replace(/\{id\}/g, target.id).replace(/\{name\}/g, target.name);
     });
-
-    const splitNote = document.getElementById('dca-split-note');
-    if (splitNote) {
-      splitNote.textContent = target.split_date
-        ? `${target.id} 為 ${target.split_date} 分割還原後價位；槓桿型 ETF 一般不配息。`
-        : `${target.id} 無股票分割紀錄；槓桿型 ETF 一般不配息。`;
-    }
   }
 })();

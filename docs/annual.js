@@ -5,11 +5,11 @@ class AnnualPage extends Page {
     this.stamp(data);
     const dca = new Map(data.strategies.DCA.map((s) => [s.key, s]));
     const years = data.strategies.Main.map((main) => ({ main, dca: dca.get(main.key) }));
-    this.renderOverview(years);
+    this.renderOverview(years, data.cumulative);
     this.html('annual-list', [...years].reverse().map((y) => this.yearCard(y, data.as_of_date)).join(''));
   }
 
-  renderOverview(years) {
+  renderOverview(years, cumulative) {
     const average = (side) => years.reduce((sum, y) => sum + y[side].return_pct, 0) / years.length;
     const positive = (side) => years.filter((y) => y[side].return_pct > 0).length;
     const extreme = (side, pick) => {
@@ -19,12 +19,13 @@ class AnnualPage extends Page {
     const row = (title, f) => `<tr><th>${title}</th><td>${f('main')}</td><td>${f('dca')}</td></tr>`;
     this.html('annual-overview', this.table(['指標', '策略 Main', '定期定額'], [
       row('平均年報酬率', (s) => Format.pct(average(s))),
+      row('累積報酬率', (s) => Format.pct(cumulative[s === 'main' ? 'Main' : 'DCA'].return_pct)),
       row('正報酬年數', (s) => `${positive(s)} / ${years.length}`),
       row('最佳年度', (s) => extreme(s, (a, b) => a > b)),
       row('最差年度', (s) => extreme(s, (a, b) => a < b)),
     ]));
     const wins = years.filter((y) => y.main.return_pct > y.dca.return_pct).length;
-    this.text('annual-verdict', `${years.length} 個年度中，策略 Main 有 ${wins} 年報酬率高於定期定額。`);
+    this.text('annual-verdict', `累積報酬率為 ${cumulative.Main.start_date} 起連續投入、不逐年歸零的結果。${years.length} 個年度中，策略 Main 有 ${wins} 年報酬率高於定期定額。`);
   }
 
   yearCard({ main, dca }, asOf) {

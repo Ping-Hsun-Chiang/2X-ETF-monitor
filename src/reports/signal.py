@@ -94,7 +94,7 @@ class LiveTradesReport(Report):
         strategy, result = self.run(data)
         account, close = result.account, result.end_close
         rounds = round_rows(result)
-        avg_cost = strategy.average_cost(account)
+        avg_cost = account.avg_cost
         current = None
         if account.shares > 0:
             pnl = account.market_value(close) - avg_cost * account.shares

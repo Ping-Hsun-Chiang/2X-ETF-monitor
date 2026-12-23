@@ -4,15 +4,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pandas as pd
-
 from . import site
-from .config import DATA_DIR, LONG_RUN_START_DATE
 from .market.calendar import load_calendar, refresh_calendar
-from .market.finmind import fetch_cash_dividends, fetch_daily_close
+from .market.finmind import fetch_daily_close
 from .market.prices import adjust_for_split, save_csv
 from .reports import ALL_REPORTS, Market, TargetData
-from .targets import Target, benchmark_id, load_targets
+from .targets import Target, load_targets
 
 
 def write_json(payload: dict, path: Path) -> None:
@@ -45,24 +42,7 @@ class DailyUpdate:
 
     def load_market(self) -> Market:
         refresh_calendar()      # 失敗時沿用快取
-        return Market(
-            benchmark=self.load_benchmark(),
-            dividends=fetch_cash_dividends(benchmark_id(), LONG_RUN_START_DATE.strftime("%Y-%m-%d")),
-            calendar=load_calendar(),
-        )
-
-    def load_benchmark(self) -> pd.DataFrame:
-        ticker = benchmark_id()
-        cache = DATA_DIR / "_shared" / f"{ticker}_raw.csv"
-        try:
-            prices = fetch_daily_close(stock_id=ticker, start_date="2020-12-01")
-            save_csv(prices, cache)
-            return prices
-        except Exception as e:
-            if not cache.exists():
-                raise
-            print(f"  {ticker} 抓取失敗，改用快取：{e}")
-            return pd.read_csv(cache, parse_dates=["date"])
+        return Market(calendar=load_calendar())
 
     def update_target(self, target: Target, market: Market) -> None:
         raw = fetch_daily_close(stock_id=target.id, start_date=target.listing_date)

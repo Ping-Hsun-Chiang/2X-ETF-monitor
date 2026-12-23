@@ -1,6 +1,6 @@
 {
   "stock_id": "00685L",
-  "as_of_date": "2026-12-22",
+  "as_of_date": "2026-12-23",
   "strategy": "DCA",
   "live_start_date": "2026-07-13",
   "summary": {
@@ -8,9 +8,9 @@
     "total_realized_pnl": 0,
     "total_deposits": 120000.0,
     "capital_pool": 0.0,
-    "market_value": 82856.27,
-    "total_assets": 82856.27,
-    "current_open_pnl": -37143.73
+    "market_value": 76474.53,
+    "total_assets": 76474.53,
+    "current_open_pnl": -43525.47
   },
   "trades": [
     {
@@ -62,10 +62,10 @@
     "shares": 10662.0906,
     "avg_cost": 11.2548,
     "total_invested": 120000.0,
-    "market_value": 82856.27,
-    "current_pnl": -37143.73,
-    "current_pnl_pct": -30.95,
+    "market_value": 76474.53,
+    "current_pnl": -43525.47,
+    "current_pnl_pct": -36.27,
     "position_taken": "FULL"
   },
-  "updated_at": "2026-12-22T17:21:56Z"
+  "updated_at": "2026-12-23T12:19:17Z"
 }

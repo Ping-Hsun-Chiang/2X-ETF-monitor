@@ -1,10 +1,13 @@
 /* Signal page: price chart + today's order and live simulation of strategy Main. */
 class SignalPage extends Page {
   async load() {
-    const [status, live, history] = await Promise.all(
-      ['./latest_main.json', './live_trades_main.json', './history.json'].map((u) => this.fetchJSON(u)));
+    const [status, live, dca, history] = await Promise.all(
+      ['./latest_main.json', './live_trades_main.json', './live_trades_dca.json', './history.json']
+        .map((u) => this.fetchJSON(u)));
     this.renderStatus(status);
-    this.renderLive(live);
+    this.text('live-header-line', `啟動日：${live.live_start_date}｜資料截至：${live.as_of_date}｜每月入金相同`);
+    this.renderLive('main', live);
+    this.renderLive('dca', dca);
     this.setupChart(history.segments || []);
   }
 
@@ -41,18 +44,18 @@ class SignalPage extends Page {
       </li>`).join('')}</ul>`;
   }
 
-  renderLive(data) {
+  renderLive(prefix, data) {
     const { summary = {}, trades = [], rounds = [], current_round: current } = data;
-    this.text('live-header-line', `啟動日：${data.live_start_date}｜資料截至：${data.as_of_date}`);
+    const pnl = summary.total_assets - summary.total_deposits;
 
-    this.html('live-summary', [
-      ['完成輪次', summary.num_completed_rounds || 0],
-      ['已實現損益', Format.currency(summary.total_realized_pnl || 0)],
-      ['累積入金', Format.number(summary.total_deposits || 0)],
-      ['未實現損益', Format.currency(summary.current_open_pnl || 0)],
-    ].map(([k, v]) => `<div class="summary-item"><div class="summary-label">${k}</div><div class="summary-value">${v}</div></div>`).join(''));
+    this.html(`${prefix}-summary`, [
+      ['累積入金', Format.number(summary.total_deposits)],
+      ['目前總資產', Format.number(summary.total_assets)],
+      ['總損益', Format.currency(pnl), Format.tone(pnl)],
+      ['報酬率', Format.pct(summary.total_deposits ? (pnl / summary.total_deposits) * 100 : 0), Format.tone(pnl)],
+    ].map(([k, v, tone = '']) => `<div class="summary-item"><div class="summary-label">${k}</div><div class="summary-value ${tone}">${v}</div></div>`).join(''));
 
-    this.html('live-current', current ? `
+    this.html(`${prefix}-current`, current ? `
       <div>進場日：<strong>${current.entry_date || '-'}</strong></div>
       <div>成本均價：<strong>${Format.price(current.avg_cost)}</strong></div>
       <div>累積投入：<strong>${Format.number(current.total_invested)}</strong></div>
@@ -60,7 +63,7 @@ class SignalPage extends Page {
       : '<div class="empty-placeholder">空手中｜等待觸發訊號</div>');
 
     const exits = new Map(rounds.map((r) => [r.exit_date, r]));
-    this.html('live-trades', trades.length ? trades.map((t) => {
+    this.html(`${prefix}-trades`, trades.length ? trades.map((t) => {
       const round = t.action === 'SELL_ALL' && exits.get(t.date);
       const extra = round ? ` · <span class="${Format.tone(round.pnl)}">損益 ${Format.currency(round.pnl)}（${Format.pct(round.pnl_pct)}）</span>` : '';
       return `<li class="trade-item ${SIGNAL_CLASS[t.action] || 'none'}">
@@ -70,7 +73,7 @@ class SignalPage extends Page {
       </li>`;
     }).join('') : '<li class="empty-placeholder">尚未觸發任何交易</li>');
 
-    this.html('live-rounds', rounds.length ? rounds.map((r) => `
+    this.html(`${prefix}-rounds`, rounds.length ? rounds.map((r) => `
       <li class="round-item ${r.pnl > 0 ? 'win' : 'loss'}">
         <div><strong>${r.entry_date} → ${r.exit_date}</strong>（持有 ${r.days_held} 天）</div>
         <div>投入 ${Format.number(r.total_invested)}｜出場 ${Format.number(r.total_proceeds)}</div>

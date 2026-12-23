@@ -45,10 +45,6 @@ def _load_config() -> dict:
         return json.load(f)
 
 
-def benchmark_id() -> str:
-    return _load_config()["benchmark"]
-
-
 def load_targets() -> list[Target]:
     return [Target(**t) for t in _load_config()["targets"]]
 

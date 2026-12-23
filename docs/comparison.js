@@ -1,6 +1,6 @@
 /* Strategy comparison page: rules, then results, then drill-down into one strategy and year. */
 const STRATEGY_COLORS = {
-  Main: '#059669', I: '#2563eb', 'I+': '#0891b2',
+  Main: '#059669', DCA: '#111827', I: '#2563eb', 'I+': '#0891b2',
   II: '#a855f7', III: '#ea580c', 'III+': '#b45309', IV: '#64748b', V: '#dc2626',
 };
 
@@ -17,16 +17,24 @@ class ComparisonPage extends Page {
     this.setupDetail();
   }
 
-  key(k) { return `<span class="strategy-tag" style="color: ${STRATEGY_COLORS[k]};">${k}</span>`; }
+  key(k) { return `<span class="strategy-tag" style="color: ${STRATEGY_COLORS[k]};">${k === 'DCA' ? '定期定額' : k}</span>`; }
+
+  label(k) { return this.data.strategies.find((s) => s.key === k).label; }
 
   renderRules() {
-    const families = [...new Set(this.data.strategies.map((s) => s.family))];
+    const all = this.data.strategies;
+    const families = ['比較基準', '均線類', '單日跌幅類'];
+    const row = (s) => {
+      const base = all.find((x) => x.key === s.variant_of);
+      const cell = (field) => (base && base[field] !== s[field]
+        ? `<td class="differs"><span class="diff-badge">與 ${base.key} 不同</span>${s[field]}</td>`
+        : `<td>${s[field]}</td>`);
+      return `<tr class="${s.key === 'Main' ? 'main-row' : ''}">
+        <th>${this.key(s.key)}</th>${['entry', 'add', 'exit', 'fill'].map(cell).join('')}</tr>`;
+    };
     const rows = families.flatMap((family) => [
       `<tr class="group-row"><th colspan="5">${family}</th></tr>`,
-      ...this.data.strategies.filter((s) => s.family === family).map((s) => `
-        <tr class="${s.key === 'Main' ? 'main-row' : ''}">
-          <th>${this.key(s.key)}</th><td>${s.entry}</td><td>${s.add}</td><td>${s.exit}</td><td>${s.fill}</td>
-        </tr>`),
+      ...all.filter((s) => s.family === family).map(row),
     ]);
     this.html('rules', this.table(['策略', '進場', '加碼', '出場', '成交'], rows, { cls: 'rules-table' }));
   }
@@ -44,8 +52,8 @@ class ComparisonPage extends Page {
       { foot: `<tr class="avg-row"><th>平均</th>${cells(averages)}</tr>` }));
 
     Chart2D.draw(this.el('return-chart'), 'bar', this.years,
-      this.keys.map((k) => ({ label: k, data: this.years.map((y) => pivot[y][k]), backgroundColor: STRATEGY_COLORS[k] })),
-      { y: { ticks: { callback: (v) => `${v}%` } }, label: (ctx) => `策略 ${ctx.dataset.label}: ${Format.pct(ctx.parsed.y)}` });
+      this.keys.map((k) => ({ label: this.label(k), data: this.years.map((y) => pivot[y][k]), backgroundColor: STRATEGY_COLORS[k] })),
+      { y: { ticks: { callback: (v) => `${v}%` } }, label: (ctx) => `${ctx.dataset.label}: ${Format.pct(ctx.parsed.y)}` });
   }
 
   setupEquity() {
@@ -59,7 +67,7 @@ class ComparisonPage extends Page {
       this.el('equity-prev').disabled = index === 0;
       this.el('equity-next').disabled = index === this.years.length - 1;
       Chart2D.draw(this.el('equity-chart'), 'line', dates.map((d) => d.slice(5).replace('-', '/')),
-        this.keys.map((k) => Chart2D.line(`策略 ${k}`, results[k].daily.map((d) => d.total_assets),
+        this.keys.map((k) => Chart2D.line(this.label(k), results[k].daily.map((d) => d.total_assets),
           STRATEGY_COLORS[k], k === 'Main' ? 3 : 1.2)),
         { x: { ticks: { maxTicksLimit: 8 } }, label: (ctx) => `${ctx.dataset.label}: ${Format.number(ctx.parsed.y)}` });
     };
@@ -83,7 +91,7 @@ class ComparisonPage extends Page {
     const year = this.el('detail-year');
     const strategy = this.el('detail-strategy');
     year.innerHTML = this.years.map((y) => `<option>${y}</option>`).join('');
-    strategy.innerHTML = this.keys.map((k) => `<option value="${k}">策略 ${k}</option>`).join('');
+    strategy.innerHTML = this.keys.map((k) => `<option value="${k}">${this.label(k)}</option>`).join('');
     year.value = this.years[this.years.length - 1];
     strategy.value = 'Main';
     const show = () => this.renderDetail(year.value, strategy.value);

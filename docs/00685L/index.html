@@ -15,11 +15,11 @@
   </button>
   <nav id="menu" class="menu" hidden aria-label="主選單"></nav>
 
-  <main class="container">
+  <main class="container container-wide">
     <header>
       <h1 data-template="{id} 波段訊號">00685L 波段訊號</h1>
       <p class="subtitle" data-template="{name} · 策略 Main">00685L</p>
-      <p class="subtitle">收盤跌破均線分批進場、月底資金不閒置、移動停利（+7.5% 啟動，回落 5% 出場）· 隔日成交</p>
+      <p class="subtitle">收盤跌破均線隔日分批進場、月底資金不閒置、移動停利</p>
     </header>
     <div id="error-banner" class="card error-card" hidden></div>
     <section class="card chart-card">
@@ -52,26 +52,45 @@
       <div id="next-actions" class="next-actions-body">載入中…</div>
     </section>
     <section class="section-header">
-      <h2>實盤模擬</h2>
+      <h2>實盤模擬：策略 Main 對比定期定額</h2>
       <p class="subtitle" id="live-header-line">-</p>
     </section>
-    <section class="card">
-      <div class="label">實盤摘要</div>
-      <div id="live-summary" class="live-summary"></div>
-    </section>
-    <section class="card">
-      <div class="label">目前部位狀態</div>
-      <div id="live-current" class="live-round-body"></div>
-    </section>
-    <section class="card">
-      <div class="label">交易時間軸</div>
-      <ol id="live-trades" class="trade-list"></ol>
-    </section>
-    <section class="card">
-      <div class="label">完成輪次</div>
-      <ol id="live-rounds" class="round-list"></ol>
-    </section>
-
+    <div class="two-col-panel">
+      <div class="col col-main">
+        <div class="col-header"><h2>策略 Main</h2></div>
+        <section class="card">
+          <div class="label">實盤摘要</div>
+          <div id="main-summary" class="live-summary"></div>
+        </section>
+        <section class="card">
+          <div class="label">目前部位狀態</div>
+          <div id="main-current" class="live-round-body"></div>
+        </section>
+        <section class="card">
+          <div class="label">交易時間軸</div>
+          <ol id="main-trades" class="trade-list"></ol>
+        </section>
+        <section class="card">
+          <div class="label">完成輪次</div>
+          <ol id="main-rounds" class="round-list"></ol>
+        </section>
+      </div>
+      <div class="col col-dca">
+        <div class="col-header"><h2>定期定額</h2></div>
+        <section class="card">
+          <div class="label">實盤摘要</div>
+          <div id="dca-summary" class="live-summary"></div>
+        </section>
+        <section class="card">
+          <div class="label">目前部位狀態</div>
+          <div id="dca-current" class="live-round-body"></div>
+        </section>
+        <section class="card">
+          <div class="label">交易時間軸</div>
+          <ol id="dca-trades" class="trade-list"></ol>
+        </section>
+      </div>
+    </div>
     <footer>
       <div id="date-line" class="date-line"></div>
       <div id="updated-line" class="updated-line"></div>

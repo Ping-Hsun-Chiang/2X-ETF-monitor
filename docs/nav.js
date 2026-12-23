@@ -4,8 +4,8 @@
     ['../index.html', '⇦ 切換標的物'],
     ['./index.html', '首頁 · 訊號監控'],
     ['./annual.html', '主策略年度回測投報率'],
-    ['./comparison.html', '各策略回測對照'],
-    ['./dca.html', '持續投入 · 大盤比較'],
+    ['./comparison.html', '各策略年度回測對照'],
+    ['./dca.html', '持續投入比較'],
   ];
   const btn = document.getElementById('hamburger');
   const menu = document.getElementById('menu');

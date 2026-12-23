@@ -16,6 +16,7 @@ class DailyDropStrategy(Strategy):
                  refire: bool = False, lag: Optional[int] = None) -> None:
         super().__init__(lag)
         self.key = key
+        self.variant_of = key.rstrip("+") if refire else ""
         self.drop1, self.drop2, self.exit_pct = drop1, drop2, exit_pct
         self.add_positions = (Position.HALF, Position.FULL) if refire else (Position.HALF,)
         if refire:

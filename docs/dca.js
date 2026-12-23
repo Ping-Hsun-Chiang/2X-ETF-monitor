@@ -1,6 +1,6 @@
 /* Long-run "keep investing" page. Scenarios are shown in the same order in every section. */
-const DCA_COLORS = { A: '#64748b', B: '#dc2626', C: '#059669', D: '#2563eb', E: '#0891b2', F: '#ea580c', G: '#b45309' };
-const DCA_GROUPS = { benchmark: '比較基準：買進持有', main: '主策略', other: '其他策略' };
+const DCA_COLORS = { A: '#64748b', B: '#059669', C: '#2563eb', D: '#0891b2', E: '#ea580c', F: '#b45309' };
+const DCA_GROUPS = { benchmark: '比較基準：定期定額', main: '主策略', other: '其他策略' };
 
 class DcaPage extends Page {
   async load() {
@@ -12,7 +12,6 @@ class DcaPage extends Page {
     this.renderResults();
     this.renderChart();
     this.renderPositions();
-    this.renderEvents();
   }
 
   key(s) { return `<span class="strategy-tag" style="color: ${DCA_COLORS[s.key]};">${s.key}</span>`; }
@@ -69,20 +68,6 @@ class DcaPage extends Page {
           : `<span class="buy-count">${s.num_buys}</span> 買 / <span class="sell-count">${s.num_sells}</span> 賣 · ${s.num_completed_rounds} 輪`}</td>
       </tr>`);
     this.html('dca-positions', this.table(['方案', '期末收盤', '期末持股', '成本均價', '持股市值', '資本池', '交易活動'], rows));
-  }
-
-  renderEvents() {
-    const a = this.scenarios.find((s) => s.key === 'A');
-    const dividends = a.dividends_log || [];
-    const splits = a.splits_log || [];
-    let out = `<p class="muted small">除息 ${dividends.length} 次，累計收到 ${Format.number(a.total_dividends_received)}（下個月月初一起投入）。</p>`;
-    out += `<div class="pivot-wrapper">${this.table(['除息日', '每股', '持股', '本次配息'], dividends.map((d) =>
-      `<tr><th>${d.date}</th><td>${d.cash_per_share}</td><td>${d.shares_at_ex_date.toFixed(2)}</td><td>${Format.number(d.dividend_received)}</td></tr>`))}</div>`;
-    if (splits.length) {
-      out += `<div class="pivot-wrapper">${this.table(['分割日', '比例', '分割前持股', '分割後持股'], splits.map((s) =>
-        `<tr><th>${s.date}</th><td>${s.ratio}</td><td>${s.shares_before.toFixed(2)}</td><td>${s.shares_after.toFixed(2)}</td></tr>`))}</div>`;
-    }
-    this.html('dca-events', out);
   }
 }
 

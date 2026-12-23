@@ -15,8 +15,6 @@ from ..trading import Action
 @dataclass
 class Market:
     """Inputs shared by all targets in one run."""
-    benchmark: pd.DataFrame
-    dividends: dict
     calendar: Optional[pd.DatetimeIndex]
 
 
@@ -71,7 +69,7 @@ def round_rows(result) -> list[dict]:
     } for r in result.account.rounds]
 
 
-def performance(strategy, result) -> dict:
+def performance(result) -> dict:
     """End-of-run figures of one backtest."""
     account, close = result.account, result.end_close
     actions = [t.action for t in account.trades]
@@ -81,7 +79,7 @@ def performance(strategy, result) -> dict:
         "end_close": round(close, 4),
         "end_capital_pool": round(account.cash, 2),
         "end_shares": round(account.shares, 4),
-        "end_avg_cost": round(strategy.average_cost(account), 4),
+        "end_avg_cost": round(account.avg_cost, 4),
         "end_market_value": round(account.market_value(close), 2),
         "end_total_assets": round(result.end_total_assets, 2),
         "return_pct": round(result.return_pct, 2),

@@ -1,7 +1,7 @@
 """Every strategy of the project. Pages list them in the order given here."""
 from .base import BacktestResult, Order, Strategy, add_moving_averages
 from .daily_drop import DailyDropStrategy
-from .dca import DividendReinvestingDca, MonthlyDca
+from .dca import MonthlyDca
 from .main import MainStrategy
 from .moving_average import StrategyI, StrategyIPlus
 
@@ -14,6 +14,7 @@ def comparison_strategies() -> list[Strategy]:
     """Strategies shown side by side on the comparison page."""
     return [
         MainStrategy(),
+        MonthlyDca(),
         StrategyI(),
         StrategyIPlus(),
         DailyDropStrategy("II", 1.0, 3.0, 2.0),
@@ -25,7 +26,7 @@ def comparison_strategies() -> list[Strategy]:
 
 
 __all__ = [
-    "BacktestResult", "DailyDropStrategy", "DividendReinvestingDca", "MainStrategy", "MonthlyDca",
+    "BacktestResult", "DailyDropStrategy", "MainStrategy", "MonthlyDca",
     "Order", "Strategy", "StrategyI", "StrategyIPlus", "add_moving_averages",
     "comparison_strategies", "strategy_iii",
 ]
