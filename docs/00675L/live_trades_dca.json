@@ -1,6 +1,6 @@
 {
   "stock_id": "00675L",
-  "as_of_date": "2026-12-23",
+  "as_of_date": "2026-12-24",
   "strategy": "DCA",
   "live_start_date": "2026-07-13",
   "summary": {
@@ -8,9 +8,9 @@
     "total_realized_pnl": 0,
     "total_deposits": 120000.0,
     "capital_pool": 0.0,
-    "market_value": 75342.24,
-    "total_assets": 75342.24,
-    "current_open_pnl": -44657.76
+    "market_value": 78989.45,
+    "total_assets": 78989.45,
+    "current_open_pnl": -41010.55
   },
   "trades": [
     {
@@ -62,10 +62,10 @@
     "shares": 403.9871,
     "avg_cost": 297.0392,
     "total_invested": 120000.0,
-    "market_value": 75342.24,
-    "current_pnl": -44657.76,
-    "current_pnl_pct": -37.21,
+    "market_value": 78989.45,
+    "current_pnl": -41010.55,
+    "current_pnl_pct": -34.18,
     "position_taken": "FULL"
   },
-  "updated_at": "2026-12-23T12:45:51Z"
+  "updated_at": "2026-12-24T12:51:33Z"
 }
