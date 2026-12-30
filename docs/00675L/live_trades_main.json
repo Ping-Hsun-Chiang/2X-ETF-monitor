@@ -1,6 +1,6 @@
 {
   "stock_id": "00675L",
-  "as_of_date": "2026-12-29",
+  "as_of_date": "2026-12-30",
   "strategy": "Main",
   "live_start_date": "2026-07-13",
   "summary": {
@@ -8,9 +8,9 @@
     "total_realized_pnl": 11089.76,
     "total_deposits": 120000.0,
     "capital_pool": 0.0,
-    "market_value": 91842.44,
-    "total_assets": 91842.44,
-    "current_open_pnl": -39247.33
+    "market_value": 92672.27,
+    "total_assets": 92672.27,
+    "current_open_pnl": -38417.49
   },
   "trades": [
     {
@@ -116,10 +116,10 @@
     "shares": 449.6493,
     "avg_cost": 291.5378,
     "total_invested": 131089.77,
-    "market_value": 91842.44,
-    "current_pnl": -39247.33,
-    "current_pnl_pct": -29.94,
+    "market_value": 92672.27,
+    "current_pnl": -38417.49,
+    "current_pnl_pct": -29.31,
     "position_taken": "FULL"
   },
-  "updated_at": "2026-12-29T14:02:55Z"
+  "updated_at": "2026-12-30T13:14:36Z"
 }
