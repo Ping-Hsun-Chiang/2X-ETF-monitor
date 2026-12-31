@@ -1,11 +1,11 @@
 {
   "stock_id": "00631L",
-  "as_of_date": "2026-12-30",
-  "date": "2026-12-30",
-  "close": 24.69,
-  "ma5": 23.59,
-  "ma20": 24.2285,
-  "ma60": 29.7598,
+  "as_of_date": "2026-12-31",
+  "date": "2026-12-31",
+  "close": 24.22,
+  "ma5": 23.974,
+  "ma20": 24.0425,
+  "ma60": 29.5038,
   "position": "FULL",
   "position_zh": "滿倉",
   "signal": "NONE",
@@ -18,10 +18,10 @@
   "shares": 3784.8369,
   "avg_cost": 33.5781,
   "capital_pool": 0.0,
-  "total_assets": 93221.01,
-  "current_pnl": -33866.68,
-  "current_pnl_pct": -26.65,
+  "total_assets": 91446.45,
+  "current_pnl": -35641.24,
+  "current_pnl_pct": -28.04,
   "next_actions": [],
   "live_start_date": "2026-07-13",
-  "updated_at": "2026-12-30T13:14:32Z"
+  "updated_at": "2026-12-31T13:32:40Z"
 }
